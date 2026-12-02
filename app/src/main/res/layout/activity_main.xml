@@ -65,7 +65,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:gravity="end"
-                    android:text="PPV 키 비주얼"
+                    android:text=""
                     android:textColor="#B9BFEA"
                     android:textSize="9sp"
                     android:layout_weight="1"/>
