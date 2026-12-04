@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="10dp"
+    android:orientation="vertical"
+    android:background="@drawable/bg_news_card"
+    android:padding="12dp">
+
+    <!-- 태그 목록 -->
+    <LinearLayout
+        android:id="@+id/tag_container"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"/>
+
+    <!-- 뉴스 제목 -->
+    <TextView
+        android:id="@+id/txt_news_title"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:text="왕좌를 노린 배신"
+        android:textColor="#FFFFFF"
+        android:textSize="17sp"
+        android:textStyle="bold"/>
+
+    <!-- 관련 선수 또는 작성자 -->
+    <TextView
+        android:id="@+id/txt_news_author"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
+        android:text="메이스 콜 · 타이탄 크로스"
+        android:textColor="#BFC5E7"
+        android:textSize="12sp"/>
+
+    <!-- 뉴스 내용 -->
+    <TextView
+        android:id="@+id/txt_news_content"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="7dp"
+        android:text="뉴스 내용"
+        android:textColor="#E2E3EC"
+        android:textSize="14sp"
+        android:lineSpacingExtra="3dp"/>
+
+
+</LinearLayout>
