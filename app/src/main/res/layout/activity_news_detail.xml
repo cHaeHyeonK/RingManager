@@ -9,253 +9,36 @@
     android:fitsSystemWindows="true"
     tools:context=".News.NewsDetailActivity">
 
-    <!-- 상단 메뉴 -->
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="60dp"
-        android:orientation="horizontal"
-        android:gravity="center_vertical"
-        android:paddingStart="12dp"
-        android:paddingEnd="12dp"
-        android:background="#151725">
+   <LinearLayout
+       android:layout_width="match_parent"
+       android:layout_height="64dp"
+       android:orientation="horizontal"
+       android:gravity="center_vertical"
+       android:paddingStart="14dp"
+       android:paddingEnd="14dp">
+       
+       <TextView
+           android:id="@+id/btn_back"
+           android:layout_width="44dp"
+           android:layout_height="44dp"
+           android:gravity="center"
+           android:text="‹"
+           android:textColor="#FFFFFF"
+           android:textSize="32sp"
+           android:background="?attr/selectableItemBackground"
+           android:clickable="true"
+           android:focusable="true"
+           android:contentDescription="뒤로가기" />
 
-        <!-- 뒤로 가기 버튼 -->
-        <ImageButton
-            android:id="@+id/btn_back"
-            android:layout_width="44dp"
-            android:layout_height="44dp"
-            android:background="?attr/selectableItemBackgroundBorderless"
-            android:src="@drawable/ic_arrow_back"
-            android:padding="10dp"
-            android:contentDescription="뒤로 가기"/>
-
-        <!-- 상단 제목 -->
-        <TextView
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:layout_marginStart="12dp"
-            android:text="뉴스 상세"
-            android:textColor="#FFFFFF"
-            android:textSize="20sp"
-            android:textStyle="bold"/>
-
-        <!-- 공유 버튼 -->
-        <ImageButton
-            android:id="@+id/btn_share"
-            android:layout_width="44dp"
-            android:layout_height="44dp"
-            android:background="?attr/selectableItemBackgroundBorderless"
-            android:src="@drawable/ic_share"
-            android:padding="10dp"
-            android:contentDescription="뉴스 공유"/>
-
-    </LinearLayout>
-
-    <!-- 구분선 -->
-    <View
-        android:layout_width="match_parent"
-        android:layout_height="1dp"
-        android:background="#343746"/>
-
-    <!-- 상세 내용 스크롤 영역 -->
-    <ScrollView
-        android:layout_width="match_parent"
-        android:layout_height="0dp"
-        android:layout_weight="1"
-        android:fillViewport="true"
-        android:scrollbars="none">
-
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="vertical"
-            android:padding="18dp">
-
-            <!-- 뉴스 태그 영역 -->
-            <HorizontalScrollView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:scrollbars="none">
-
-                <LinearLayout
-                    android:id="@+id/detail_tag_container"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:orientation="horizontal"/>
-
-            </HorizontalScrollView>
-
-            <!-- 뉴스 제목 -->
-            <TextView
-                android:id="@+id/txt_detail_title"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="16dp"
-                android:textColor="#FFFFFF"
-                android:textSize="26sp"
-                android:textStyle="bold"
-                tools:text="왕좌를 노린 배신"/>
-
-            <!-- 작성자 -->
-            <TextView
-                android:id="@+id/txt_detail_author"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="10dp"
-                android:textColor="#BFC5E7"
-                android:textSize="14sp"
-                tools:text="메이스 콜 · 타이탄 크로스"/>
-
-            <!-- 작성 날짜 -->
-            <TextView
-                android:id="@+id/txt_detail_date"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="6dp"
-                android:textColor="#9297AD"
-                android:textSize="12sp"
-                tools:text="2026.12.04 10:30"/>
-
-            <!-- NewsAPI 뉴스 이미지 -->
-            <ImageView
-                android:id="@+id/img_news"
-                android:layout_width="match_parent"
-                android:layout_height="210dp"
-                android:layout_marginTop="20dp"
-                android:background="@drawable/bg_news_card"
-                android:clipToOutline="true"
-                android:scaleType="centerCrop"
-                android:contentDescription="뉴스 기사 이미지"
-                android:visibility="gone"
-                tools:visibility="visible"
-                tools:src="@android:drawable/ic_menu_gallery"/>
-
-            <!-- 상세 내용 제목 -->
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="22dp"
-                android:text="상세 내용"
-                android:textColor="#FFFFFF"
-                android:textSize="18sp"
-                android:textStyle="bold"/>
-
-            <!-- 뉴스 상세 본문 -->
-            <TextView
-                android:id="@+id/txt_detail_content"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
-                android:textColor="#E2E3EC"
-                android:textSize="15sp"
-                android:lineSpacingExtra="6dp"
-                android:textIsSelectable="true"
-                tools:text="IRON PACT의 2인자 메이스 콜이 리더 타이탄 크로스를 공격하고 팀을 떠났다."/>
-
-            <!-- 원본 기사 보기 버튼 -->
-            <androidx.appcompat.widget.AppCompatButton
-                android:id="@+id/btn_original_news"
-                android:layout_width="match_parent"
-                android:layout_height="48dp"
-                android:layout_marginTop="22dp"
-                android:background="@drawable/bg_comment_button"
-                android:text="원본 기사 전체 보기"
-                android:textColor="#FFFFFF"
-                android:textSize="14sp"
-                android:textStyle="bold"
-                android:textAllCaps="false"/>
-
-            <!-- 구분선 -->
-            <View
-                android:layout_width="match_parent"
-                android:layout_height="1dp"
-                android:layout_marginTop="25dp"
-                android:layout_marginBottom="20dp"
-                android:background="#343746"/>
-
-            <!-- 댓글 제목 및 개수 -->
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="horizontal"
-                android:gravity="center_vertical">
-
-                <ImageView
-                    android:layout_width="24dp"
-                    android:layout_height="24dp"
-                    android:src="@drawable/ic_comment"
-                    android:contentDescription="댓글"/>
-
-                <TextView
-                    android:id="@+id/txt_comment_count"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="10dp"
-                    android:text="댓글 0개"
-                    android:textColor="#FFFFFF"
-                    android:textSize="18sp"
-                    android:textStyle="bold"/>
-
-            </LinearLayout>
-
-            <!-- Firebase 댓글 목록 -->
-            <LinearLayout
-                android:id="@+id/comment_container"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="16dp"
-                android:orientation="vertical"/>
-
-        </LinearLayout>
-
-    </ScrollView>
-
-    <!-- 댓글 입력창 위 구분선 -->
-    <View
-        android:layout_width="match_parent"
-        android:layout_height="1dp"
-        android:background="#343746"/>
-
-    <!-- 하단 댓글 입력 영역 -->
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="horizontal"
-        android:gravity="center_vertical"
-        android:padding="12dp"
-        android:background="#222435">
-
-        <!-- 댓글 입력창 -->
-        <EditText
-            android:id="@+id/edit_comment"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:minHeight="48dp"
-            android:maxLines="4"
-            android:maxLength="500"
-            android:background="@drawable/bg_comment_input"
-            android:hint="댓글을 입력하세요..."
-            android:textColor="#FFFFFF"
-            android:textColorHint="#9297AD"
-            android:textSize="14sp"
-            android:inputType="textMultiLine"
-            android:padding="12dp"/>
-
-        <!-- 댓글 등록 버튼 -->
-        <androidx.appcompat.widget.AppCompatButton
-            android:id="@+id/btn_add_comment"
-            android:layout_width="72dp"
-            android:layout_height="48dp"
-            android:layout_marginStart="10dp"
-            android:background="@drawable/bg_comment_button"
-            android:text="등록"
-            android:textColor="#FFFFFF"
-            android:textSize="14sp"
-            android:textStyle="bold"
-            android:textAllCaps="false"/>
-
-    </LinearLayout>
+       <TextView
+           android:id="@+id/txt_page_title"
+           android:layout_width="0dp"
+           android:layout_height="wrap_content"
+           android:layout_weight="1"
+           android:layout_gravity="center"
+           android:text="뉴스 상세"
+           />
+       
+   </LinearLayout>
 
 </LinearLayout>
