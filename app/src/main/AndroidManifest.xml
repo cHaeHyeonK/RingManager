@@ -13,14 +13,13 @@
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:theme="@style/Theme.RingManager">
-        <activity
-            android:name=".Event.EventMainActivity"
-            android:exported="true" />
-
         <meta-data
             android:name="com.naver.maps.map.NCP_KEY_ID"
             android:value="35rmnfellx" />
 
+        <activity
+            android:name=".Event.EventMainActivity"
+            android:exported="true" />
         <activity
             android:name=".Player.PlayerActivity"
             android:exported="true" />

@@ -10,8 +10,14 @@
     
     <fragment
         android:id="@+id/map_fragment"
+        android:layout_width="500dp"
+        android:layout_height="500dp"
+        android:name="com.naver.maps.map.MapFragment" />
+
+    <Button
+        android:id="@+id/exBtn"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:name="com.naver.maps.map.MapFragment"/>
+        android:text="위치이동"/>
 
 </LinearLayout>
