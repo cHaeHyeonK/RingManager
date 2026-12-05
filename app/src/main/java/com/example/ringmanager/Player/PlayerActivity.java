@@ -18,10 +18,10 @@ import com.google.firebase.database.ValueEventListener;
 
 public class PlayerActivity extends AppCompatActivity {
 
-    private final FirebaseDatabase database = FirebaseDatabase.getInstance();
+    private FirebaseDatabase database = null;
 
     //DatabaseReference는 데이터베이스의 특정 위치로 연결하는 거
-    private final DatabaseReference databaseReference = database.getReference();
+    private DatabaseReference databaseReference = null;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -34,6 +34,8 @@ public class PlayerActivity extends AppCompatActivity {
             return insets;
         });
 
+        database = FirebaseDatabase.getInstance();
+        databaseReference = database.getReference();
         ReadPlayer();
     }
 

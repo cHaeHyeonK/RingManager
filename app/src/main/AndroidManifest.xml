@@ -15,7 +15,7 @@
         android:theme="@style/Theme.RingManager">
         <activity
             android:name=".Player.PlayerActivity"
-            android:exported="false" />
+            android:exported="true" />
         <activity
             android:name=".MainActivity"
             android:exported="true">
@@ -25,9 +25,6 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
-        <activity
-            android:name=".News.NewsActivity"
-            android:exported="false" />
     </application>
 
 </manifest>
