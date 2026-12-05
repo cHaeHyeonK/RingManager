@@ -71,4 +71,6 @@ dependencies {
 
     implementation(platform("com.google.firebase:firebase-bom:35.2.0"))
     implementation("com.google.firebase:firebase-analytics")
+
+    implementation("com.naver.maps:map-sdk:3.18.0")
 }
