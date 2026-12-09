@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- 비활성화 상태 -->
+    <item android:state_enabled="false">
+        <shape>
+            <solid android:color="#343746"/>
+            <corners android:radius="10dp"/>
+        </shape>
+    </item>
+
+    <!-- 클릭 상태 -->
+    <item android:state_pressed="true">
+        <shape>
+            <solid android:color="#E31837"/>
+            <corners android:radius="10dp"/>
+        </shape>
+    </item>
+
+    <!-- 기본 상태 -->
+    <item>
+        <shape>
+            <solid android:color="#A91529"/>
+            <corners android:radius="10dp"/>
+        </shape>
+    </item>
+
+</selector>

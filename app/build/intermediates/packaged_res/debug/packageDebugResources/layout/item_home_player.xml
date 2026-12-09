@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="115dp"
+    android:layout_height="wrap_content"
+    android:layout_marginTop="8dp"
+    android:orientation="vertical"
+    android:background="@drawable/bg_home_card"
+    android:clipToOutline="true">
+
+    <ImageView
+        android:id="@+id/img_home_player"
+        android:layout_width="match_parent"
+        android:layout_height="140dp"
+        android:background="#252525"
+        android:src="@drawable/ic_profile"
+        android:scaleType="fitCenter"
+        android:contentDescription="선수 사진"/>
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="2dp"
+        android:background="#E31837"/>
+
+    <TextView
+        android:id="@+id/txt_home_player_name"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingStart="8dp"
+        android:paddingEnd="8dp"
+        android:paddingTop="8dp"
+        android:textColor="#FFFFFF"
+        android:textSize="13sp"
+        android:textStyle="bold"
+        android:maxLines="2"
+        tools:text="Cody Rhodes"/>
+
+    <TextView
+        android:id="@+id/txt_home_player_brand"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingStart="8dp"
+        android:paddingEnd="8dp"
+        android:paddingBottom="10dp"
+        android:textColor="#FF4455"
+        android:textSize="11sp"
+        tools:text="SMACKDOWN"/>
+
+</LinearLayout>

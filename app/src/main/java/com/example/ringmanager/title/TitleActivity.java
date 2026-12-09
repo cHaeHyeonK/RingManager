@@ -516,10 +516,11 @@ public class TitleActivity extends AppCompatActivity {
                             || title.getChampionName()
                             .toLowerCase(Locale.ROOT)
                             .contains(keyword);
-        }
 
-        if (brandMatch && searchMatch) {
-            filtered.add(title);
+
+            if (brandMatch && searchMatch) {
+                filtered.add(title);
+            }
         }
 
         titleAdapter.setTitles(filtered);

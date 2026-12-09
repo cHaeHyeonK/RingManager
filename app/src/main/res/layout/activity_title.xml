@@ -242,7 +242,6 @@
                 android:layout_width="55dp"
                 android:layout_height="32dp"
                 android:gravity="center"
-                android:background="@drawable/bg_selected_nav"
                 android:text="👑"
                 android:textSize="22sp"/>
 
@@ -269,6 +268,7 @@
                 android:text="♜"
                 android:textSize="22sp"
                 android:textColor="#BFC5E7"
+                android:background="@drawable/bg_selected_nav"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"/>
 
