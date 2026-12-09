@@ -2,6 +2,7 @@ package com.example.ringmanager.Event;
 
 import android.graphics.Color;
 import android.os.Bundle;
+import android.util.Log;
 import android.view.View;
 import android.widget.Button;
 import android.widget.CompoundButton;
@@ -15,13 +16,23 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
+import com.example.ringmanager.Event.Payment.ApiService;
+import com.example.ringmanager.Event.Payment.PaymentRequestDTO;
+import com.example.ringmanager.Event.Payment.PaymentResponseDTO;
+import com.example.ringmanager.Event.Payment.RetrofitClient;
 import com.example.ringmanager.R;
+
+import retrofit2.Call;
+import retrofit2.Callback;
+import retrofit2.Response;
 
 public class SelectSeatActivity extends AppCompatActivity {
 
 
     ToggleButton seatBtn1, seatBtn2, seatBtn3;
     Button selectBtn, cancelBtn;
+
+    private ApiService apiService;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -34,12 +45,14 @@ public class SelectSeatActivity extends AppCompatActivity {
             return insets;
         });
 
+        //apiService의 객체 생성해줌 (readyPayment 구현할 필요 x)
+        apiService = RetrofitClient.getRetrofit().create(ApiService.class);
+
         seatBtn1 = findViewById(R.id.seatBtn1);
         seatBtn2 = findViewById(R.id.seatBtn2);
         seatBtn3 = findViewById(R.id.seatBtn3);
 
         selectBtn = findViewById(R.id.selectBtn);
-        cancelBtn = findViewById(R.id.cancelBtn);
 
         seatBtn1.setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener() {
             @Override
@@ -77,18 +90,12 @@ public class SelectSeatActivity extends AppCompatActivity {
             }
         });
 
-        cancelBtn.setOnClickListener(new View.OnClickListener() {
-            @Override
-            //갱신이 안 됨ㅜㅜ
-            public void onClick(View v) {
-                cancelSeatSelect();
-            }
-        });
 
         selectBtn.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
                 Toast.makeText(getApplicationContext(), "보내기", Toast.LENGTH_SHORT).show();
+                requestPayment();
             }
         });
     }
@@ -97,5 +104,47 @@ public class SelectSeatActivity extends AppCompatActivity {
         seatBtn1.setEnabled(true);
         seatBtn2.setEnabled(true);
         seatBtn3.setEnabled(true);
+    }
+
+    private void requestPayment() {
+        PaymentRequestDTO request = new PaymentRequestDTO(
+                "좌석1",
+                2,
+                20000,
+                0
+        );
+
+        Call<PaymentResponseDTO> call = apiService.testServer(request);
+
+        //비동기 통신 (서버 응답 기다리는 동안 화면 안 멈춤)
+        call.enqueue(new Callback<PaymentResponseDTO>() {
+            @Override
+            public void onResponse(Call<PaymentResponseDTO> call, Response<PaymentResponseDTO> response) {
+                if(response.isSuccessful()) {
+                    Log.d("PAYMENT", "서버 응답 성공!");
+                    String result = response.body().getResult();
+                    String message = response.body().getMessage();
+
+                    Toast.makeText(getApplicationContext(), result + " : " + message, Toast.LENGTH_SHORT).show();
+                }
+
+                else {
+                    Log.e("PAYMENT", "서버 응답 실패");
+
+                    try {
+                        Log.e("PAYMENT", response.errorBody().string());
+                    } catch (Exception e) {
+                        e.printStackTrace();
+                    }
+                }
+
+
+            }
+
+            @Override
+            public void onFailure(Call<PaymentResponseDTO> call, Throwable throwable) {
+                Log.e("PAYMENT", "통신오류 : " + throwable.getMessage());
+            }
+        });
     }
 }

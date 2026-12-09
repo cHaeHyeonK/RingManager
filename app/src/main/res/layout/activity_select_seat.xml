@@ -55,14 +55,6 @@
             android:layout_marginRight="10dp"
             android:text="결제"/>
 
-        <Button
-            android:id="@+id/cancelBtn"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginLeft="10dp"
-            android:layout_marginRight="10dp"
-            android:text="취소"/>
-
     </LinearLayout>
 
 </LinearLayout>
