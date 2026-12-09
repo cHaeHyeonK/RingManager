@@ -164,22 +164,22 @@ public class NewsDetailActivity extends AppCompatActivity {
     private void initViews() {
 
         txtTitle =
-                findViewById(R.id.txt_detail_title);
+                findViewById(R.id.detail_title);
 
         txtAuthor =
-                findViewById(R.id.txt_detail_author);
+                findViewById(R.id.detail_author);
 
         txtDate =
-                findViewById(R.id.txt_detail_date);
+                findViewById(R.id.detail_date);
 
         txtContent =
-                findViewById(R.id.txt_detail_content);
+                findViewById(R.id.detail_content);
 
         newsImage =
-                findViewById(R.id.img_news);
+                findViewById(R.id.detail_image);
 
         tagContainer =
-                findViewById(R.id.detail_tag_container);
+                findViewById(R.id.detail_tags);
 
         commentContainer =
                 findViewById(R.id.comment_container);
@@ -191,10 +191,10 @@ public class NewsDetailActivity extends AppCompatActivity {
                 findViewById(R.id.edit_comment);
 
         btnAddComment =
-                findViewById(R.id.btn_add_comment);
+                findViewById(R.id.btn_comment);
 
         btnOriginalNews =
-                findViewById(R.id.btn_original_news);
+                findViewById(R.id.btn_original);
     }
 
     // ========================================
@@ -534,17 +534,17 @@ public class NewsDetailActivity extends AppCompatActivity {
 
         TextView commentAuthor =
                 view.findViewById(
-                        R.id.txt_comment_author
+                        R.id.comment_author
                 );
 
         TextView commentContent =
                 view.findViewById(
-                        R.id.txt_comment_content
+                        R.id.comment_content
                 );
 
         TextView commentDate =
                 view.findViewById(
-                        R.id.txt_comment_date
+                        R.id.comment_date
                 );
 
         View btnDelete =

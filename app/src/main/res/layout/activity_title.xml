@@ -1,0 +1,311 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/title_root"
+    android:layout_marginBottom="12dp"
+    android:background="#090909"
+    android:orientation="vertical"
+    android:fitsSystemWindows="true"
+    tools:context=".title.TitleActivity">
+
+    <!-- 상단 툴바 -->
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="65dp"
+        android:paddingStart="12dp"
+        android:paddingEnd="8dp">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_centerVertical="true"
+            android:text="┃ RINGMANAGER"
+            android:textColor="#FFFFFF"
+            android:textSize="20sp"
+            android:textStyle="bold" />
+
+        <ImageButton
+            android:id="@+id/btn_title_search"
+            android:layout_width="45dp"
+            android:layout_height="45dp"
+            android:layout_alignParentEnd="true"
+            android:layout_centerVertical="true"
+            android:background="@android:color/transparent"
+            android:src="@android:drawable/ic_menu_search"
+            app:tint="#FFFFFF"
+            android:contentDescription="타이틀 검색"/>
+    </RelativeLayout>
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="2dp"
+        android:background="#E31837"/>
+
+    <!-- 페이지 제목 -->
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="14dp"
+        android:layout_marginTop="20dp"
+        android:text="WWE 챔피언십"
+        android:textColor="#FFFFFF"
+        android:textSize="26sp"
+        android:textStyle="bold"/>
+
+    <TextView
+        android:id="@+id/txt_title_count"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="14dp"
+        android:layout_marginTop="5dp"
+        android:text="챔피언십 불러오는 중..."
+        android:textColor="#999999"
+        android:textSize="12sp"/>
+    <!-- 검색창 -->
+    <EditText
+        android:id="@+id/edit_title_search"
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:layout_margin="12dp"
+        android:background="@drawable/bg_title_card"
+        android:paddingStart="14dp"
+        android:paddingEnd="14dp"
+        android:hint="타이틀 또는 챔피언 검색"
+        android:textColor="#FFFFFF"
+        android:textColorHint="#888888"
+        android:inputType="text"
+        android:singleLine="true"
+        android:visibility="gone"/>
+
+    <!-- 브랜드 필터 -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="42dp"
+        android:layout_margin="12dp"
+        android:orientation="horizontal">
+
+        <TextView
+            android:id="@+id/filter_all"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:layout_marginEnd="5dp"
+            android:background="@drawable/bg_title_filter"
+            android:gravity="center"
+            android:text="전체"
+            android:textColor="#FFFFFF"
+            android:textSize="13sp"/>
+
+        <TextView
+            android:id="@+id/filter_raw"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:layout_marginEnd="5dp"
+            android:background="@drawable/bg_title_filter"
+            android:gravity="center"
+            android:text="RAW"
+            android:textColor="#FFFFFF"
+            android:textSize="13sp"/>
+        <TextView
+            android:id="@+id/filter_smackdown"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1.5"
+            android:layout_marginEnd="5dp"
+            android:background="@drawable/bg_title_filter"
+            android:gravity="center"
+            android:text="SmackDown"
+            android:textColor="#FFFFFF"
+            android:textSize="12sp"/>
+        <TextView
+            android:id="@+id/filter_nxt"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:background="@drawable/bg_title_filter"
+            android:gravity="center"
+            android:text="NXT"
+            android:textColor="#FFFFFF"
+            android:textSize="13sp"/>
+    </LinearLayout>
+
+    <!-- 타이틀 목록 -->
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/recycler_titles"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_marginStart="12dp"
+            android:layout_marginEnd="12dp"
+            android:layout_marginBottom="12dp"
+            android:clipToPadding="false"
+            tools:listitem="@layout/item_title"/>
+
+        <ProgressBar
+            android:id="@+id/title_progress"
+            android:layout_width="45dp"
+            android:layout_height="45dp"
+            android:layout_gravity="center"
+            android:indeterminateTint="#E31837"/>
+
+        <TextView
+            android:id="@+id/txt_title_empty"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:gravity="center"
+            android:textSize="14sp"
+            android:textColor="#999999"
+            android:text="등록된 타이틀이 없습니다"/>
+    </FrameLayout>
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="#E31837"/>
+
+    <!-- 하단 네비게이션 -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="66dp"
+        android:orientation="horizontal"
+        android:background="#111111">
+
+        <!-- 선수 -->
+        <LinearLayout
+            android:id="@+id/nav_player"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:orientation="vertical">
+
+            <TextView
+                android:text="♧"
+                android:textSize="22sp"
+                android:textColor="#BFC5E7"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"/>
+
+            <TextView
+                android:text="선수"
+                android:textSize="12sp"
+                android:textColor="#BFC5E7"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"/>
+
+        </LinearLayout>
+
+        <!-- 이벤트 -->
+        <LinearLayout
+            android:id="@+id/nav_event"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:orientation="vertical">
+
+            <TextView
+                android:text="▢"
+                android:textSize="22sp"
+                android:textColor="#BFC5E7"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"/>
+
+            <TextView
+                android:text="이벤트"
+                android:textSize="12sp"
+                android:textColor="#BFC5E7"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"/>
+
+        </LinearLayout>
+
+        <!-- REDLINE 선택 메뉴 -->
+        <LinearLayout
+            android:id="@+id/nav_home"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:orientation="vertical">
+
+            <TextView
+                android:layout_width="55dp"
+                android:layout_height="32dp"
+                android:gravity="center"
+                android:background="@drawable/bg_selected_nav"
+                android:text="👑"
+                android:textSize="22sp"/>
+
+            <TextView
+                android:text="RM"
+                android:textSize="12sp"
+                android:textStyle="bold"
+                android:textColor="#FFFFFF"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"/>
+
+        </LinearLayout>
+
+        <!-- 타이틀 -->
+        <LinearLayout
+            android:id="@+id/nav_title"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:orientation="vertical">
+
+            <TextView
+                android:text="♜"
+                android:textSize="22sp"
+                android:textColor="#BFC5E7"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"/>
+
+            <TextView
+                android:text="타이틀"
+                android:textSize="12sp"
+                android:textColor="#BFC5E7"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"/>
+
+        </LinearLayout>
+
+        <!-- 뉴스 -->
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:orientation="vertical">
+
+            <TextView
+                android:text="▤"
+                android:textSize="22sp"
+                android:textColor="#BFC5E7"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"/>
+
+            <TextView
+                android:id="@+id/nav_news"
+                android:text="뉴스"
+                android:textSize="12sp"
+                android:textColor="#BFC5E7"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"/>
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+</LinearLayout>

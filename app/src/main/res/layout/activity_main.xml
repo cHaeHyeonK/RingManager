@@ -6,21 +6,22 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:background="#151725"
+    android:background="#090909"
     tools:context=".MainActivity">
 
     <!-- 상단 툴바 -->
     <RelativeLayout
         android:layout_width="match_parent"
-        android:layout_height="80dp"
-        android:gravity="center_vertical">
+        android:layout_height="65dp"
+        android:paddingStart="12dp"
+        android:paddingEnd="8dp">
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_centerVertical="true"
             android:text="┃ RINGMANAGER"
-            android:textColor="#F5F3FF"
+            android:textColor="#FFFFFF"
             android:textSize="20sp"
             android:textStyle="bold" />
 
@@ -39,12 +40,18 @@
             android:contentDescription="프로필"/>
 
     </RelativeLayout>
+    
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="2dp"
+        android:background="#E31837"/>
 
 
 
 
     <!-- 스크롤 가능한 메인 화면 -->
     <ScrollView
+        android:id="@+id/home_scroll"
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1"
@@ -55,12 +62,11 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:paddingStart="10dp"
-            android:paddingEnd="10dp"
-            android:paddingBottom="15dp">
+            android:padding="12dp">
 
             <!-- 메인 이벤트 카드 -->
             <LinearLayout
+                android:id="@+id/main_event_card"
                 android:layout_width="match_parent"
                 android:layout_height="225dp"
                 android:orientation="vertical"
@@ -69,168 +75,210 @@
                 android:background="@drawable/bg_event_card">
 
                 <TextView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:gravity="end"
-                    android:text=""
-                    android:textColor="#B9BFEA"
-                    android:textSize="9sp"
-                    android:layout_weight="1"/>
-
-                <LinearLayout
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:orientation="horizontal"
-                    android:layout_marginBottom="10dp">
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="25dp"
-                        android:gravity="center"
-                        android:paddingStart="12dp"
-                        android:paddingEnd="12dp"
-                        android:background="#514477"
-                        android:text="다음 PPV"
-                        android:textColor="#FFFFFF"
-                        android:textSize="11sp"/>
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="25dp"
-                        android:layout_marginStart="6dp"
-                        android:gravity="center"
-                        android:paddingStart="12dp"
-                        android:paddingEnd="12dp"
-                        android:background="@drawable/bg_outline"
-                        android:text="D-20"
-                        android:textColor="#FFFFFF"
-                        android:textSize="11sp"/>
-
-                </LinearLayout>
+                    android:background="#E31837"
+                    android:padding="6dp"
+                    android:text="NEXT WWE EVENT"
+                    android:textColor="#FFFFFF"
+                    android:textSize="11sp"
+                    android:textStyle="bold"/>
+                
+                <TextView
+                    android:id="@+id/txt_main_event_dday"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:textColor="#FF7788"
+                    android:textSize="13sp"/>
 
                 <TextView
+                    android:id="@+id/txt_main_event_name"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="IRON CROWN 2026"
+                    android:layout_marginTop="8dp"
+                    android:text="이벤트 불러오는중..."
                     android:textColor="#FFFFFF"
-                    android:textSize="30sp"
-                    android:textStyle="bold"
-                    android:singleLine="true"
-                    android:includeFontPadding="false"/>
+                    android:textSize="25sp"
+                    android:textStyle="bold"/>
 
                 <TextView
+                    android:id="@+id/txt_main_event_date"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:textColor="#DDDDDD"
+                    android:textSize="13sp"/>
+                <TextView
+                    android:id="@+id/txt_main_event_location"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="6dp"
-                    android:text="2026.10.18 (일) · KSPO 돔, 서울"
-                    android:textColor="#D9DEFF"
-                    android:textSize="12sp"/>
+                    android:textColor="#FFFFFF"
+                    android:textSize="13sp"/>
+            </LinearLayout>
+
+            <!-- 최신 뉴스 제목 -->
+            <RelativeLayout
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:layout_marginTop="15dp">
 
                 <TextView
-                    android:layout_width="match_parent"
+                    android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="14dp"
-                    android:text="메인 이벤트 · TITAN KROSS vs MASON COLE"
+                    android:layout_centerVertical="true"
+                    android:text="최신뉴스"
                     android:textColor="#FFFFFF"
-                    android:textSize="12sp"
+                    android:textSize="20sp"
                     android:textStyle="bold"/>
 
-            </LinearLayout>
+                <TextView
+                    android:id="@+id/btn_all_news"
+                    android:layout_width="wrap_content"
+                    android:layout_height="match_parent"
+                    android:layout_alignParentEnd="true"
+                    android:gravity="center"
+                    android:text="전체 보기 ›"
+                    android:textColor="#FF4455"
+                    android:textSize="13sp"/>
 
-            <!-- 다음 경기 -->
+            </RelativeLayout>
+
             <LinearLayout
+                android:id="@+id/home_news_container"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:layout_marginTop="34dp">
+                android:orientation="vertical"/>
 
-                <RelativeLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="42dp">
+            <!-- 선수 정보 제목 -->
+            <RelativeLayout
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:layout_marginTop="15dp">
 
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_centerVertical="true"
-                        android:text="다음 경기"
-                        android:textColor="#FFFFFF"
-                        android:textSize="20sp"/>
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_centerVertical="true"
+                    android:text="WWE 슈퍼스타"
+                    android:textColor="#FFFFFF"
+                    android:textSize="20sp"
+                    android:textStyle="bold"/>
 
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_alignParentEnd="true"
-                        android:layout_centerVertical="true"
-                        android:text="전체 보기"
-                        android:textColor="#9A91FF"
-                        android:textSize="13sp"/>
+                <TextView
+                    android:id="@+id/btn_all_players"
+                    android:layout_width="wrap_content"
+                    android:layout_height="match_parent"
+                    android:layout_alignParentEnd="true"
+                    android:gravity="center"
+                    android:text="전체보기 ›"
+                    android:textColor="#FF4455"
+                    android:textSize="13sp"/>
 
-                </RelativeLayout>
 
-                <!-- 경기 1 -->
-                <include
-                    layout="@layout/item_match"
-                    android:layout_width="match_parent"
-                    android:layout_height="68dp"/>
+            </RelativeLayout>
 
-                <!-- 경기 2 -->
-                <include
-                    layout="@layout/item_match"
-                    android:layout_width="match_parent"
-                    android:layout_height="68dp"/>
+            <HorizontalScrollView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:padding="15dp"
+                android:scrollbars="none">
 
-                <!-- 경기 3 -->
-                <include
-                    layout="@layout/item_match"
-                    android:layout_width="match_parent"
-                    android:layout_height="68dp"/>
+                <LinearLayout
+                    android:id="@+id/home_player_container"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"/>
 
-            </LinearLayout>
+            </HorizontalScrollView>
+
+            <!-- 챔피언십 제목 -->
+            <RelativeLayout
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:layout_marginTop="15dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_centerVertical="true"
+                    android:text="WWE챔피언십"
+                    android:textColor="#FFFFFF"
+                    android:textSize="20sp"
+                    android:textStyle="bold"/>
+
+                <TextView
+                    android:id="@+id/btn_all_titles"
+                    android:layout_width="wrap_content"
+                    android:layout_height="match_parent"
+                    android:layout_alignParentEnd="true"
+                    android:gravity="center"
+                    android:text="전체보기 ›"
+                    android:textColor="#FF4455"
+                    android:textSize="13sp"/>
+
+            </RelativeLayout>
+
+            <LinearLayout
+                android:id="@+id/home_title_container"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"/>
+
+            <!-- 다음 이벤트 제목 -->
+            <RelativeLayout
+                android:layout_width="wrap_content"
+                android:layout_height="48dp"
+                android:layout_marginTop="15dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_centerVertical="true"
+                    android:text="다음 이벤트"
+                    android:textColor="#FFFFFF"
+                    android:textSize="20sp"
+                    android:textStyle="bold"/>
+
+                <TextView
+                    android:id="@+id/btn_all_events"
+                    android:layout_width="wrap_content"
+                    android:layout_height="match_parent"
+                    android:layout_alignParentEnd="true"
+                    android:gravity="center"
+                    android:text="전체보기 ›"
+                    android:textColor="#FF4455"
+                    android:textSize="13sp"/>
+
+            </RelativeLayout>
+
+            <LinearLayout
+                android:id="@+id/home_event_container"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"/>
 
             <!-- 최근 경기 -->
-            <LinearLayout
+            <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:layout_marginTop="24dp">
+                android:layout_marginTop="24dp"
+                android:text="최근경기"
+                android:textColor="#FFFFFF"
+                android:textSize="20sp"
+                android:textStyle="bold"/>
 
-                <RelativeLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="42dp">
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:padding="15dp"
+                android:text="등록된 경기 결과가 없습니다."
+                android:textColor="#999999"
+                android:textSize="13sp"/>
 
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_centerVertical="true"
-                        android:text="최근 경기"
-                        android:textColor="#FFFFFF"
-                        android:textSize="20sp"/>
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_alignParentEnd="true"
-                        android:layout_centerVertical="true"
-                        android:text="전체 보기"
-                        android:textColor="#9A91FF"
-                        android:textSize="13sp"/>
-
-                </RelativeLayout>
-
-                <include
-                    layout="@layout/item_recent_match"
-                    android:layout_width="match_parent"
-                    android:layout_height="78dp"/>
-
-                <include
-                    layout="@layout/item_recent_match"
-                    android:layout_width="match_parent"
-                    android:layout_height="78dp"/>
-
-            </LinearLayout>
 
         </LinearLayout>
-
     </ScrollView>
 
     <!-- 하단 네비게이션 -->
@@ -238,12 +286,11 @@
         android:layout_width="match_parent"
         android:layout_height="66dp"
         android:orientation="horizontal"
-        android:gravity="center"
-        android:background="#222435"
-        android:elevation="8dp">
+        android:background="#111111">
 
         <!-- 선수 -->
         <LinearLayout
+            android:id="@+id/nav_player"
             android:layout_width="0dp"
             android:layout_height="match_parent"
             android:layout_weight="1"
@@ -268,6 +315,7 @@
 
         <!-- 이벤트 -->
         <LinearLayout
+            android:id="@+id/nav_event"
             android:layout_width="0dp"
             android:layout_height="match_parent"
             android:layout_weight="1"
@@ -292,6 +340,7 @@
 
         <!-- REDLINE 선택 메뉴 -->
         <LinearLayout
+            android:id="@+id/nav_home"
             android:layout_width="0dp"
             android:layout_height="match_parent"
             android:layout_weight="1"
@@ -304,8 +353,7 @@
                 android:gravity="center"
                 android:background="@drawable/bg_selected_nav"
                 android:text="👑"
-                android:textSize="25sp"
-                android:textColor="#FFFFFF"/>
+                android:textSize="22sp"/>
 
             <TextView
                 android:text="RM"
@@ -319,6 +367,7 @@
 
         <!-- 타이틀 -->
         <LinearLayout
+            android:id="@+id/nav_title"
             android:layout_width="0dp"
             android:layout_height="match_parent"
             android:layout_weight="1"
@@ -357,6 +406,7 @@
                 android:layout_height="wrap_content"/>
 
             <TextView
+                android:id="@+id/nav_news"
                 android:text="뉴스"
                 android:textSize="12sp"
                 android:textColor="#BFC5E7"

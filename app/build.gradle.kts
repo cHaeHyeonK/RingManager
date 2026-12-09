@@ -4,7 +4,9 @@ plugins {
     alias(libs.plugins.google.gms.google.services)
 }
 val localProperties = Properties().apply {
-    load(rootProject.file("local.properties").inputStream())
+    rootProject.file("local.properties").inputStream().use {
+        load(it)
+    }
 }
 android {
     namespace = "com.example.ringmanager"
@@ -57,6 +59,7 @@ dependencies {
     testImplementation(libs.junit)
     androidTestImplementation(libs.ext.junit)
     androidTestImplementation(libs.espresso.core)
+    implementation("com.google.firebase:firebase-database")
 
     // Firebase
     implementation(platform(libs.firebase.bom))

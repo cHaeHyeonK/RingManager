@@ -5,7 +5,7 @@ import retrofit2.converter.gson.GsonConverterFactory;
 
 public class RetrofitClient {
     private static final String BASE_URL =
-            "https://newsapi.org";
+            "https://newsapi.org/v2/";
 
     private static Retrofit retrofit;
 
@@ -22,5 +22,10 @@ public class RetrofitClient {
         }
 
         return retrofit;
+    }
+
+    public  static  NewsApiService getApiService(){
+
+        return getClient().create(NewsApiService.class);
     }
 }
