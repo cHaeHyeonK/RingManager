@@ -26,7 +26,7 @@ import com.naver.maps.map.overlay.Marker;
 public class EventMainActivity extends AppCompatActivity implements OnMapReadyCallback {
 
     private NaverMap naverMap;
-    public Button btn;
+    public Button exBtn;
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -39,7 +39,7 @@ public class EventMainActivity extends AppCompatActivity implements OnMapReadyCa
         });
 
         //예시 위치 이동용 버튼 (이후 팝업창 열면 실행되는 걸로 수정)
-        btn = findViewById(R.id.exBtn);
+        exBtn = findViewById(R.id.exBtn);
 
         //기본 지도 세팅
         FragmentManager fm = getSupportFragmentManager();
@@ -51,7 +51,7 @@ public class EventMainActivity extends AppCompatActivity implements OnMapReadyCa
 
         mapFragment.getMapAsync(this);
 
-        btn.setOnClickListener(new View.OnClickListener() {
+        exBtn.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
                 onLocation(-31.948434, 115.85211);

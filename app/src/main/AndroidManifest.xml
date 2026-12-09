@@ -13,6 +13,10 @@
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:theme="@style/Theme.RingManager">
+        <activity
+            android:name=".Event.SelectSeatActivity"
+            android:exported="true" />
+
         <meta-data
             android:name="com.naver.maps.map.NCP_KEY_ID"
             android:value="35rmnfellx" />
@@ -23,7 +27,6 @@
         <activity
             android:name=".Player.PlayerActivity"
             android:exported="true" />
-
         <activity
             android:name=".MainActivity"
             android:exported="true">
