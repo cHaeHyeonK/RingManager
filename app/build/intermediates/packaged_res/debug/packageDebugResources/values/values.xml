@@ -3,13 +3,13 @@
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
     <string name="app_name">RingManager</string>
-    <string name="firebase_database_url" translatable="false">https://ringmanager-329be-default-rtdb.asia-southeast1.firebasedatabase.app</string>
-    <string name="gcm_defaultSenderId" translatable="false">16503376641</string>
-    <string name="google_api_key" translatable="false">AIzaSyCIDDppUwSaTlBqa522gH_ZfUm9ld7sC14</string>
-    <string name="google_app_id" translatable="false">1:16503376641:android:53e09b99f599414b7aa900</string>
-    <string name="google_crash_reporting_api_key" translatable="false">AIzaSyCIDDppUwSaTlBqa522gH_ZfUm9ld7sC14</string>
-    <string name="google_storage_bucket" translatable="false">ringmanager-329be.firebasestorage.app</string>
-    <string name="project_id" translatable="false">ringmanager-329be</string>
+    <string name="firebase_database_url" translatable="false">https://ringmanager-default-rtdb.asia-southeast1.firebasedatabase.app</string>
+    <string name="gcm_defaultSenderId" translatable="false">139586104278</string>
+    <string name="google_api_key" translatable="false">AIzaSyDnWU8rrFWucxeM0U-Y1aHlGm5TQOm20zs</string>
+    <string name="google_app_id" translatable="false">1:139586104278:android:d5cafcae8d4f11f05ad277</string>
+    <string name="google_crash_reporting_api_key" translatable="false">AIzaSyDnWU8rrFWucxeM0U-Y1aHlGm5TQOm20zs</string>
+    <string name="google_storage_bucket" translatable="false">ringmanager.firebasestorage.app</string>
+    <string name="project_id" translatable="false">ringmanager</string>
     <style name="Base.Theme.RingManager" parent="Theme.Material3.DayNight.NoActionBar">
         
         
