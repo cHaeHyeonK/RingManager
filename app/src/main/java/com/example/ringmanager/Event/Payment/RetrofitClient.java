@@ -5,7 +5,7 @@ import retrofit2.converter.gson.GsonConverterFactory;
 
 public class RetrofitClient {
     public static Retrofit retrofit = null;
-    public static final String BASE_URL = "http://192.168.123.108:8080";
+    public static final String BASE_URL = "http://192.168.123.107:8080";
 
     public static final Retrofit getRetrofit() {
         if(retrofit == null) {

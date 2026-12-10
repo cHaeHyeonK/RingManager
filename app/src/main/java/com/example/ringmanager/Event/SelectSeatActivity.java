@@ -1,6 +1,8 @@
 package com.example.ringmanager.Event;
 
+import android.content.Intent;
 import android.graphics.Color;
+import android.net.Uri;
 import android.os.Bundle;
 import android.util.Log;
 import android.view.View;
@@ -17,6 +19,7 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
 import com.example.ringmanager.Event.Payment.ApiService;
+import com.example.ringmanager.Event.Payment.KakaoReadyResponseDTO;
 import com.example.ringmanager.Event.Payment.PaymentRequestDTO;
 import com.example.ringmanager.Event.Payment.PaymentResponseDTO;
 import com.example.ringmanager.Event.Payment.RetrofitClient;
@@ -114,18 +117,19 @@ public class SelectSeatActivity extends AppCompatActivity {
                 0
         );
 
-        Call<PaymentResponseDTO> call = apiService.testServer(request);
+        Call<KakaoReadyResponseDTO> call = apiService.readyPayment(request);
 
         //비동기 통신 (서버 응답 기다리는 동안 화면 안 멈춤)
-        call.enqueue(new Callback<PaymentResponseDTO>() {
+        call.enqueue(new Callback<KakaoReadyResponseDTO>() {
             @Override
-            public void onResponse(Call<PaymentResponseDTO> call, Response<PaymentResponseDTO> response) {
+            public void onResponse(Call<KakaoReadyResponseDTO> call, Response<KakaoReadyResponseDTO> response) {
                 if(response.isSuccessful()) {
                     Log.d("PAYMENT", "서버 응답 성공!");
-                    String result = response.body().getResult();
-                    String message = response.body().getMessage();
+                    String url = response.body().getNext_redirect_app_url();
 
-                    Toast.makeText(getApplicationContext(), result + " : " + message, Toast.LENGTH_SHORT).show();
+                    Intent intent = new Intent(Intent.ACTION_VIEW, Uri.parse(url));
+                    startActivity(intent);
+
                 }
 
                 else {
@@ -142,7 +146,7 @@ public class SelectSeatActivity extends AppCompatActivity {
             }
 
             @Override
-            public void onFailure(Call<PaymentResponseDTO> call, Throwable throwable) {
+            public void onFailure(Call<KakaoReadyResponseDTO> call, Throwable throwable) {
                 Log.e("PAYMENT", "통신오류 : " + throwable.getMessage());
             }
         });
