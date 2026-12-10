@@ -1,18 +1,23 @@
+
 package com.example.ringmanager.News;
 
 import retrofit2.Call;
 import retrofit2.http.GET;
-import retrofit2.http.Header;
 import retrofit2.http.Query;
 
 public interface NewsApiService {
 
-    @GET("v2/everything")
-    Call<NewsResponse> getNews(
-            @Query("q") String query,
-            @Query("language") String language,
-            @Query("sortBy") String sortBy,
-            @Query("pageSize") int pageSize,
-            @Header("X-Api-Key") String apiKey
+    @GET("search.json")
+    Call<NewsResponse> searchNews(
+
+            @Query("engine") String engine,
+
+            @Query("q") String keyword,
+
+            @Query("gl") String country,
+
+            @Query("hl") String language,
+
+            @Query("api_key") String apiKey
     );
 }

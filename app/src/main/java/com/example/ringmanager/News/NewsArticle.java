@@ -1,80 +1,96 @@
 package com.example.ringmanager.News;
 
+import com.google.gson.annotations.SerializedName;
+
+import java.util.List;
+
 public class NewsArticle {
-    public Source source;
+    public String title;
+
+    @SerializedName("link")
+    public String url;
+
+    @SerializedName("thumbnail")
+    public String urlToImage;
+
+    @SerializedName("date")
+    public String publishedAt;
+
+    @SerializedName("snippet")
+    public String description;
 
     public String author;
-    public String title;
-    public String description;
-    public String url;
-    public String urlToImage;
-    public String publishedAt;
     public String content;
-
-    public String storyId;
     public String tags;
+    public String storyId;
 
-    public boolean isStory = false;
+    public boolean isStory;
 
+    public Source source;
+
+    // 중첩된 뉴스 목록
+    public List<NewsArticle> stories;
+
+    // 뉴스 출처
     public static class Source {
-        public String id;
+
         public String name;
     }
 
+    // 기본 생성자
     public NewsArticle() {
     }
 
-    public NewsArticle(
-            String storyId,
-            String title,
-            String author,
-            String description,
-            String tags) {
-
-        this.storyId = storyId;
-        this.title = title;
-        this.author = author;
-        this.description = description;
-        this.tags = tags;
-        this.content = description;
-        this.isStory = true;
-    }
-
     public String getTitle() {
-        return title == null ? "제목 없음" : title;
-    }
 
-    public String getAuthor() {
-        return author == null ? "작성자 없음" : author;
-    }
-
-    public String getDescription() {
-        return description == null ? "" : description;
+        return title == null ? "" : title;
     }
 
     public String getSource() {
-        return source == null || source.name == null
-                ? "" : source.name;
+
+        if (source != null && source.name != null) {
+
+            return source.name;
+        }
+
+        return "Google News";
+    }
+
+    public String getAuthor() {
+
+        return author == null
+                ? getSource()
+                : author;
+    }
+
+    public String getDescription() {
+
+        if (description == null
+                || description.trim().isEmpty()) {
+
+            return "자세한 내용은 원문에서 확인하세요.";
+        }
+
+        return description;
     }
 
     public String getTags() {
 
-        if (isStory) {
-            return tags == null ? "스토리라인" : tags;
-        }
+        return tags == null ? "NEWS" : tags;
+    }
 
-        String text = (getTitle() + " " + getDescription())
-                .toUpperCase(java.util.Locale.ROOT);
+    public String getUrl() {
 
-        if (text.contains("WWE") && text.contains("AEW"))
-            return "WWE,AEW,뉴스";
+        return url == null ? "" : url;
+    }
 
-        if (text.contains("WWE"))
-            return "WWE,뉴스";
+    public String getImageUrl() {
 
-        if (text.contains("AEW"))
-            return "AEW,뉴스";
+        return urlToImage == null ? "" : urlToImage;
+    }
 
-        return "프로레슬링,뉴스";
+    public String getPublishedAt() {
+
+        return publishedAt == null ? "" : publishedAt;
     }
 }

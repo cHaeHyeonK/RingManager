@@ -1,21 +1,25 @@
+
 package com.example.ringmanager.News;
 
+import com.google.gson.annotations.SerializedName;
+
+import java.util.ArrayList;
 import java.util.List;
 
 public class NewsResponse {
-    private String status;
-    private int totalResults;
-    private List<NewsArticle> articles;
 
-    public String getStatus() {
-        return status;
-    }
+    @SerializedName("news_results")
+    private List<NewsArticle> newsResults;
 
-    public int getTotalResults() {
-        return totalResults;
-    }
+    public String error;
 
-    public List<NewsArticle> getArticles() {
-        return articles;
+    public List<NewsArticle> getNewsResults() {
+
+        if (newsResults == null) {
+
+            return new ArrayList<>();
+        }
+
+        return newsResults;
     }
 }

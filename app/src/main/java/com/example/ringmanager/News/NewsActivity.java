@@ -1,25 +1,27 @@
+
 package com.example.ringmanager.News;
 
-import android.annotation.SuppressLint;
 import android.content.Context;
 import android.content.Intent;
+import android.content.res.ColorStateList;
 import android.graphics.Color;
 import android.os.Bundle;
-import android.text.Editable;
-import android.text.TextWatcher;
 import android.view.View;
+import android.view.inputmethod.EditorInfo;
 import android.view.inputmethod.InputMethodManager;
 import android.widget.EditText;
-import android.widget.LinearLayout;
 import android.widget.ProgressBar;
 import android.widget.TextView;
 import android.widget.Toast;
-import com.example.ringmanager.BuildConfig;
-import androidx.appcompat.app.AppCompatActivity;
 
+import androidx.annotation.NonNull;
+import androidx.appcompat.app.AppCompatActivity;
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
+
+import com.example.ringmanager.BuildConfig;
 import com.example.ringmanager.MainActivity;
 import com.example.ringmanager.R;
-import com.google.gson.internal.GsonBuildConfig;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -31,32 +33,33 @@ import retrofit2.Response;
 public class NewsActivity extends AppCompatActivity {
 
     // ========================================
-    // 1. XML 화면 변수
+    // 1. 변수 선언
     // ========================================
 
-    private TextView tabNews;
-    private TextView tabStory;
-    private TextView txtStatus;
+    private EditText etSearch;
 
-    private EditText editSearch;
+    private View btnSearch;
+
+    private TextView btnWWE;
+    private TextView btnAEW;
 
     private ProgressBar progressBar;
 
-    private NewsAdapter adapter;
+    private TextView tvEmpty;
 
-    // ========================================
-    // 2. API 및 뉴스 데이터 변수
-    // ========================================
+    private RecyclerView recyclerView;
+
+    private NewsAdapter adapter;
 
     private Call<NewsResponse> newsCall;
 
-    private boolean isLoading = false;
+    private String selectedBrand = "WWE";
 
-    private final List<NewsArticle> articles =
+    private final List<NewsArticle> newsList =
             new ArrayList<>();
 
     // ========================================
-    // 3. onCreate
+    // 2. 화면 실행
     // ========================================
 
     @Override
@@ -66,454 +69,525 @@ public class NewsActivity extends AppCompatActivity {
 
         setContentView(R.layout.activity_news);
 
-        // XML 화면 연결
         initViews();
 
-        // 뉴스 및 스토리라인 탭
-        initTabs();
+        setupRecyclerView();
 
-        // 검색 기능
-        initSearch();
+        setupListeners();
 
-        // 하단 네비게이션
-        initNavigation();
+        setupNavigation();
 
-        // 처음 실행할 때 스토리라인 출력
-        loadStory();
+        selectBrand("WWE");
+
+        loadNews("WWE");
     }
 
     // ========================================
-    // 4. XML 화면 연결
+    // 3. XML 연결
     // ========================================
 
     private void initViews() {
 
-        // 뉴스 탭
-        tabNews = findViewById(R.id.tab_news);
+        etSearch = findViewById(
+                R.id.etSearch
+        );
 
-        // 스토리라인 탭
-        tabStory = findViewById(R.id.tab_story);
+        btnSearch = findViewById(
+                R.id.btnSearch
+        );
 
-        // 검색창
-        editSearch = findViewById(R.id.edit_search);
+        btnWWE = findViewById(
+                R.id.btnWWE
+        );
 
-        // 상태 메시지
-        txtStatus = findViewById(R.id.txt_status);
+        btnAEW = findViewById(
+                R.id.btnAEW
+        );
 
-        // API 로딩 표시
-        progressBar = findViewById(R.id.news_loading);
+        progressBar = findViewById(
+                R.id.progressBar
+        );
 
-        // 뉴스 목록 영역
-        LinearLayout container =
-                findViewById(R.id.news_container);
+        tvEmpty = findViewById(
+                R.id.tvEmpty
+        );
 
-        // 뉴스 어댑터 연결
-        adapter = new NewsAdapter(this, container);
+        recyclerView = findViewById(
+                R.id.recyclerNews
+        );
     }
 
     // ========================================
-    // 5. 뉴스 및 스토리라인 탭 이벤트
+    // 4. RecyclerView 설정
     // ========================================
 
-    private void initTabs() {
+    private void setupRecyclerView() {
 
-        // 뉴스 탭 클릭
-        tabNews.setOnClickListener(v -> {
+        recyclerView.setLayoutManager(
+                new LinearLayoutManager(this)
+        );
 
-            loadNews();
+        recyclerView.setHasFixedSize(false);
+
+        adapter = new NewsAdapter(item -> {
+
+            openNewsDetail(item);
         });
 
-        // 스토리라인 탭 클릭
-        tabStory.setOnClickListener(v -> {
+        recyclerView.setAdapter(adapter);
+    }
 
-            loadStory();
+    // ========================================
+    // 5. 뉴스 상세 화면 이동
+    // ========================================
+
+    private void openNewsDetail(NewsArticle item) {
+
+        Intent intent = new Intent(
+                NewsActivity.this,
+                NewsDetailActivity.class
+        );
+
+        intent.putExtra(
+                "title",
+                item.getTitle()
+        );
+
+        intent.putExtra(
+                "author",
+                item.getAuthor()
+        );
+
+        intent.putExtra(
+                "source",
+                item.getSource()
+        );
+
+        intent.putExtra(
+                "content",
+                item.getDescription()
+        );
+
+        intent.putExtra(
+                "url",
+                item.getUrl()
+        );
+
+        intent.putExtra(
+                "imageUrl",
+                item.getImageUrl()
+        );
+
+        intent.putExtra(
+                "publishedAt",
+                item.getPublishedAt()
+        );
+
+        intent.putExtra(
+                "tags",
+                item.getTags()
+        );
+
+        intent.putExtra(
+                "fullContent",
+                item.getDescription()
+        );
+
+        intent.putExtra(
+                "isStory",
+                false
+        );
+
+        startActivity(intent);
+    }
+
+    // ========================================
+    // 6. 버튼 클릭 이벤트
+    // ========================================
+
+    private void setupListeners() {
+
+        // 검색 버튼
+        btnSearch.setOnClickListener(v -> {
+
+            searchNews();
+        });
+
+        // 키보드 검색
+        etSearch.setOnEditorActionListener(
+                (v, actionId, event) -> {
+
+                    if (actionId ==
+                            EditorInfo.IME_ACTION_SEARCH) {
+
+                        searchNews();
+
+                        return true;
+                    }
+
+                    return false;
+                }
+        );
+
+        // WWE 버튼
+        btnWWE.setOnClickListener(v -> {
+
+            selectBrand("WWE");
+
+            etSearch.setText("");
+
+            hideKeyboard();
+
+            loadNews("WWE");
+        });
+
+        // AEW 버튼
+        btnAEW.setOnClickListener(v -> {
+
+            selectBrand("AEW");
+
+            etSearch.setText("");
+
+            hideKeyboard();
+
+            loadNews("AEW");
         });
     }
 
     // ========================================
-    // 6. 검색 기능
+    // 7. 뉴스 검색
     // ========================================
 
-    private void initSearch() {
+    private void searchNews() {
 
-        // 프로필 모양 검색 버튼 클릭
-        findViewById(R.id.btn_profile)
-                .setOnClickListener(v -> {
+        String keyword =
+                etSearch.getText()
+                        .toString()
+                        .trim();
 
-                    if (editSearch.getVisibility()
-                            == View.VISIBLE) {
+        hideKeyboard();
 
-                        hideKeyboard();
+        if (keyword.isEmpty()) {
 
-                        editSearch.setVisibility(View.GONE);
-
-                        editSearch.setText("");
-
-                        editSearch.clearFocus();
-
-                    } else {
-
-                        editSearch.setVisibility(View.VISIBLE);
-
-                        editSearch.requestFocus();
-
-                        InputMethodManager imm =
-                                (InputMethodManager)
-                                        getSystemService(
-                                                Context.INPUT_METHOD_SERVICE
-                                        );
-
-                        if (imm != null) {
-
-                            imm.showSoftInput(
-                                    editSearch,
-                                    InputMethodManager.SHOW_IMPLICIT
-                            );
-                        }
-                    }
-                });
-
-        // 검색어 실시간 감지
-        editSearch.addTextChangedListener(
-                new TextWatcher() {
-
-                    @Override
-                    public void beforeTextChanged(
-                            CharSequence s,
-                            int start,
-                            int count,
-                            int after) {
-                    }
-
-                    @Override
-                    public void onTextChanged(
-                            CharSequence s,
-                            int start,
-                            int before,
-                            int count) {
-
-                        if (!isLoading) {
-
-                            showArticles();
-                        }
-                    }
-
-                    @Override
-                    public void afterTextChanged(
-                            Editable s) {
-                    }
-                });
-    }
-
-    // ========================================
-    // 7. 탭 선택 디자인 변경
-    // ========================================
-
-    private void selectTab(boolean isStory) {
-
-        tabNews.setSelected(!isStory);
-
-        tabStory.setSelected(isStory);
-
-        if (isStory) {
-
-            // 스토리라인 선택
-            tabNews.setTextColor(
-                    Color.parseColor("#FFFFFF")
-            );
-
-            tabStory.setTextColor(
-                    Color.parseColor("#A895D5")
-            );
+            loadNews(selectedBrand);
 
         } else {
 
-            // 뉴스 선택
-            tabNews.setTextColor(
-                    Color.parseColor("#A895D5")
-            );
-
-            tabStory.setTextColor(
-                    Color.parseColor("#FFFFFF")
+            loadNews(
+                    selectedBrand + " " + keyword
             );
         }
     }
 
     // ========================================
-    // 8. NewsAPI 실제 뉴스 가져오기
+    // 8. WWE / AEW 버튼 색상
     // ========================================
 
-    private void loadNews() {
+    private void selectBrand(String brand) {
 
-        // 이전 API 요청 취소
+        selectedBrand = brand;
+
+        int selectedColor =
+                Color.parseColor("#B71C1C");
+
+        int normalColor =
+                Color.parseColor("#252525");
+
+        btnWWE.setBackgroundTintList(
+                ColorStateList.valueOf(
+                        "WWE".equals(brand)
+                                ? selectedColor
+                                : normalColor
+                )
+        );
+
+        btnAEW.setBackgroundTintList(
+                ColorStateList.valueOf(
+                        "AEW".equals(brand)
+                                ? selectedColor
+                                : normalColor
+                )
+        );
+
+        btnWWE.setTextColor(Color.WHITE);
+
+        btnAEW.setTextColor(Color.WHITE);
+    }
+
+    // ========================================
+    // 9. SerpAPI 뉴스 요청
+    // ========================================
+
+    private void loadNews(String keyword) {
+
+        // 기존 요청 취소
         cancelRequest();
 
-        // 뉴스 탭 선택
-        selectTab(false);
-
-        // 기존 뉴스 제거
-        articles.clear();
-
-        adapter.showNews(articles, "");
-
-        txtStatus.setVisibility(View.GONE);
-
         // API Key 확인
-        if (BuildConfig.NEWS_API_KEY.trim().isEmpty()) {
+        String apiKey = BuildConfig.SERPAPI_KEY;
 
-            showError(
-                    "NewsAPI Key가 설정되지 않았습니다."
+        if (apiKey == null
+                || apiKey.trim().isEmpty()) {
+
+            showMessage(
+                    "SERPAPI_KEY가 설정되지 않았습니다."
             );
 
             return;
         }
 
         // 로딩 시작
-        isLoading = true;
+        showLoading(true);
 
-        progressBar.setVisibility(View.VISIBLE);
+        tvEmpty.setVisibility(View.GONE);
 
-        // Retrofit 연결
-        NewsApiService service =
-                RetrofitClient.getApiService();
+        recyclerView.setVisibility(View.GONE);
 
-        // 프로레슬링 뉴스 검색
-        newsCall = service.getNews(
+        newsList.clear();
 
-                "WWE OR AEW OR \"professional wrestling\"",
+        adapter.setItems(newsList);
 
-                "en",
+        // Retrofit API 요청
+        newsCall = RetrofitClient.getService()
 
-                "publishedAt",
+                .searchNews(
 
-                30,
+                        "google_news",
 
-                BuildConfig.NEWS_API_KEY
-        );
+                        keyword,
 
-        // 비동기 API 요청
-        newsCall.enqueue(new Callback<NewsResponse>() {
+                        "us",
 
-            @Override
-            public void onResponse(
-                    Call<NewsResponse> call,
-                    Response<NewsResponse> response) {
+                        "en",
 
-                // 이전 요청 또는 종료된 화면 무시
-                if (call != newsCall
-                        || call.isCanceled()
-                        || isFinishing()
-                        || isDestroyed()) {
+                        apiKey
+                );
 
-                    return;
-                }
+        newsCall.enqueue(
+                new Callback<NewsResponse>() {
 
-                isLoading = false;
+                    // ========================
+                    // API 요청 성공
+                    // ========================
 
-                progressBar.setVisibility(View.GONE);
+                    @Override
+                    public void onResponse(
+                            @NonNull Call<NewsResponse> call,
+                            @NonNull Response<NewsResponse> response) {
 
-                // API 요청 성공
-                if (response.isSuccessful()
-                        && response.body() != null
-                        && response.body().getArticles() != null) {
+                        if (call.isCanceled()
+                                || call != newsCall
+                                || isFinishing()
+                                || isDestroyed()) {
 
-                    articles.clear();
-
-                    for (NewsArticle article :
-                            response.body().getArticles()) {
-
-                        if (article == null) {
-
-                            continue;
+                            return;
                         }
 
-                        String title = article.getTitle();
+                        showLoading(false);
 
-                        // 삭제되었거나 제목이 없는 기사 제외
-                        if (title == null
-                                || title.trim().isEmpty()
-                                || "[Removed]".equals(title)) {
+                        // HTTP 오류
+                        if (!response.isSuccessful()) {
 
-                            continue;
+                            showMessage(
+                                    "API 오류 : "
+                                            + response.code()
+                            );
+
+                            return;
                         }
 
-                        articles.add(article);
+                        NewsResponse result =
+                                response.body();
+
+                        if (result == null) {
+
+                            showMessage(
+                                    "뉴스 데이터를 불러오지 못했습니다."
+                            );
+
+                            return;
+                        }
+
+                        // SerpAPI 자체 오류
+                        if (result.error != null
+                                && !result.error.isEmpty()) {
+
+                            showMessage(
+                                    "SerpAPI 오류: "
+                                            + result.error
+                            );
+
+                            return;
+                        }
+
+                        // 뉴스 목록
+                        List<NewsArticle> list =
+                                result.getNewsResults();
+
+                        newsList.clear();
+
+                        // 뉴스 및 중첩 뉴스 처리
+                        addNewsItems(list);
+
+                        adapter.setItems(newsList);
+
+                        // 검색 결과 확인
+                        if (newsList.isEmpty()) {
+
+                            showMessage(
+                                    keyword
+                                            + " 검색 결과가 없습니다."
+                            );
+
+                        } else {
+
+                            tvEmpty.setVisibility(
+                                    View.GONE
+                            );
+
+                            recyclerView.setVisibility(
+                                    View.VISIBLE
+                            );
+
+                            recyclerView.scrollToPosition(0);
+                        }
                     }
 
-                    // 뉴스 화면 출력
-                    showArticles();
+                    // ========================
+                    // API 요청 실패
+                    // ========================
 
-                } else {
+                    @Override
+                    public void onFailure(
+                            @NonNull Call<NewsResponse> call,
+                            @NonNull Throwable t) {
 
-                    showError(
-                            "뉴스를 불러오지 못했습니다."
-                                    + "\n오류 코드 : "
-                                    + response.code()
-                    );
+                        if (call.isCanceled()
+                                || call != newsCall
+                                || isFinishing()
+                                || isDestroyed()) {
+
+                            return;
+                        }
+
+                        showLoading(false);
+
+                        showMessage(
+                                "뉴스 연결에 실패했습니다.\n"
+                                        + t.getMessage()
+                        );
+                    }
                 }
-            }
-
-            @Override
-            public void onFailure(
-                    Call<NewsResponse> call,
-                    Throwable t) {
-
-                if (call != newsCall
-                        || call.isCanceled()
-                        || isFinishing()
-                        || isDestroyed()) {
-
-                    return;
-                }
-
-                showError(
-                        "뉴스 연결 실패"
-                                + "\n"
-                                + t.getMessage()
-                );
-            }
-        });
-    }
-
-    // ========================================
-    // 9. 스토리라인 목록 출력
-    // ========================================
-
-    private void loadStory() {
-
-        // 진행 중인 뉴스 API 요청 취소
-        cancelRequest();
-
-        // 스토리라인 탭 선택
-        selectTab(true);
-
-        progressBar.setVisibility(View.GONE);
-
-        txtStatus.setVisibility(View.GONE);
-
-        // 기존 데이터 제거
-        articles.clear();
-
-        // 첫 번째 스토리라인
-        articles.add(new NewsArticle(
-
-                "story_001",
-
-                "왕좌를 노린 배신",
-
-                "메이스 콜 · 타이탄 크로스 · 루비 벡스 · 닥 해벅",
-
-                "IRON PACT의 2인자 메이스 콜이 "
-                        + "리더 타이탄 크로스를 공격하고 팀을 떠났다. "
-                        + "콜은 루비 벡스와 CROWN SYNDICATE를 결성했고, "
-                        + "IRON CROWN에서 월드 타이틀을 노린다.",
-
-                "배신,스테이블,타이틀 도전"
-        ));
-
-        // 두 번째 스토리라인
-        articles.add(new NewsArticle(
-
-                "story_002",
-
-                "서울의 황제",
-
-                "브루투스 강 · 잭스 노바",
-
-                "브루투스 강과 잭스 노바는 "
-                        + "FURY 챔피언십을 두고 세 번 맞붙어 "
-                        + "한 번씩 벨트를 주고받았다. "
-                        + "네 번째 대결은 강의 고향 서울에서 열린다.",
-
-                "라이벌,타이틀 도전"
-        ));
-
-        // 세 번째 스토리라인
-        articles.add(new NewsArticle(
-
-                "story_003",
-
-                "두 여왕",
-
-                "발키리 · 마야 스톰",
-
-                "발키리는 SUMMER SIEGE에서 "
-                        + "마야 스톰을 꺾고 타이틀을 지켰지만, "
-                        + "스톰은 판정에 불복하며 "
-                        + "반칙 없는 리매치를 요구했다.",
-
-                "라이벌,타이틀 도전"
-        ));
-
-        // 스토리라인 출력
-        showArticles();
-    }
-
-    // ========================================
-    // 10. 뉴스 및 검색 결과 출력
-    // ========================================
-
-    private void showArticles() {
-
-        String keyword = editSearch.getText()
-
-                .toString()
-
-                .trim();
-
-        // NewsAdapter에서 검색 및 카드 출력
-        int count = adapter.showNews(
-                articles,
-                keyword
         );
+    }
 
-        // 검색 결과가 없는 경우
-        if (count == 0) {
+    // ========================================
+    // 10. 뉴스 목록 처리
+    // ========================================
 
-            if (keyword.isEmpty()) {
+    private void addNewsItems(
+            List<NewsArticle> list) {
 
-                txtStatus.setText(
-                        "등록된 뉴스가 없습니다."
-                );
+        if (list == null) {
 
-            } else {
+            return;
+        }
 
-                txtStatus.setText(
-                        "검색 결과가 없습니다."
-                );
+        for (NewsArticle item : list) {
+
+            if (item == null) {
+
+                continue;
             }
 
-            txtStatus.setVisibility(View.VISIBLE);
+            // 실제 기사 추가
+            if (!item.getTitle().trim().isEmpty()
+                    && !item.getUrl().trim().isEmpty()) {
 
-        } else {
+                item.tags = selectedBrand;
 
-            txtStatus.setVisibility(View.GONE);
+                newsList.add(item);
+            }
+
+            // 중첩 기사 추가
+            if (item.stories != null
+                    && !item.stories.isEmpty()) {
+
+                addNewsItems(item.stories);
+            }
         }
     }
 
     // ========================================
-    // 11. 하단 네비게이션
+    // 11. 로딩 표시
     // ========================================
 
-    private void initNavigation() {
+    private void showLoading(boolean loading) {
 
-        // 선수 메뉴
-        findViewById(R.id.nav_player)
-                .setOnClickListener(v -> {
+        progressBar.setVisibility(
+                loading
+                        ? View.VISIBLE
+                        : View.GONE
+        );
+    }
 
-                    showMessage("선수 페이지 준비 중입니다.");
-                });
+    // ========================================
+    // 12. 오류 메시지
+    // ========================================
 
-        // 이벤트 메뉴
-        findViewById(R.id.nav_event)
-                .setOnClickListener(v -> {
+    private void showMessage(String message) {
 
-                    showMessage("이벤트 페이지 준비 중입니다.");
-                });
+        showLoading(false);
 
-        // RM 메인 화면
-        findViewById(R.id.nav_home)
-                .setOnClickListener(v -> {
+        recyclerView.setVisibility(View.GONE);
+
+        tvEmpty.setText(message);
+
+        tvEmpty.setVisibility(View.VISIBLE);
+    }
+
+    // ========================================
+    // 13. 키보드 숨기기
+    // ========================================
+
+    private void hideKeyboard() {
+
+        InputMethodManager manager =
+                (InputMethodManager)
+                        getSystemService(
+                                Context.INPUT_METHOD_SERVICE
+                        );
+
+        if (manager != null) {
+
+            manager.hideSoftInputFromWindow(
+                    etSearch.getWindowToken(),
+                    0
+            );
+        }
+
+        etSearch.clearFocus();
+    }
+
+    // ========================================
+    // 14. 하단 네비게이션
+    // ========================================
+
+    private void setupNavigation() {
+
+        setClick(
+                R.id.nav_player,
+                () -> showToast("선수 메뉴")
+        );
+
+        setClick(
+                R.id.nav_event,
+                () -> showToast("이벤트 메뉴")
+        );
+
+        setClick(
+                R.id.nav_home,
+                () -> {
 
                     Intent intent = new Intent(
                             NewsActivity.this,
@@ -528,78 +602,59 @@ public class NewsActivity extends AppCompatActivity {
                     startActivity(intent);
 
                     finish();
-                });
+                }
+        );
 
-        // 타이틀 메뉴
-        findViewById(R.id.nav_title)
-                .setOnClickListener(v -> {
+        setClick(
+                R.id.nav_title,
+                () -> showToast("타이틀 메뉴")
+        );
 
-                    showMessage("타이틀 페이지 준비 중입니다.");
-                });
+        setClick(
+                R.id.nav_news,
+                () -> {
 
-        // 현재 뉴스 메뉴
-        findViewById(R.id.nav_news)
-                .setOnClickListener(v -> {
+                    etSearch.setText("");
 
-                    // 뉴스 화면에 있으므로 이동하지 않음
-                });
+                    loadNews(selectedBrand);
+                }
+        );
+
+        setClick(
+                R.id.btn_profile,
+                () -> showToast("프로필 메뉴")
+        );
     }
 
-    // ========================================
-    // 12. 오류 메시지
-    // ========================================
+    // 안전한 클릭 이벤트 연결
+    private void setClick(int id, Runnable action) {
 
-    private void showError(String message) {
+        View view = findViewById(id);
 
-        isLoading = false;
+        if (view != null) {
 
-        progressBar.setVisibility(View.GONE);
+            view.setOnClickListener(v -> {
 
-        txtStatus.setText(message);
-
-        txtStatus.setVisibility(View.VISIBLE);
-    }
-
-    // ========================================
-    // 13. Toast 메시지
-    // ========================================
-
-    private void showMessage(String message) {
-
-        Toast.makeText(
-
-                this,
-
-                message,
-
-                Toast.LENGTH_SHORT
-
-        ).show();
-    }
-
-    // ========================================
-    // 14. 키보드 숨기기
-    // ========================================
-
-    private void hideKeyboard() {
-
-        InputMethodManager imm =
-                (InputMethodManager)
-                        getSystemService(
-                                Context.INPUT_METHOD_SERVICE
-                        );
-
-        if (imm != null) {
-
-            imm.hideSoftInputFromWindow(
-                    editSearch.getWindowToken(),
-                    0
-            );
+                action.run();
+            });
         }
     }
 
     // ========================================
-    // 15. API 요청 취소
+    // 15. Toast 메시지
+    // ========================================
+
+    private void showToast(String message) {
+
+        Toast.makeText(
+                this,
+                message,
+                Toast.LENGTH_SHORT
+        ).show();
+    }
+
+    // ========================================
+    // 16. API 요청 취소
     // ========================================
 
     private void cancelRequest() {
@@ -610,12 +665,10 @@ public class NewsActivity extends AppCompatActivity {
 
             newsCall = null;
         }
-
-        isLoading = false;
     }
 
     // ========================================
-    // 16. 화면 종료
+    // 17. 화면 종료
     // ========================================
 
     @Override
@@ -625,6 +678,4 @@ public class NewsActivity extends AppCompatActivity {
 
         super.onDestroy();
     }
-
-
 }

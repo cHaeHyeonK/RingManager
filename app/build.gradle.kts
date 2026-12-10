@@ -3,9 +3,18 @@ plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.google.gms.google.services)
 }
+// local.properties에서 API 키 읽기
 val localProperties = Properties().apply {
-    rootProject.file("local.properties").inputStream().use {
-        load(it)
+
+    val propertiesFile =
+        rootProject.file("local.properties")
+
+    if (propertiesFile.exists()) {
+
+        propertiesFile.inputStream().use {
+
+            load(it)
+        }
     }
 }
 android {
@@ -26,13 +35,17 @@ android {
         versionCode = 1
         versionName = "1.0"
 
+        // 기존 NewsAPI Key
         buildConfigField(
             "String",
-            "NEWS_API_KEY",
-            "\"${localProperties.getProperty("NEWS_API_KEY", "")}\""
+            "SERPAPI_KEY",
+            "\"${localProperties.getProperty("SERPAPI_KEY", "")}\""
         )
 
+
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+
+        buildConfigField("String", "SERPAPI_KEY", "\"${localProperties.getProperty("SERPAPI_KEY")}\"")
     }
 
     buildTypes {
@@ -76,4 +89,25 @@ dependencies {
     implementation("com.squareup.retrofit2:converter-gson:2.11.0")
     implementation("com.github.bumptech.glide:glide:4.16.0")
     implementation("androidx.recyclerview:recyclerview:1.3.2")
+    implementation("com.squareup.retrofit2:retrofit:2.11.0")
+    implementation("com.squareup.retrofit2:converter-gson:2.11.0")
+    implementation("androidx.cardview:cardview:1.0.0")
+    // ====================================
+    // Firebase
+    // ====================================
+
+    implementation(platform("com.google.firebase:firebase-bom:33.7.0"))
+
+    // Firebase 로그인
+    implementation("com.google.firebase:firebase-auth")
+
+    // Firebase Firestore
+    implementation("com.google.firebase:firebase-firestore")
+
+    // Firebase Realtime Database
+    implementation("com.google.firebase:firebase-database")
+
+    // Firebase Storage
+    implementation("com.google.firebase:firebase-storage")
+
 }

@@ -1,35 +1,35 @@
 package com.example.ringmanager.Home;
 
+import com.google.gson.annotations.SerializedName;
+
 import java.util.List;
 
 public class HomeNewsResponse {
-    public String status;
+    @SerializedName("news_results")
+    public List<NewsItem> newsResults;
 
-    public int totalResults;
+    public String error;
 
-    public List<Article> articles;
-
-    public static class Article {
-
+    public static class NewsItem {
+        public String title;
+        public String link;
+        public String thumbnail;
+        public String date;
+        @SerializedName("iso_date")
+        public String isoDate;
         public Source source;
 
-        public String author;
+        public NewsItem highlight;
+        public List<NewsItem> stories;
 
-        public String title;
-
-        public String description;
-
-        public String url;
-
-        public String urlToImage;
-
-        public String publishedAt;
+        public NewsItem main() {
+            if (title == null && highlight != null) return highlight;
+            return this;
+        }
     }
 
     public static class Source {
-
-        public String id;
-
         public String name;
+        public String icon;
     }
 }

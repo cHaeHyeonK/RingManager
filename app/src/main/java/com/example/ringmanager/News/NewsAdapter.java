@@ -1,253 +1,178 @@
+
 package com.example.ringmanager.News;
 
-import android.content.Context;
-import android.content.Intent;
 import android.graphics.Color;
 import android.view.LayoutInflater;
 import android.view.View;
+import android.view.ViewGroup;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
+import androidx.annotation.NonNull;
+import androidx.recyclerview.widget.RecyclerView;
+
 import com.example.ringmanager.R;
 
+import java.util.ArrayList;
 import java.util.List;
-import java.util.Locale;
 
-public class NewsAdapter {
-    private final Context context;
+public class NewsAdapter extends
+        RecyclerView.Adapter<NewsAdapter.NewsViewHolder> {
 
-    private final LinearLayout container;
+    private final List<NewsArticle> items =
+            new ArrayList<>();
+
+    private final OnItemClickListener listener;
+
+    // 뉴스 클릭 인터페이스
+    public interface OnItemClickListener {
+
+        void onItemClick(NewsArticle item);
+    }
 
     // 생성자
-    public NewsAdapter(
-            Context context,
-            LinearLayout container) {
+    public NewsAdapter(OnItemClickListener listener) {
 
-        this.context = context;
-        this.container = container;
+        this.listener = listener;
     }
 
-    // ========================================
-    // 1. 뉴스 목록 및 검색 기능
-    // ========================================
+    // 뉴스 목록 변경
+    public void setItems(List<NewsArticle> list) {
 
-    public int showNews(
-            List<NewsArticle> articles,
-            String keyword) {
+        items.clear();
 
-        // 기존 뉴스 카드 제거
-        container.removeAllViews();
+        if (list != null) {
 
-        int count = 0;
-
-        String search =
-                keyword.toLowerCase(Locale.ROOT);
-
-        for (NewsArticle article : articles) {
-
-            String text = (
-                    article.getTitle() + " "
-                            + article.getAuthor() + " "
-                            + article.getDescription() + " "
-                            + article.getTags()
-            ).toLowerCase(Locale.ROOT);
-
-            // 검색어가 포함된 뉴스 출력
-            if (text.contains(search)) {
-
-                addCard(article);
-
-                count++;
-            }
+            items.addAll(list);
         }
 
-        return count;
+        notifyDataSetChanged();
     }
 
-    // ========================================
-    // 2. 뉴스 카드 생성
-    // ========================================
+    // XML 연결
+    @NonNull
+    @Override
+    public NewsViewHolder onCreateViewHolder(
+            @NonNull ViewGroup parent,
+            int viewType) {
 
-    private void addCard(NewsArticle article) {
-
-        View view = LayoutInflater.from(context)
+        View view = LayoutInflater
+                .from(parent.getContext())
                 .inflate(
                         R.layout.item_news,
-                        container,
+                        parent,
                         false
                 );
 
-        // XML 연결
-        TextView title =
-                view.findViewById(
-                        R.id.txt_news_title
-                );
+        return new NewsViewHolder(view);
+    }
 
-        TextView author =
-                view.findViewById(
-                        R.id.txt_news_author
-                );
+    // 뉴스 데이터 출력
+    @Override
+    public void onBindViewHolder(
+            @NonNull NewsViewHolder holder,
+            int position) {
 
-        TextView content =
-                view.findViewById(
-                        R.id.txt_news_content
-                );
+        NewsArticle item = items.get(position);
 
-        LinearLayout tagContainer =
-                view.findViewById(
-                        R.id.tag_container
-                );
-
-        // 뉴스 제목
-        title.setText(article.getTitle());
-
-        // 작성자 및 언론사
-        author.setText(
-                article.isStory
-                        ? article.getAuthor()
-                        : article.getSource()
-                          + " · "
-                          + article.getAuthor()
+        holder.txtTitle.setText(
+                item.getTitle()
         );
 
-        // 뉴스 내용
-        content.setText(
-                article.getDescription()
+        holder.txtAuthor.setText(
+                item.getSource()
         );
 
-        // ========================================
-        // 3. 보라색 태그 생성
-        // ========================================
+        holder.txtContent.setText(
+                item.getDescription()
+        );
 
-        for (String tag : article.getTags().split(",")) {
+        // 태그 초기화
+        holder.tagContainer.removeAllViews();
 
-            TextView tagView = new TextView(context);
+        String tags = item.getTags();
 
-            // 태그 이름
-            tagView.setText(tag.trim());
+        for (String tag : tags.split(",")) {
 
-            // 글자 크기
-            tagView.setTextSize(11);
+            if (tag.trim().isEmpty()) {
 
-            // 글자 색상
-            tagView.setTextColor(
-                    Color.parseColor("#D4C8F5")
+                continue;
+            }
+
+            TextView tagView = new TextView(
+                    holder.itemView.getContext()
             );
 
-            // 보라색 배경
+            tagView.setText(tag.trim());
+
+            tagView.setTextSize(11);
+
+            tagView.setTextColor(Color.WHITE);
+
             tagView.setBackgroundResource(
                     R.drawable.bg_news_tag
             );
 
             LinearLayout.LayoutParams params =
                     new LinearLayout.LayoutParams(
-                            LinearLayout.LayoutParams.WRAP_CONTENT,
-                            LinearLayout.LayoutParams.WRAP_CONTENT
+                            ViewGroup.LayoutParams.WRAP_CONTENT,
+                            ViewGroup.LayoutParams.WRAP_CONTENT
                     );
 
-            // 태그 사이 간격
-            params.setMarginEnd(dp(5));
+            params.setMarginEnd(12);
 
             tagView.setLayoutParams(params);
 
-            // 태그 추가
-            tagContainer.addView(tagView);
+            holder.tagContainer.addView(tagView);
         }
 
-        // ========================================
-        // 4. 뉴스 카드 클릭
-        // ========================================
+        // 뉴스 상세 화면 클릭
+        holder.itemView.setOnClickListener(v -> {
 
-        view.setOnClickListener(v -> {
+            if (listener != null) {
 
-            Intent intent = new Intent(
-                    context,
-                    NewsDetailActivity.class
-            );
-
-            // 뉴스 제목
-            intent.putExtra(
-                    "title",
-                    article.getTitle()
-            );
-
-            // 작성자
-            intent.putExtra(
-                    "author",
-                    article.getAuthor()
-            );
-
-            // 뉴스 요약
-            intent.putExtra(
-                    "content",
-                    article.getDescription()
-            );
-
-            // 태그
-            intent.putExtra(
-                    "tags",
-                    article.getTags()
-            );
-
-            // 언론사
-            intent.putExtra(
-                    "source",
-                    article.getSource()
-            );
-
-            // 원본 기사 주소
-            intent.putExtra(
-                    "url",
-                    article.url
-            );
-
-            // 뉴스 이미지 주소
-            intent.putExtra(
-                    "imageUrl",
-                    article.urlToImage
-            );
-
-            // 뉴스 작성 날짜
-            intent.putExtra(
-                    "publishedAt",
-                    article.publishedAt
-            );
-
-            // API 본문 일부
-            intent.putExtra(
-                    "fullContent",
-                    article.content
-            );
-
-            // 스토리라인 여부
-            intent.putExtra(
-                    "isStory",
-                    article.isStory
-            );
-
-            // 스토리라인 고유 ID
-            intent.putExtra(
-                    "storyId",
-                    article.storyId
-            );
-
-            // 상세 페이지 이동
-            context.startActivity(intent);
+                listener.onItemClick(item);
+            }
         });
-
-        // 뉴스 카드 화면에 추가
-        container.addView(view);
     }
 
-    // ========================================
-    // 5. dp 크기 변환
-    // ========================================
+    // 뉴스 개수
+    @Override
+    public int getItemCount() {
 
-    private int dp(int value) {
+        return items.size();
+    }
 
-        return Math.round(
-                value * context.getResources()
-                        .getDisplayMetrics().density
-        );
+    // ViewHolder
+    public static class NewsViewHolder
+            extends RecyclerView.ViewHolder {
+
+        TextView txtTitle;
+        TextView txtAuthor;
+        TextView txtContent;
+
+        LinearLayout tagContainer;
+
+        public NewsViewHolder(
+                @NonNull View itemView) {
+
+            super(itemView);
+
+            txtTitle = itemView.findViewById(
+                    R.id.txt_news_title
+            );
+
+            txtAuthor = itemView.findViewById(
+                    R.id.txt_news_author
+            );
+
+            txtContent = itemView.findViewById(
+                    R.id.txt_news_content
+            );
+
+            tagContainer = itemView.findViewById(
+                    R.id.tag_container
+            );
+        }
     }
 }
