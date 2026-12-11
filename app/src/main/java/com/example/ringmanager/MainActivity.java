@@ -47,11 +47,9 @@ public class MainActivity extends AppCompatActivity {
     // NewsAPI
     // =====================================
 
-    private static final String NEWS_BASE_URL =
-            "https://serpapi.com/";
+    private static final String NEWS_BASE_URL = "https://serpapi.com/";
 
-    private static final String SERPAPI_KEY =
-            BuildConfig.SERPAPI_KEY;
+    private static final String SERPAPI_KEY = BuildConfig.SERPAPI_KEY;
 
     private Call<HomeNewsResponse> homeNewsCall;
 
@@ -63,25 +61,19 @@ public class MainActivity extends AppCompatActivity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
-
         super.onCreate(savedInstanceState);
-
         setContentView(R.layout.activity_main);
 
         // Firebase 연결
         database = FirebaseDatabase
                 .getInstance()
                 .getReference();
-
         // Retrofit 설정
         setupRetrofit();
-
         // 프로필 버튼
         setupProfile();
-
         // 하단 네비게이션
         setupNavigation();
-
         // 전체 보기 버튼
         setupMoreButtons();
     }
@@ -92,12 +84,9 @@ public class MainActivity extends AppCompatActivity {
 
     @Override
     protected void onStart() {
-
         super.onStart();
-
         // Firebase 선수 및 타이틀
         loadHomeData();
-
         // WWE 뉴스 API
         loadHomeNews();
     }
@@ -110,10 +99,8 @@ public class MainActivity extends AppCompatActivity {
     protected void onStop() {
 
         if (homeNewsCall != null) {
-
             homeNewsCall.cancel();
         }
-
         super.onStop();
     }
 
@@ -123,19 +110,9 @@ public class MainActivity extends AppCompatActivity {
 
     private void setupRetrofit() {
 
-        Retrofit retrofit = new Retrofit.Builder()
-
-                .baseUrl(NEWS_BASE_URL)
-
-                .addConverterFactory(
-                        GsonConverterFactory.create()
-                )
-
-                .build();
-
-        newsApi = retrofit.create(
-                HomeNewsApi.class
-        );
+        Retrofit retrofit = new Retrofit.Builder().baseUrl(NEWS_BASE_URL)
+                .addConverterFactory(GsonConverterFactory.create()).build();
+        newsApi = retrofit.create(HomeNewsApi.class);
     }
 
     // =====================================
@@ -145,13 +122,7 @@ public class MainActivity extends AppCompatActivity {
     private void setupProfile() {
 
         bindClick("btn_profile", () ->
-
-                openPage(
-
-                        "Profile.ProfileActivity",
-
-                        "ProfileActivity"
-                )
+                openPage("Profile.ProfileActivity", "ProfileActivity")
         );
     }
 
@@ -183,38 +154,26 @@ public class MainActivity extends AppCompatActivity {
 
                         "Event.EventActivity",
 
-                        "EventActivity"
-                )
-        );
+                        "EventActivity"));
 
         // 홈 메뉴
         bindClick("nav_home", () -> {
-
             loadHomeData();
-
             loadHomeNews();
         });
 
         // 타이틀 메뉴
         bindClick("nav_title", () -> {
-
             Intent intent = new Intent(
-
                     MainActivity.this,
-
                     com.example.ringmanager.title.TitleActivity.class
             );
-
             startActivity(intent);
         });
-
         // 뉴스 메뉴
         bindClick("nav_news", () ->
-
                 openPage(
-
                         "News.NewsActivity",
-
                         "NewsActivity"
                 )
         );
@@ -510,11 +469,8 @@ public class MainActivity extends AppCompatActivity {
 
         if (image instanceof ImageView) {
 
-            Glide.with(this)
-                    .clear(image);
-
+            Glide.with(this).clear(image);
             ((ImageView) image).setImageResource(
-
                     android.R.drawable.ic_menu_gallery
             );
         }
@@ -524,7 +480,6 @@ public class MainActivity extends AppCompatActivity {
         );
 
         if (card != null) {
-
             card.setOnClickListener(null);
         }
     }
@@ -536,7 +491,6 @@ public class MainActivity extends AppCompatActivity {
     private void openNewsArticle(String url) {
 
         if (url == null || url.isEmpty()) {
-
             return;
         }
 
@@ -546,17 +500,13 @@ public class MainActivity extends AppCompatActivity {
 
         if (!"https".equalsIgnoreCase(scheme)
                 && !"http".equalsIgnoreCase(scheme)) {
-
             return;
         }
 
         try {
 
             Intent intent = new Intent(
-
-                    Intent.ACTION_VIEW,
-
-                    uri
+                    Intent.ACTION_VIEW, uri
             );
 
             startActivity(intent);
@@ -691,21 +641,14 @@ public class MainActivity extends AppCompatActivity {
 
             // 소속 브랜드
             String brand = readText(
-
                     player,
-
                     "brand",
-
                     "WWE"
             );
-
             // 선수 이미지
             String imageUrl = readText(
-
                     player,
-
                     "imageUrl",
-
                     ""
             );
 
