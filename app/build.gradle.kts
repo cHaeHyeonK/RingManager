@@ -109,5 +109,6 @@ dependencies {
 
     // Firebase Storage
     implementation("com.google.firebase:firebase-storage")
+    implementation("com.naver.maps:map-sdk:3.24.1")
 
 }
