@@ -52,17 +52,14 @@
         android:orientation="vertical"
         android:layout_weight="1">
 
-        <fragment
-            android:id="@+id/map_fragment"
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/event_rv"
             android:layout_width="match_parent"
-            android:layout_height="400dp"
-            android:name="com.naver.maps.map.MapFragment" />
+            android:layout_height="match_parent"
+            android:scrollbarFadeDuration="100"
+            android:scrollbarSize="5dp">
 
-        <Button
-            android:id="@+id/exBtn"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="위치이동"/>
+        </androidx.recyclerview.widget.RecyclerView>
 
     </LinearLayout>
 

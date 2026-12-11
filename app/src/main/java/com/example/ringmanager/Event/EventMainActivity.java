@@ -1,6 +1,7 @@
 package com.example.ringmanager.Event;
 
 import android.os.Bundle;
+import android.util.Log;
 import android.view.View;
 import android.widget.Button;
 
@@ -11,22 +12,23 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 import androidx.fragment.app.FragmentManager;
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.ringmanager.R;
-import com.naver.maps.geometry.LatLng;
-import com.naver.maps.map.CameraPosition;
-import com.naver.maps.map.CameraUpdate;
-import com.naver.maps.map.MapFragment;
-import com.naver.maps.map.NaverMap;
-import com.naver.maps.map.NaverMapOptions;
-import com.naver.maps.map.NaverMapSdk;
-import com.naver.maps.map.OnMapReadyCallback;
-import com.naver.maps.map.overlay.Marker;
+import com.google.firebase.database.DataSnapshot;
+import com.google.firebase.database.DatabaseError;
+import com.google.firebase.database.FirebaseDatabase;
+import com.google.firebase.database.ValueEventListener;
+import java.util.ArrayList;
 
-public class EventMainActivity extends AppCompatActivity implements OnMapReadyCallback {
+public class EventMainActivity extends AppCompatActivity {
 
-    private NaverMap naverMap;
-    public Button exBtn;
+    private RecyclerView eventRecyclerView;
+    private EventAdapter eventAdapter;
+
+    private ArrayList<EventListItem> eventList;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -38,42 +40,35 @@ public class EventMainActivity extends AppCompatActivity implements OnMapReadyCa
             return insets;
         });
 
-        //예시 위치 이동용 버튼 (이후 팝업창 열면 실행되는 걸로 수정)
-        exBtn = findViewById(R.id.exBtn);
 
-        //기본 지도 세팅
-        FragmentManager fm = getSupportFragmentManager();
-        MapFragment mapFragment = (MapFragment) fm.findFragmentById(R.id.map_fragment);
-        if(mapFragment == null) {
-            mapFragment = MapFragment.newInstance();
-            fm.beginTransaction().add(R.id.map_fragment, mapFragment).commit();
-        }
+        eventRecyclerView = findViewById(R.id.event_rv);
+        eventRecyclerView.setLayoutManager(new LinearLayoutManager(this));
 
-        mapFragment.getMapAsync(this);
-
-        exBtn.setOnClickListener(new View.OnClickListener() {
+        //db 값 받아오기
+        FirebaseDatabase.getInstance().getReference("events").addListenerForSingleValueEvent(new ValueEventListener() {
             @Override
-            public void onClick(View v) {
-                onLocation(-31.948434, 115.85211);
+            public void onDataChange(@NonNull DataSnapshot snapshot) {
+                eventList = new ArrayList<>();
+
+                for(DataSnapshot data : snapshot.getChildren()) {
+                    EventListItem item = data.getValue(EventListItem.class);
+                    if(item != null) {
+                        item.setId(data.getKey());
+                        eventList.add(item);
+                    }
+                }
+
+                //값 세팅 끝나면 adapter 설정
+                eventAdapter = new EventAdapter(eventList);
+                eventRecyclerView.setAdapter(eventAdapter);
+            }
+
+            //오류 날 경우
+            @Override
+            public void onCancelled(@NonNull DatabaseError error) {
+                Log.e("FIREBASE", error.getMessage());
             }
         });
 
-    }
-
-    @Override
-    public void onMapReady(@NonNull NaverMap naverMap) {
-        this.naverMap = naverMap;
-    }
-
-    public void onLocation(double latitude, double longitude) {
-        LatLng coord = new LatLng(latitude, longitude);
-
-        CameraUpdate cameraUpdate = CameraUpdate.scrollTo(coord);
-        naverMap.moveCamera(cameraUpdate);
-
-        Marker marker = new Marker();
-        marker.setPosition(coord);
-        marker.setCaptionText("경기장");
-        marker.setMap(naverMap);
     }
 }

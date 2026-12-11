@@ -6,53 +6,111 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    tools:context=".Event.SelectSeatActivity">
+    android:fitsSystemWindows="true"
+    android:background="#151725"
+    tools:context=".Event.SelectSeatActivity"
+    >
+
+
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="80dp"
+        android:gravity="center_vertical">
+
+        <!-- RINGMANAGER 로고 -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_centerVertical="true"
+            android:text="┃ RINGMANAGER"
+            android:textColor="#F5F3FF"
+            android:textSize="20sp"
+            android:textStyle="bold"/>
+
+    </RelativeLayout>
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="2dp"
+        android:background="#E31837"/>
+    <!-- ====================================== -->
+    <!-- 페이지 제목 -->
+    <!-- ====================================== -->
 
     <TextView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="좌석 선택"/>
+        android:layout_marginStart="14dp"
+        android:layout_marginBottom="2dp"
+        android:text="예매 페이지"
+        android:textColor="#FFFFFF"
+        android:textSize="26sp"/>
 
-    <LinearLayout
-        android:id="@+id/selectLinear"
-        android:layout_width="match_parent"
-        android:layout_height="500dp"
-        android:orientation="horizontal"
-        android:gravity="center">
-
-        <ToggleButton
-            android:id="@+id/seatBtn1"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_margin="10dp"
-            android:textOn="선택"
-            android:textOff="좌석1"/>
-        <ToggleButton
-            android:id="@+id/seatBtn2"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_margin="10dp"
-            android:textOn="선택"
-            android:textOff="좌석2"/>
-        <ToggleButton
-            android:id="@+id/seatBtn3"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_margin="10dp"
-            android:textOn="선택"
-            android:textOff="좌석3"/>
-    </LinearLayout>
-
-    <LinearLayout
+    <TextView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="horizontal">
+        android:layout_marginStart="14dp"
+        android:text="좌석을 선택하세요."
+        android:textColor="#FFFFFF"
+        android:textSize="16sp"/>
+
+    <!-- 여기 선수 넣기 -->
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:layout_weight="1">
+
+        <LinearLayout
+            android:id="@+id/selectLinear"
+            android:layout_width="match_parent"
+            android:layout_height="500dp"
+            android:orientation="horizontal"
+            android:gravity="center_horizontal"
+            android:layout_marginTop="130dp"
+            android:layout_weight="1">
+
+            <ToggleButton
+                android:id="@+id/seatBtn1"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_margin="10dp"
+                android:background="@drawable/bg_comment_button"
+                android:textOn="선택"
+                android:textOff="좌석1"
+                android:textColor="#F5F3FF"
+                android:textStyle="bold"/>
+            <ToggleButton
+                android:id="@+id/seatBtn2"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_margin="10dp"
+                android:background="@drawable/bg_comment_button"
+                android:textOn="선택"
+                android:textOff="좌석2"
+                android:textColor="#F5F3FF"
+                android:textStyle="bold"/>
+            <ToggleButton
+                android:id="@+id/seatBtn3"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_margin="10dp"
+                android:background="@drawable/bg_comment_button"
+                android:textOn="선택"
+                android:textOff="좌석3"
+                android:textColor="#F5F3FF"
+                android:textStyle="bold"/>
+        </LinearLayout>
+
         <Button
             android:id="@+id/selectBtn"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginLeft="10dp"
+            android:layout_marginLeft="20dp"
             android:layout_marginRight="10dp"
+            android:layout_marginBottom="50dp"
+            android:background="@drawable/bg_home_event"
             android:text="결제"/>
 
     </LinearLayout>
