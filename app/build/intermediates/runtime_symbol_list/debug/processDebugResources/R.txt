@@ -4337,11 +4337,7 @@ int id hide_ime_id 0x7f090109
 int id hideable 0x7f09010a
 int id home 0x7f09010b
 int id homeAsUp 0x7f09010c
-int id home_event_container 0x7f09010d
-int id home_news_container 0x7f09010e
-int id home_player_container 0x7f09010f
 int id home_scroll 0x7f090110
-int id home_title_container 0x7f090111
 int id honorRequest 0x7f090112
 int id horizontal 0x7f090113
 int id horizontal_only 0x7f090114
@@ -4553,6 +4549,10 @@ int id radio 0x7f0901e1
 int id ratio 0x7f0901e2
 int id rectangles 0x7f0901e3
 int id recyclerNews 0x7f0901e4
+int id recycler_home_event 0x7f0902a5
+int id recycler_home_news 0x7f0902a6
+int id recycler_home_player 0x7f0902a7
+int id recycler_home_title 0x7f0902a8
 int id recycler_titles 0x7f0901e5
 int id related_box 0x7f0901e6
 int id related_players 0x7f0901e7

@@ -631,7 +631,22 @@ public class NewsActivity extends AppCompatActivity {
 
         setClick(
                 R.id.nav_player,
-                () -> showToast("선수 메뉴")
+                () -> {
+                    Intent intent = new Intent(
+                            NewsActivity.this,
+                            com.example.ringmanager.Player.PlayerActivity.class
+                    );
+
+                    intent.addFlags(
+                            Intent.FLAG_ACTIVITY_CLEAR_TOP
+                                    | Intent.FLAG_ACTIVITY_SINGLE_TOP
+                    );
+
+                    startActivity(intent);
+
+                    finish();
+
+                }
         );
 
         // ------------------------------------
@@ -640,7 +655,21 @@ public class NewsActivity extends AppCompatActivity {
 
         setClick(
                 R.id.nav_event,
-                () -> showToast("이벤트 메뉴")
+                () -> {
+                    Intent intent = new Intent(
+                            NewsActivity.this,
+                            com.example.ringmanager.Event.EventMainActivity.class
+                    );
+
+                    intent.addFlags(
+                            Intent.FLAG_ACTIVITY_CLEAR_TOP
+                                    | Intent.FLAG_ACTIVITY_SINGLE_TOP
+                    );
+
+                    startActivity(intent);
+
+                    finish();
+                }
         );
 
         // ------------------------------------
@@ -672,7 +701,7 @@ public class NewsActivity extends AppCompatActivity {
 
             Intent intent = new Intent(
                     NewsActivity.this,
-                    TitleActivity.class
+                    com.example.ringmanager.title.TitleActivity.class
             );
 
             startActivity(intent);

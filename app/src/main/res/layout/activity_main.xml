@@ -145,11 +145,12 @@
 
             </RelativeLayout>
 
-            <LinearLayout
-                android:id="@+id/home_news_container"
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/recycler_home_news"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="vertical"/>
+                android:layout_marginTop="8dp"
+                android:nestedScrollingEnabled="false"/>
 
             <!-- 선수 정보 제목 -->
             <RelativeLayout
@@ -185,11 +186,12 @@
                 android:padding="15dp"
                 android:scrollbars="none">
 
-                <LinearLayout
-                    android:id="@+id/home_player_container"
-                    android:layout_width="wrap_content"
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/recycler_home_player"
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:orientation="horizontal"/>
+                    android:layout_marginTop="8dp"
+                    android:nestedScrollingEnabled="false"/>
 
             </HorizontalScrollView>
 
@@ -220,11 +222,12 @@
 
             </RelativeLayout>
 
-            <LinearLayout
-                android:id="@+id/home_title_container"
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/recycler_home_title"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="vertical"/>
+                android:layout_marginTop="8dp"
+                android:nestedScrollingEnabled="false"/>
 
             <!-- 다음 이벤트 제목 -->
             <RelativeLayout
@@ -253,11 +256,12 @@
 
             </RelativeLayout>
 
-            <LinearLayout
-                android:id="@+id/home_event_container"
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/recycler_home_event"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="vertical"/>
+                android:layout_marginTop="8dp"
+                android:nestedScrollingEnabled="false"/>
 
             <!-- 최근 경기 -->
             <TextView

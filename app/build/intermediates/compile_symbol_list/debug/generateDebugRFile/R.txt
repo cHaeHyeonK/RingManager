@@ -54,11 +54,7 @@ int id filter_all 0x0
 int id filter_nxt 0x0
 int id filter_raw 0x0
 int id filter_smackdown 0x0
-int id home_event_container 0x0
-int id home_news_container 0x0
-int id home_player_container 0x0
 int id home_scroll 0x0
-int id home_title_container 0x0
 int id img_home_news 0x0
 int id img_home_player 0x0
 int id img_home_title 0x0
@@ -74,6 +70,10 @@ int id nav_title 0x0
 int id news_main 0x0
 int id progressBar 0x0
 int id recyclerNews 0x0
+int id recycler_home_event 0x0
+int id recycler_home_news 0x0
+int id recycler_home_player 0x0
+int id recycler_home_title 0x0
 int id recycler_titles 0x0
 int id related_box 0x0
 int id related_players 0x0

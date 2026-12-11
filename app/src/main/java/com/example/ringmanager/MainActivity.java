@@ -9,8 +9,14 @@ import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
 
 import com.bumptech.glide.Glide;
+import com.example.ringmanager.Home.HomeEventAdapter;
+import com.example.ringmanager.Home.HomeNewsAdapter;
+import com.example.ringmanager.Home.HomePlayerAdapter;
+import com.example.ringmanager.Home.HomeTitleAdapter;
 import com.example.ringmanager.title.TitleActivity;
 import com.google.android.gms.tasks.Tasks;
 
@@ -55,6 +61,15 @@ public class MainActivity extends AppCompatActivity {
 
     private HomeNewsApi newsApi;
 
+    private RecyclerView recyclerHomeNews;
+    private HomeNewsAdapter homeNewsAdapter;
+    private RecyclerView recyclerHomePlayer;
+    private HomePlayerAdapter homePlayerAdapter;
+    private RecyclerView recyclerHomeTitle;
+    private HomeTitleAdapter homeTitleAdapter;
+    private RecyclerView recyclerHomeEvent;
+    private HomeEventAdapter homeEventAdapter;
+
     // =====================================
     // onCreate
     // =====================================
@@ -76,6 +91,34 @@ public class MainActivity extends AppCompatActivity {
         setupNavigation();
         // 전체 보기 버튼
         setupMoreButtons();
+        setupHomeAdapters();
+    }
+
+    private void setupHomeAdapters(){
+        // 최신 뉴스
+        recyclerHomeNews = findViewById(R.id.recycler_home_news);
+        homeNewsAdapter = new HomeNewsAdapter();
+        recyclerHomeNews.setLayoutManager(new LinearLayoutManager(this));
+        recyclerHomeNews.setAdapter(homeNewsAdapter);
+        //WWE 슈퍼스타
+        recyclerHomePlayer = findViewById(R.id.recycler_home_player);
+        homePlayerAdapter = new HomePlayerAdapter();
+        recyclerHomePlayer.setLayoutManager(new LinearLayoutManager(this,LinearLayoutManager.HORIZONTAL,false));
+        recyclerHomePlayer.setAdapter(homePlayerAdapter);
+        //WWE 챔피언쉽
+        recyclerHomeTitle = findViewById(R.id.recycler_home_title);
+        homeTitleAdapter = new HomeTitleAdapter();
+        recyclerHomeTitle.setLayoutManager(new LinearLayoutManager(this));
+        recyclerHomeNews.setAdapter(homeTitleAdapter);
+
+        // 다음 이벤트
+        recyclerHomeEvent = findViewById(R.id.recycler_home_event);
+        homeEventAdapter = new HomeEventAdapter();
+        recyclerHomeEvent.setLayoutManager(new LinearLayoutManager(this));
+        recyclerHomeEvent.setAdapter(homeEventAdapter);
+
+
+
     }
 
     // =====================================
@@ -166,7 +209,7 @@ public class MainActivity extends AppCompatActivity {
         bindClick("nav_title", () -> {
             Intent intent = new Intent(
                     MainActivity.this,
-                    com.example.ringmanager.title.TitleActivity.class
+                    com.example.ringmanager.News.NewsActivity.class
             );
             startActivity(intent);
         });

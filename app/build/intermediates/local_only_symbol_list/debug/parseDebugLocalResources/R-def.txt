@@ -56,11 +56,7 @@ id filter_all
 id filter_nxt
 id filter_raw
 id filter_smackdown
-id home_event_container
-id home_news_container
-id home_player_container
 id home_scroll
-id home_title_container
 id img_home_news
 id img_home_player
 id img_home_title
@@ -76,6 +72,10 @@ id nav_title
 id news_main
 id progressBar
 id recyclerNews
+id recycler_home_event
+id recycler_home_news
+id recycler_home_player
+id recycler_home_title
 id recycler_titles
 id related_box
 id related_players
