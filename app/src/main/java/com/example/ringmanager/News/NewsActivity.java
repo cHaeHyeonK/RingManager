@@ -22,9 +22,12 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.example.ringmanager.BuildConfig;
 import com.example.ringmanager.MainActivity;
 import com.example.ringmanager.R;
+import com.example.ringmanager.title.TitleActivity;
 
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 
 import retrofit2.Call;
 import retrofit2.Callback;
@@ -58,8 +61,11 @@ public class NewsActivity extends AppCompatActivity {
     private final List<NewsArticle> newsList =
             new ArrayList<>();
 
+    private final Set<String> newsUrls =
+            new HashSet<>();
+
     // ========================================
-    // 2. 화면 실행
+    // 2. Activity 실행
     // ========================================
 
     @Override
@@ -69,21 +75,27 @@ public class NewsActivity extends AppCompatActivity {
 
         setContentView(R.layout.activity_news);
 
+        // XML 연결
         initViews();
 
+        // RecyclerView 설정
         setupRecyclerView();
 
+        // 버튼 클릭 이벤트
         setupListeners();
 
+        // 하단 메뉴 설정
         setupNavigation();
 
+        // 기본 WWE 선택
         selectBrand("WWE");
 
+        // WWE 뉴스 불러오기
         loadNews("WWE");
     }
 
     // ========================================
-    // 3. XML 연결
+    // 3. XML ID 연결
     // ========================================
 
     private void initViews() {
@@ -129,10 +141,10 @@ public class NewsActivity extends AppCompatActivity {
 
         recyclerView.setHasFixedSize(false);
 
-        adapter = new NewsAdapter(item -> {
-
-            openNewsDetail(item);
-        });
+        // 뉴스 클릭 이벤트
+        adapter = new NewsAdapter(
+                this::openNewsDetail
+        );
 
         recyclerView.setAdapter(adapter);
     }
@@ -143,56 +155,70 @@ public class NewsActivity extends AppCompatActivity {
 
     private void openNewsDetail(NewsArticle item) {
 
+        if (item == null) {
+            return;
+        }
+
         Intent intent = new Intent(
                 NewsActivity.this,
                 NewsDetailActivity.class
         );
 
+        // 뉴스 제목
         intent.putExtra(
                 "title",
                 item.getTitle()
         );
 
+        // 작성자
         intent.putExtra(
                 "author",
                 item.getAuthor()
         );
 
+        // 뉴스 출처
         intent.putExtra(
                 "source",
                 item.getSource()
         );
 
+        // 뉴스 내용
         intent.putExtra(
                 "content",
                 item.getDescription()
         );
 
+        // 원본 뉴스 주소
         intent.putExtra(
                 "url",
                 item.getUrl()
         );
 
+        // 뉴스 이미지
         intent.putExtra(
                 "imageUrl",
                 item.getImageUrl()
         );
 
+        // 뉴스 작성 날짜
         intent.putExtra(
                 "publishedAt",
                 item.getPublishedAt()
         );
 
+        // WWE / AEW 태그
         intent.putExtra(
                 "tags",
                 item.getTags()
         );
 
+        // API에서 제공한 기사 요약
         intent.putExtra(
                 "fullContent",
                 item.getDescription()
         );
 
+        // 일반 뉴스 여부
         intent.putExtra(
                 "isStory",
                 false
@@ -208,12 +234,11 @@ public class NewsActivity extends AppCompatActivity {
     private void setupListeners() {
 
         // 검색 버튼
-        btnSearch.setOnClickListener(v -> {
+        btnSearch.setOnClickListener(
+                v -> searchNews()
+        );
 
-            searchNews();
-        });
-
-        // 키보드 검색
+        // 키보드 검색 버튼
         etSearch.setOnEditorActionListener(
                 (v, actionId, event) -> {
 
@@ -255,7 +280,7 @@ public class NewsActivity extends AppCompatActivity {
     }
 
     // ========================================
-    // 7. 뉴스 검색
+    // 7. 뉴스 검색 기능
     // ========================================
 
     private void searchNews() {
@@ -280,7 +305,7 @@ public class NewsActivity extends AppCompatActivity {
     }
 
     // ========================================
-    // 8. WWE / AEW 버튼 색상
+    // 8. WWE / AEW 선택 및 색상 변경
     // ========================================
 
     private void selectBrand(String brand) {
@@ -293,6 +318,7 @@ public class NewsActivity extends AppCompatActivity {
         int normalColor =
                 Color.parseColor("#252525");
 
+        // WWE 버튼 색상
         btnWWE.setBackgroundTintList(
                 ColorStateList.valueOf(
                         "WWE".equals(brand)
@@ -301,6 +327,7 @@ public class NewsActivity extends AppCompatActivity {
                 )
         );
 
+        // AEW 버튼 색상
         btnAEW.setBackgroundTintList(
                 ColorStateList.valueOf(
                         "AEW".equals(brand)
@@ -315,19 +342,19 @@ public class NewsActivity extends AppCompatActivity {
     }
 
     // ========================================
-    // 9. SerpAPI 뉴스 요청
+    // 9. SerpAPI 실제 뉴스 불러오기
     // ========================================
 
     private void loadNews(String keyword) {
 
-        // 기존 요청 취소
+        // 기존 API 요청 취소
         cancelRequest();
 
         // API Key 확인
-        String apiKey = BuildConfig.SERPAPI_KEY;
+        String apiKey =
+                BuildConfig.SERPAPI_KEY;
 
-        if (apiKey == null
-                || apiKey.trim().isEmpty()) {
+        if (apiKey.trim().isEmpty()) {
 
             showMessage(
                     "SERPAPI_KEY가 설정되지 않았습니다."
@@ -339,42 +366,49 @@ public class NewsActivity extends AppCompatActivity {
         // 로딩 시작
         showLoading(true);
 
+        // 기존 화면 초기화
         tvEmpty.setVisibility(View.GONE);
 
         recyclerView.setVisibility(View.GONE);
 
         newsList.clear();
 
+        newsUrls.clear();
+
         adapter.setItems(newsList);
 
-        // Retrofit API 요청
-        newsCall = RetrofitClient.getService()
+        // Retrofit 연결
+        NewsApiService service =
+                RetrofitClient.getService();
 
-                .searchNews(
+        // SerpAPI 요청
+        newsCall = service.searchNews(
 
-                        "google_news",
+                "google_news",
 
-                        keyword,
+                keyword,
 
-                        "us",
+                "us",
 
-                        "en",
+                "en",
 
-                        apiKey
-                );
+                apiKey
+        );
 
+        // 비동기 API 요청
         newsCall.enqueue(
                 new Callback<NewsResponse>() {
 
-                    // ========================
+                    // ============================
                     // API 요청 성공
-                    // ========================
+                    // ============================
 
                     @Override
                     public void onResponse(
                             @NonNull Call<NewsResponse> call,
                             @NonNull Response<NewsResponse> response) {
 
+                        // 취소되거나 종료된 요청 확인
                         if (call.isCanceled()
                                 || call != newsCall
                                 || isFinishing()
@@ -385,7 +419,7 @@ public class NewsActivity extends AppCompatActivity {
 
                         showLoading(false);
 
-                        // HTTP 오류
+                        // HTTP 응답 오류 확인
                         if (!response.isSuccessful()) {
 
                             showMessage(
@@ -399,6 +433,7 @@ public class NewsActivity extends AppCompatActivity {
                         NewsResponse result =
                                 response.body();
 
+                        // 응답 데이터 확인
                         if (result == null) {
 
                             showMessage(
@@ -408,54 +443,60 @@ public class NewsActivity extends AppCompatActivity {
                             return;
                         }
 
-                        // SerpAPI 자체 오류
+                        // SerpAPI 자체 오류 확인
                         if (result.error != null
-                                && !result.error.isEmpty()) {
+                                && !result.error.trim().isEmpty()) {
 
                             showMessage(
-                                    "SerpAPI 오류: "
+                                    "SerpAPI 오류 : "
                                             + result.error
                             );
 
                             return;
                         }
 
-                        // 뉴스 목록
+                        // 뉴스 목록 가져오기
                         List<NewsArticle> list =
                                 result.getNewsResults();
 
                         newsList.clear();
 
-                        // 뉴스 및 중첩 뉴스 처리
+                        newsUrls.clear();
+
+                        // 뉴스 목록 및 중첩 기사 처리
                         addNewsItems(list);
 
+                        // Adapter에 데이터 전달
                         adapter.setItems(newsList);
 
-                        // 검색 결과 확인
+                        // 검색 결과가 없는 경우
                         if (newsList.isEmpty()) {
 
                             showMessage(
-                                    keyword
-                                            + " 검색 결과가 없습니다."
+                                    "'" + keyword
+                                            + "' 검색 결과가 없습니다."
                             );
 
                         } else {
 
+                            // 상태 메시지 숨기기
                             tvEmpty.setVisibility(
                                     View.GONE
                             );
 
+                            // 뉴스 목록 표시
                             recyclerView.setVisibility(
                                     View.VISIBLE
                             );
 
+                            // 목록 맨 위로 이동
                             recyclerView.scrollToPosition(0);
                         }
                     }
 
-                    // ========================
+                    // ============================
                     // API 요청 실패
-                    // ========================
+                    // ============================
 
                     @Override
                     public void onFailure(
@@ -482,7 +523,7 @@ public class NewsActivity extends AppCompatActivity {
     }
 
     // ========================================
-    // 10. 뉴스 목록 처리
+    // 10. 뉴스 목록 데이터 처리
     // ========================================
 
     private void addNewsItems(
@@ -500,16 +541,24 @@ public class NewsActivity extends AppCompatActivity {
                 continue;
             }
 
-            // 실제 기사 추가
-            if (!item.getTitle().trim().isEmpty()
-                    && !item.getUrl().trim().isEmpty()) {
+            String title = item.getTitle().trim();
 
-                item.tags = selectedBrand;
+            String url = item.getUrl().trim();
 
-                newsList.add(item);
+            // 제목과 URL이 있는 뉴스만 추가
+            if (!title.isEmpty()
+                    && !url.isEmpty()) {
+
+                // 중복 뉴스 제거
+                if (newsUrls.add(url)) {
+
+                    item.tags = selectedBrand;
+
+                    newsList.add(item);
+                }
             }
 
-            // 중첩 기사 추가
+            // Google News 중첩 뉴스 처리
             if (item.stories != null
                     && !item.stories.isEmpty()) {
 
@@ -519,12 +568,13 @@ public class NewsActivity extends AppCompatActivity {
     }
 
     // ========================================
-    // 11. 로딩 표시
+    // 11. 로딩 화면 표시
     // ========================================
 
     private void showLoading(boolean loading) {
 
         progressBar.setVisibility(
+
                 loading
                         ? View.VISIBLE
                         : View.GONE
@@ -532,7 +582,7 @@ public class NewsActivity extends AppCompatActivity {
     }
 
     // ========================================
-    // 12. 오류 메시지
+    // 12. 오류 및 상태 메시지 표시
     // ========================================
 
     private void showMessage(String message) {
@@ -570,55 +620,82 @@ public class NewsActivity extends AppCompatActivity {
     }
 
     // ========================================
-    // 14. 하단 네비게이션
+    // 14. 하단 네비게이션 설정
     // ========================================
 
     private void setupNavigation() {
+
+        // ------------------------------------
+        // 선수 메뉴
+        // ------------------------------------
 
         setClick(
                 R.id.nav_player,
                 () -> showToast("선수 메뉴")
         );
 
+        // ------------------------------------
+        // 이벤트 메뉴
+        // ------------------------------------
+
         setClick(
                 R.id.nav_event,
                 () -> showToast("이벤트 메뉴")
         );
 
-        setClick(
-                R.id.nav_home,
-                () -> {
+        // ------------------------------------
+        // RM 홈 메뉴
+        // ------------------------------------
 
-                    Intent intent = new Intent(
-                            NewsActivity.this,
-                            MainActivity.class
-                    );
+        setClick(R.id.nav_home, () -> {
 
-                    intent.addFlags(
-                            Intent.FLAG_ACTIVITY_CLEAR_TOP
-                                    | Intent.FLAG_ACTIVITY_SINGLE_TOP
-                    );
+            Intent intent = new Intent(
+                    NewsActivity.this,
+                    MainActivity.class
+            );
 
-                    startActivity(intent);
+            intent.addFlags(
+                    Intent.FLAG_ACTIVITY_CLEAR_TOP
+                            | Intent.FLAG_ACTIVITY_SINGLE_TOP
+            );
 
-                    finish();
-                }
-        );
+            startActivity(intent);
 
-        setClick(
-                R.id.nav_title,
-                () -> showToast("타이틀 메뉴")
-        );
+            finish();
+        });
 
-        setClick(
-                R.id.nav_news,
-                () -> {
+        // ------------------------------------
+        // 타이틀 메뉴
+        // ------------------------------------
 
-                    etSearch.setText("");
+        setClick(R.id.nav_title, () -> {
 
-                    loadNews(selectedBrand);
-                }
-        );
+            Intent intent = new Intent(
+                    NewsActivity.this,
+                    TitleActivity.class
+            );
+
+            startActivity(intent);
+
+            finish();
+        });
+
+        // ------------------------------------
+        // 뉴스 메뉴
+        // ------------------------------------
+
+        setClick(R.id.nav_news, () -> {
+
+            etSearch.setText("");
+
+            hideKeyboard();
+
+            loadNews(selectedBrand);
+        });
+
+        // ------------------------------------
+        // 프로필 메뉴
+        // ------------------------------------
 
         setClick(
                 R.id.btn_profile,
@@ -626,35 +703,41 @@ public class NewsActivity extends AppCompatActivity {
         );
     }
 
-    // 안전한 클릭 이벤트 연결
+    // ========================================
+    // 15. 안전한 버튼 클릭 연결
+    // ========================================
+
     private void setClick(int id, Runnable action) {
 
         View view = findViewById(id);
 
         if (view != null) {
 
-            view.setOnClickListener(v -> {
-
-                action.run();
-            });
+            view.setOnClickListener(
+                    v -> action.run()
+            );
         }
     }
 
     // ========================================
-    // 15. Toast 메시지
+    // 16. Toast 메시지
     // ========================================
 
     private void showToast(String message) {
 
         Toast.makeText(
-                this,
+
+                NewsActivity.this,
+
                 message,
+
                 Toast.LENGTH_SHORT
+
         ).show();
     }
 
     // ========================================
-    // 16. API 요청 취소
+    // 17. API 요청 취소
     // ========================================
 
     private void cancelRequest() {
@@ -668,7 +751,7 @@ public class NewsActivity extends AppCompatActivity {
     }
 
     // ========================================
-    // 17. 화면 종료
+    // 18. Activity 종료
     // ========================================
 
     @Override
