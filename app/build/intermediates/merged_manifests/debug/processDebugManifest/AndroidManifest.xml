@@ -56,6 +56,12 @@
             android:name="com.example.ringmanager.Player.PlayerActivity"
             android:exported="true" />
         <activity
+            android:name="com.example.ringmanager.News.NewsActivity"
+            android:exported="true" />
+        <activity
+            android:name="com.example.ringmanager.title.TitleActivity"
+            android:exported="true" />
+        <activity
             android:name="com.example.ringmanager.MainActivity"
             android:exported="true" >
             <intent-filter>

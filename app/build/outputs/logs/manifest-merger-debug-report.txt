@@ -1,9 +1,9 @@
 -- Merging decision tree log ---
 manifest
-ADDED from C:\Users\Admin\AndroidStudioProjects\RingManaer_new_2_1\app\src\main\AndroidManifest.xml:2:1-42:12
-INJECTED from C:\Users\Admin\AndroidStudioProjects\RingManaer_new_2_1\app\src\main\AndroidManifest.xml:2:1-42:12
-INJECTED from C:\Users\Admin\AndroidStudioProjects\RingManaer_new_2_1\app\src\main\AndroidManifest.xml:2:1-42:12
-INJECTED from C:\Users\Admin\AndroidStudioProjects\RingManaer_new_2_1\app\src\main\AndroidManifest.xml:2:1-42:12
+ADDED from C:\Users\Admin\AndroidStudioProjects\RingManaer_new_2_1\app\src\main\AndroidManifest.xml:2:1-51:12
+INJECTED from C:\Users\Admin\AndroidStudioProjects\RingManaer_new_2_1\app\src\main\AndroidManifest.xml:2:1-51:12
+INJECTED from C:\Users\Admin\AndroidStudioProjects\RingManaer_new_2_1\app\src\main\AndroidManifest.xml:2:1-51:12
+INJECTED from C:\Users\Admin\AndroidStudioProjects\RingManaer_new_2_1\app\src\main\AndroidManifest.xml:2:1-51:12
 MERGED from [com.google.android.material:material:1.14.0] C:\Users\Admin\.gradle\caches\9.6.0\transforms\bf483ce0294c4a37bc1a2bb1a4680d3d\transformed\material-1.14.0\AndroidManifest.xml:17:1-24:12
 MERGED from [androidx.constraintlayout:constraintlayout:2.2.1] C:\Users\Admin\.gradle\caches\9.6.0\transforms\402a13df76c273c91d04354f482a4ce8\transformed\constraintlayout-2.2.1\AndroidManifest.xml:2:1-9:12
 MERGED from [com.naver.maps:map-sdk:3.24.1] C:\Users\Admin\.gradle\caches\9.6.0\transforms\00abe5577980d7bb8dc4637328b66976\transformed\map-sdk-3.24.1\AndroidManifest.xml:2:1-36:12
@@ -111,8 +111,8 @@ MERGED from [com.google.android.recaptcha:recaptcha:18.6.1] C:\Users\Admin\.grad
 	android:name
 		ADDED from C:\Users\Admin\AndroidStudioProjects\RingManaer_new_2_1\app\src\main\AndroidManifest.xml:5:22-64
 application
-ADDED from C:\Users\Admin\AndroidStudioProjects\RingManaer_new_2_1\app\src\main\AndroidManifest.xml:7:5-40:19
-INJECTED from C:\Users\Admin\AndroidStudioProjects\RingManaer_new_2_1\app\src\main\AndroidManifest.xml:7:5-40:19
+ADDED from C:\Users\Admin\AndroidStudioProjects\RingManaer_new_2_1\app\src\main\AndroidManifest.xml:7:5-49:19
+INJECTED from C:\Users\Admin\AndroidStudioProjects\RingManaer_new_2_1\app\src\main\AndroidManifest.xml:7:5-49:19
 MERGED from [com.google.android.material:material:1.14.0] C:\Users\Admin\.gradle\caches\9.6.0\transforms\bf483ce0294c4a37bc1a2bb1a4680d3d\transformed\material-1.14.0\AndroidManifest.xml:22:5-20
 MERGED from [com.google.android.material:material:1.14.0] C:\Users\Admin\.gradle\caches\9.6.0\transforms\bf483ce0294c4a37bc1a2bb1a4680d3d\transformed\material-1.14.0\AndroidManifest.xml:22:5-20
 MERGED from [androidx.constraintlayout:constraintlayout:2.2.1] C:\Users\Admin\.gradle\caches\9.6.0\transforms\402a13df76c273c91d04354f482a4ce8\transformed\constraintlayout-2.2.1\AndroidManifest.xml:7:5-20
@@ -209,22 +209,34 @@ ADDED from C:\Users\Admin\AndroidStudioProjects\RingManaer_new_2_1\app\src\main\
 		ADDED from C:\Users\Admin\AndroidStudioProjects\RingManaer_new_2_1\app\src\main\AndroidManifest.xml:30:13-36
 	android:name
 		ADDED from C:\Users\Admin\AndroidStudioProjects\RingManaer_new_2_1\app\src\main\AndroidManifest.xml:29:13-50
-activity#com.example.ringmanager.MainActivity
-ADDED from C:\Users\Admin\AndroidStudioProjects\RingManaer_new_2_1\app\src\main\AndroidManifest.xml:31:9-39:20
+activity#com.example.ringmanager.News.NewsActivity
+ADDED from C:\Users\Admin\AndroidStudioProjects\RingManaer_new_2_1\app\src\main\AndroidManifest.xml:32:9-34:39
 	android:exported
-		ADDED from C:\Users\Admin\AndroidStudioProjects\RingManaer_new_2_1\app\src\main\AndroidManifest.xml:33:13-36
+		ADDED from C:\Users\Admin\AndroidStudioProjects\RingManaer_new_2_1\app\src\main\AndroidManifest.xml:34:13-36
 	android:name
-		ADDED from C:\Users\Admin\AndroidStudioProjects\RingManaer_new_2_1\app\src\main\AndroidManifest.xml:32:13-41
+		ADDED from C:\Users\Admin\AndroidStudioProjects\RingManaer_new_2_1\app\src\main\AndroidManifest.xml:33:13-46
+activity#com.example.ringmanager.title.TitleActivity
+ADDED from C:\Users\Admin\AndroidStudioProjects\RingManaer_new_2_1\app\src\main\AndroidManifest.xml:36:9-38:39
+	android:exported
+		ADDED from C:\Users\Admin\AndroidStudioProjects\RingManaer_new_2_1\app\src\main\AndroidManifest.xml:38:13-36
+	android:name
+		ADDED from C:\Users\Admin\AndroidStudioProjects\RingManaer_new_2_1\app\src\main\AndroidManifest.xml:37:13-48
+activity#com.example.ringmanager.MainActivity
+ADDED from C:\Users\Admin\AndroidStudioProjects\RingManaer_new_2_1\app\src\main\AndroidManifest.xml:40:9-48:20
+	android:exported
+		ADDED from C:\Users\Admin\AndroidStudioProjects\RingManaer_new_2_1\app\src\main\AndroidManifest.xml:42:13-36
+	android:name
+		ADDED from C:\Users\Admin\AndroidStudioProjects\RingManaer_new_2_1\app\src\main\AndroidManifest.xml:41:13-41
 intent-filter#action:name:android.intent.action.MAIN+category:name:android.intent.category.LAUNCHER
-ADDED from C:\Users\Admin\AndroidStudioProjects\RingManaer_new_2_1\app\src\main\AndroidManifest.xml:34:13-38:29
+ADDED from C:\Users\Admin\AndroidStudioProjects\RingManaer_new_2_1\app\src\main\AndroidManifest.xml:43:13-47:29
 action#android.intent.action.MAIN
-ADDED from C:\Users\Admin\AndroidStudioProjects\RingManaer_new_2_1\app\src\main\AndroidManifest.xml:35:17-69
+ADDED from C:\Users\Admin\AndroidStudioProjects\RingManaer_new_2_1\app\src\main\AndroidManifest.xml:44:17-69
 	android:name
-		ADDED from C:\Users\Admin\AndroidStudioProjects\RingManaer_new_2_1\app\src\main\AndroidManifest.xml:35:25-66
+		ADDED from C:\Users\Admin\AndroidStudioProjects\RingManaer_new_2_1\app\src\main\AndroidManifest.xml:44:25-66
 category#android.intent.category.LAUNCHER
-ADDED from C:\Users\Admin\AndroidStudioProjects\RingManaer_new_2_1\app\src\main\AndroidManifest.xml:37:17-77
+ADDED from C:\Users\Admin\AndroidStudioProjects\RingManaer_new_2_1\app\src\main\AndroidManifest.xml:46:17-77
 	android:name
-		ADDED from C:\Users\Admin\AndroidStudioProjects\RingManaer_new_2_1\app\src\main\AndroidManifest.xml:37:27-74
+		ADDED from C:\Users\Admin\AndroidStudioProjects\RingManaer_new_2_1\app\src\main\AndroidManifest.xml:46:27-74
 uses-sdk
 INJECTED from C:\Users\Admin\AndroidStudioProjects\RingManaer_new_2_1\app\src\main\AndroidManifest.xml reason: use-sdk injection requested
 INJECTED from C:\Users\Admin\AndroidStudioProjects\RingManaer_new_2_1\app\src\main\AndroidManifest.xml

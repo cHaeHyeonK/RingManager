@@ -28,6 +28,15 @@
         <activity
             android:name=".Player.PlayerActivity"
             android:exported="true" />
+
+        <activity
+            android:name=".News.NewsActivity"
+            android:exported="true" />
+
+        <activity
+            android:name=".title.TitleActivity"
+            android:exported="true" />
+
         <activity
             android:name=".MainActivity"
             android:exported="true">
