@@ -50,6 +50,12 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:layout_weight="1">
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/player_rv"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:scrollbarFadeDuration="100"
+            android:scrollbarSize="5dp"/>
 
     </LinearLayout>
 

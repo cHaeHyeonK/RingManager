@@ -4,7 +4,7 @@
     android:layout_height="wrap_content"
     android:padding="10dp"
     android:orientation="vertical"
-    android:background="@drawable/bg_news_card">
+    android:background="#080808">
 
     <com.naver.maps.map.MapView
         android:id="@+id/mapView"

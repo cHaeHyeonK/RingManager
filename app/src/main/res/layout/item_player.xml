@@ -4,12 +4,13 @@
     android:layout_height="wrap_content"
     android:background="@drawable/bg_news_card"
     android:orientation="vertical"
-    android:layout_marginRight="5dp">
+    android:layout_marginLeft="5dp"
+    android:layout_marginBottom="12dp">
 
     <ImageView
         android:id="@+id/playerImage"
-        android:layout_width="190sp"
-        android:layout_height="160sp"
+        android:layout_width="240sp"
+        android:layout_height="210sp"
         android:background="@drawable/bg_news_card"
         android:src="@color/white"/>
     <TextView
@@ -27,7 +28,8 @@
     <LinearLayout
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:orientation="horizontal">
+        android:orientation="horizontal"
+        android:layout_marginBottom="10dp">
         <TextView
             android:id="@+id/playerBrand"
             android:layout_width="wrap_content"

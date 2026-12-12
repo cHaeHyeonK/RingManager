@@ -4,10 +4,13 @@ import android.os.Bundle;
 import android.util.Log;
 
 import androidx.activity.EdgeToEdge;
+import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
+import androidx.recyclerview.widget.GridLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.ringmanager.R;
 import com.google.firebase.database.DataSnapshot;
@@ -16,12 +19,15 @@ import com.google.firebase.database.DatabaseReference;
 import com.google.firebase.database.FirebaseDatabase;
 import com.google.firebase.database.ValueEventListener;
 
+import java.util.ArrayList;
+
 public class PlayerActivity extends AppCompatActivity {
 
-    private FirebaseDatabase database = null;
+    private RecyclerView playerRecyclerView;
+    private PlayerAdapter playerAdapter;
+    private ArrayList<PlayerListItem> playerList;
 
-    //DatabaseReference는 데이터베이스의 특정 위치로 연결하는 거
-    private DatabaseReference databaseReference = null;
+
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -34,30 +40,44 @@ public class PlayerActivity extends AppCompatActivity {
             return insets;
         });
 
-        database = FirebaseDatabase.getInstance();
-        databaseReference = database.getReference();
-        ReadPlayer();
-    }
+        playerRecyclerView = findViewById(R.id.player_rv);
+        //격자 모양 배치
+        playerRecyclerView.setLayoutManager(new GridLayoutManager(this, 2));
+        playerList = new ArrayList<>();
 
-
-    //개념 이해하고, 각각 값 불러오는 클래스 만들기
-    //이벤트, 경기 UI 만들기
-
-    public void ReadPlayer(){
-        FirebaseDatabase.getInstance().getReference().addValueEventListener(new ValueEventListener() {
+        FirebaseDatabase.getInstance().getReference("players").addListenerForSingleValueEvent(new ValueEventListener() {
             @Override
-            public void onDataChange(DataSnapshot dataSnapshot) {
-                for (DataSnapshot snapshot : dataSnapshot.getChildren()) {
-                    Log.d("testPlayer", "ValueEventListener : " + snapshot.getValue());
+            public void onDataChange(@NonNull DataSnapshot snapshot) {
+
+                //값 받아오기
+                for(DataSnapshot data : snapshot.getChildren()) {
+
+                    try {
+                        PlayerListItem item = data.getValue(PlayerListItem.class);
+                        playerList.add(item);
+
+                    } catch (Exception e) {
+                        Log.e("FIREBASE", "문제 발생한 선수 ID: " + data.getKey());
+                        Log.e("FIREBASE", "문제 데이터: " + data.getValue());
+                        e.printStackTrace();
+                    }
+
                 }
+
+                playerAdapter = new PlayerAdapter(playerList);
+                playerRecyclerView.setAdapter(playerAdapter);
+
+
             }
 
-
             @Override
-            public void onCancelled(DatabaseError error) {
-
+            public void onCancelled(@NonNull DatabaseError error) {
+                Log.e("FIREBASE", error.getMessage());
             }
         });
-
     }
+
+
+
+
 }
