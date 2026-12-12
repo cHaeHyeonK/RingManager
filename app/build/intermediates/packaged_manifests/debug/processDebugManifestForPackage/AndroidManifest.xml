@@ -41,6 +41,19 @@
         android:testOnly="true"
         android:theme="@style/Theme.RingManager"
         android:usesCleartextTraffic="true" >
+
+        <!-- 계정 관련 화면 -->
+        <activity
+            android:name="com.example.ringmanager.User.LoginActivity"
+            android:exported="false"
+            android:windowSoftInputMode="stateAlwaysHidden|adjustResize" />
+        <activity
+            android:name="com.example.ringmanager.User.RegisterActivity"
+            android:exported="false"
+            android:windowSoftInputMode="stateAlwaysHidden|adjustResize" />
+        <activity
+            android:name="com.example.ringmanager.User.ProfileActivity"
+            android:exported="false" />
         <activity
             android:name="com.example.ringmanager.Event.SelectSeatActivity"
             android:exported="true" />
@@ -58,6 +71,10 @@
         <activity
             android:name="com.example.ringmanager.News.NewsActivity"
             android:exported="true" />
+        <activity
+            android:name="com.example.ringmanager.News.NewsDetailActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
         <activity
             android:name="com.example.ringmanager.title.TitleActivity"
             android:exported="true" />

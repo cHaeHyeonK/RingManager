@@ -1,89 +1,88 @@
+
 package com.example.ringmanager.News;
 
 import android.content.Intent;
-import android.graphics.Color;
 import android.net.Uri;
 import android.os.Bundle;
 import android.view.View;
-
 import android.widget.EditText;
 import android.widget.ImageView;
-import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.appcompat.app.AlertDialog;
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
 
 import com.bumptech.glide.Glide;
 
 import com.example.ringmanager.R;
+import com.example.ringmanager.User.LoginActivity;
+import com.example.ringmanager.User.User;
+import com.example.ringmanager.util.FirebaseManager;
+import com.example.ringmanager.util.NewsIdUtil;
+
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
 
-import com.google.firebase.firestore.FirebaseFirestore;
-import com.google.firebase.firestore.CollectionReference;
-import com.google.firebase.firestore.ListenerRegistration;
-import com.google.firebase.firestore.Query;
-import com.google.firebase.firestore.DocumentSnapshot;
+import com.google.firebase.database.ChildEventListener;
+import com.google.firebase.database.DataSnapshot;
+import com.google.firebase.database.DatabaseError;
+import com.google.firebase.database.DatabaseReference;
+import com.google.firebase.database.Query;
+import com.google.firebase.database.ServerValue;
+import com.google.firebase.database.ValueEventListener;
 
-import java.nio.charset.StandardCharsets;
-import java.security.MessageDigest;
-
+import java.util.HashMap;
+import java.util.Map;
 
 public class NewsDetailActivity extends AppCompatActivity {
-    // ========================================
-    // 1. 화면 UI 변수
-    // ========================================
 
-    private TextView txtTitle;
-    private TextView txtAuthor;
-    private TextView txtDate;
-    private TextView txtContent;
-    private TextView txtCommentCount;
-
-    private ImageView newsImage;
-
-    private EditText editComment;
-
-    private View btnAddComment;
-    private View btnOriginalNews;
-
-    private LinearLayout tagContainer;
-    private LinearLayout commentContainer;
-
-    // ========================================
-    // 2. 뉴스 데이터
-    // ========================================
-
+    // 뉴스 데이터
     private String title;
     private String author;
-    private String content;
-    private String tags;
     private String source;
+    private String content;
     private String url;
     private String imageUrl;
     private String publishedAt;
-    private String fullContent;
-    private String storyId;
-
-    private boolean isStory;
-
+    private String tags;
     private String newsId;
 
-    // ========================================
-    // 3. Firebase 변수
-    // ========================================
+    // 댓글 화면
+    private EditText editComment;
 
+    private TextView btnComment;
+    private TextView txtCommentCount;
+    private TextView txtCommentStatus;
+
+    private RecyclerView recyclerComments;
+
+    private CommentAdapter commentAdapter;
+
+    // Firebase
     private FirebaseAuth auth;
 
-    private FirebaseFirestore db;
+    private DatabaseReference commentsRef;
+    private DatabaseReference profileRef;
 
-    private CollectionReference commentsRef;
+    private Query commentsQuery;
 
-    private ListenerRegistration listener;
+    private ChildEventListener commentListener;
 
-    private boolean screenActive = false;
-    private boolean submitting = false;
+    private ValueEventListener profileListener;
+
+    private FirebaseAuth.AuthStateListener authListener;
+
+    private User currentProfile;
+
+    private String profileUid = "";
+
+    private boolean isAdmin = false;
+    private boolean isPosting = false;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -92,861 +91,642 @@ public class NewsDetailActivity extends AppCompatActivity {
 
         setContentView(R.layout.activity_news_detail);
 
-        // XML 연결
-        initViews();
+        auth = FirebaseManager.getAuth();
 
-        // NewsAdapter에서 전달한 데이터
         receiveNewsData();
 
-        // 상세 페이지 출력
-        showDetail();
+        initViews();
 
-        // 태그 출력
-        showTags();
+        displayNews();
 
-        // Firebase 연결
-        auth = FirebaseAuth.getInstance();
+        setupButtons();
 
-        db = FirebaseFirestore.getInstance();
+        setupCommentRecyclerView();
 
-        // 게시글 고유 ID 생성
-        String key;
+        if (!newsId.isEmpty()) {
 
-        if (isStory) {
+            commentsRef =
+                    FirebaseManager.getComments(newsId);
 
-            key = "story:" + (
-                    storyId.isEmpty()
-                            ? title
-                            : storyId
-            );
-
-        } else {
-
-            key = "news:" + (
-                    url.isEmpty()
-                            ? title
-                            : url
-            );
+            commentsQuery = commentsRef.orderByKey();
         }
 
-        newsId = createNewsId(key);
-
-        // 댓글 저장 위치
-        commentsRef = db.collection("news_comments")
-                .document(newsId)
-                .collection("comments");
-
-        btnAddComment.setEnabled(false);
-
-        // 뒤로 가기
-        findViewById(R.id.btn_back)
-                .setOnClickListener(v -> finish());
-
-        // 뉴스 공유
-        findViewById(R.id.btn_share)
-                .setOnClickListener(v -> shareNews());
-
-        // 원본 기사 보기
-        btnOriginalNews.setOnClickListener(
-                v -> openOriginalNews()
-        );
-
-        // 댓글 등록
-        btnAddComment.setOnClickListener(
-                v -> addComment()
-        );
+        authListener = firebaseAuth -> loadCurrentUser();
     }
 
-    // ========================================
-    // 4. XML 화면 연결
-    // ========================================
-
-    private void initViews() {
-
-        txtTitle =
-                findViewById(R.id.detail_title);
-
-        txtAuthor =
-                findViewById(R.id.detail_author);
-
-        txtDate =
-                findViewById(R.id.detail_date);
-
-        txtContent =
-                findViewById(R.id.detail_content);
-
-        newsImage =
-                findViewById(R.id.detail_image);
-
-        tagContainer =
-                findViewById(R.id.detail_tags);
-
-        commentContainer =
-                findViewById(R.id.comment_container);
-
-        txtCommentCount =
-                findViewById(R.id.txt_comment_count);
-
-        editComment =
-                findViewById(R.id.edit_comment);
-
-        btnAddComment =
-                findViewById(R.id.btn_comment);
-
-        btnOriginalNews =
-                findViewById(R.id.btn_original);
-    }
-
-    // ========================================
-    // 5. NewsAdapter 데이터 받기
-    // ========================================
-
+    // 1. 뉴스 데이터 받기
     private void receiveNewsData() {
 
         title = getExtra("title");
-
         author = getExtra("author");
-
+        source = getExtra("source");
         content = getExtra("content");
-
+        url = getExtra("url");
+        imageUrl = getExtra("imageUrl");
+        publishedAt = getExtra("publishedAt");
         tags = getExtra("tags");
 
-        source = getExtra("source");
-
-        url = getExtra("url");
-
-        imageUrl = getExtra("imageUrl");
-
-        publishedAt = getExtra("publishedAt");
-
-        fullContent = getExtra("fullContent");
-
-        storyId = getExtra("storyId");
-
-        isStory = getIntent()
-                .getBooleanExtra("isStory", false);
+        newsId = NewsIdUtil.createNewsId(url);
     }
 
-    // null 데이터 방지
     private String getExtra(String key) {
 
-        String value =
-                getIntent().getStringExtra(key);
+        String value = getIntent().getStringExtra(key);
 
         return value == null ? "" : value;
     }
 
-    // ========================================
-    // 6. 뉴스 상세 내용 출력
-    // ========================================
+    // 2. XML 연결
+    private void initViews() {
 
-    private void showDetail() {
+        editComment = findViewById(R.id.edit_comment);
 
-        // 제목
+        btnComment = findViewById(R.id.btn_comment);
+
+        txtCommentCount =
+                findViewById(R.id.txt_comment_count);
+
+        txtCommentStatus =
+                findViewById(R.id.txt_comment_status);
+
+        recyclerComments =
+                findViewById(R.id.recyclerComments);
+    }
+
+    // 3. 뉴스 상세 정보 출력
+    private void displayNews() {
+
+        TextView txtTitle =
+                findViewById(R.id.detail_title);
+
+        TextView txtAuthor =
+                findViewById(R.id.detail_author);
+
+        TextView txtSource =
+                findViewById(R.id.detail_source);
+
+        TextView txtDate =
+                findViewById(R.id.detail_date);
+
+        TextView txtTags =
+                findViewById(R.id.detail_tags);
+
+        TextView txtContent =
+                findViewById(R.id.detail_content);
+
+        ImageView newsImage =
+                findViewById(R.id.detail_image);
+
         txtTitle.setText(title);
 
-        // 작성자 및 언론사
-        if (isStory || source.isEmpty()) {
+        txtAuthor.setText(
+                author.isEmpty()
+                        ? "작성자 정보 없음"
+                        : author
+        );
 
-            txtAuthor.setText(author);
+        txtSource.setText(
+                source.isEmpty()
+                        ? "출처 정보 없음"
+                        : source
+        );
+
+        txtDate.setText(
+                publishedAt.isEmpty()
+                        ? "작성 날짜 정보 없음"
+                        : publishedAt
+        );
+
+        txtTags.setText(tags);
+
+        txtContent.setText(
+                content.isEmpty()
+                        ? "기사 요약이 제공되지 않았습니다.\n"
+                        + "원본 기사를 확인하세요."
+                        : content
+        );
+
+        if (imageUrl.isEmpty()) {
+
+            newsImage.setVisibility(View.GONE);
 
         } else {
-
-            txtAuthor.setText(
-                    source + " · " + author
-            );
-        }
-
-        // 작성 날짜
-        if (publishedAt.isEmpty()) {
-
-            txtDate.setVisibility(View.GONE);
-
-        } else {
-
-            txtDate.setText(
-                    publishedAt.replace("T", " ")
-                            .replace("Z", " UTC")
-            );
-
-            txtDate.setVisibility(View.VISIBLE);
-        }
-
-        // 상세 본문
-        String detailContent = content;
-
-        if (!fullContent.isEmpty()
-                && !fullContent.equals(content)) {
-
-            detailContent += "\n\n" + fullContent;
-        }
-
-        if (detailContent.trim().isEmpty()) {
-
-            detailContent =
-                    "기사 내용이 제공되지 않았습니다.";
-        }
-
-        txtContent.setText(detailContent);
-
-        // 뉴스 이미지 출력
-        if (!isStory && isWebUrl(imageUrl)) {
 
             newsImage.setVisibility(View.VISIBLE);
 
             Glide.with(this)
-
                     .load(imageUrl)
-
-                    .placeholder(
-                            android.R.drawable.ic_menu_gallery
-                    )
-
-                    .error(
-                            android.R.drawable.ic_menu_gallery
-                    )
-
                     .centerCrop()
-
+                    .error(android.R.drawable.ic_menu_gallery)
                     .into(newsImage);
-
-        } else {
-
-            newsImage.setVisibility(View.GONE);
-        }
-
-        // 스토리라인은 원본 기사 버튼 숨기기
-        if (isStory || !isWebUrl(url)) {
-
-            btnOriginalNews.setVisibility(View.GONE);
-
-        } else {
-
-            btnOriginalNews.setVisibility(View.VISIBLE);
         }
     }
 
-    // ========================================
-    // 7. 보라색 태그 출력
-    // ========================================
+    // 4. 버튼 이벤트
+    private void setupButtons() {
 
-    private void showTags() {
+        findViewById(R.id.btn_back)
+                .setOnClickListener(v -> finish());
 
-        tagContainer.removeAllViews();
+        findViewById(R.id.btn_original)
+                .setOnClickListener(v -> openOriginal());
 
-        if (tags.isEmpty()) {
+        findViewById(R.id.btn_share)
+                .setOnClickListener(v -> shareNews());
 
-            return;
-        }
-
-        for (String tag : tags.split(",")) {
-
-            if (tag.trim().isEmpty()) {
-                continue;
-            }
-
-            TextView tagView = new TextView(this);
-
-            tagView.setText(tag.trim());
-
-            tagView.setTextSize(12);
-
-            tagView.setTextColor(
-                    Color.parseColor("#D4C8F5")
-            );
-
-            tagView.setBackgroundResource(
-                    R.drawable.bg_news_tag
-            );
-
-            LinearLayout.LayoutParams params =
-                    new LinearLayout.LayoutParams(
-                            LinearLayout.LayoutParams.WRAP_CONTENT,
-                            LinearLayout.LayoutParams.WRAP_CONTENT
-                    );
-
-            params.setMarginEnd(dp(6));
-
-            tagView.setLayoutParams(params);
-
-            tagContainer.addView(tagView);
-        }
+        btnComment.setOnClickListener(
+                v -> postComment()
+        );
     }
 
-    // ========================================
-    // 8. Firebase 익명 로그인
-    // ========================================
+    // 5. 댓글 RecyclerView
+    private void setupCommentRecyclerView() {
 
-    private void loginUser() {
-
-        FirebaseUser user =
-                auth.getCurrentUser();
-
-        // 이미 로그인되어 있는 경우
-        if (user != null) {
-
-            if (screenActive) {
-
-                btnAddComment.setEnabled(!submitting);
-
-                loadComments();
-            }
-
-            return;
-        }
-
-        // 익명 로그인
-        auth.signInAnonymously()
-
-                .addOnSuccessListener(result -> {
-
-                    if (!screenActive || isDestroyed()) {
-                        return;
-                    }
-
-                    btnAddComment.setEnabled(true);
-
-                    loadComments();
-                })
-
-                .addOnFailureListener(e -> {
-
-                    if (!screenActive || isDestroyed()) {
-                        return;
-                    }
-
-                    showMessage(
-                            "Firebase 로그인 실패 : "
-                                    + e.getMessage()
-                    );
-                });
-    }
-
-    // ========================================
-    // 9. 실시간 댓글 조회
-    // ========================================
-
-    private void loadComments() {
-
-        // 기존 리스너 제거
-        if (listener != null) {
-
-            listener.remove();
-        }
-
-        listener = commentsRef
-
-                .orderBy(
-                        "createdAt",
-                        Query.Direction.ASCENDING
-                )
-
-                .addSnapshotListener((snapshot, error) -> {
-
-                    if (!screenActive || isDestroyed()) {
-                        return;
-                    }
-
-                    if (error != null) {
-
-                        showMessage(
-                                "댓글 조회 실패 : "
-                                        + error.getMessage()
-                        );
-
-                        return;
-                    }
-
-                    if (snapshot == null) {
-
-                        return;
-                    }
-
-                    // 기존 댓글 제거
-                    commentContainer.removeAllViews();
-
-                    // 댓글 개수 출력
-                    txtCommentCount.setText(
-                            "댓글 " + snapshot.size() + "개"
-                    );
-
-                    // 댓글이 없는 경우
-                    if (snapshot.isEmpty()) {
-
-                        TextView emptyView =
-                                new TextView(this);
-
-                        emptyView.setText(
-                                "첫 번째 댓글을 작성해 보세요."
-                        );
-
-                        emptyView.setTextColor(
-                                Color.parseColor("#BFC5E7")
-                        );
-
-                        emptyView.setPadding(
-                                dp(12),
-                                dp(15),
-                                dp(12),
-                                dp(15)
-                        );
-
-                        commentContainer.addView(emptyView);
-
-                        return;
-                    }
-
-                    // 댓글 목록 출력
-                    for (DocumentSnapshot document :
-                            snapshot.getDocuments()) {
-
-                        Comment comment =
-                                document.toObject(
-                                        Comment.class
-                                );
-
-                        if (comment != null) {
-
-                            addCommentView(
-                                    document.getId(),
-                                    comment
-                            );
-                        }
-                    }
-                });
-    }
-
-    // ========================================
-    // 10. 댓글 카드 출력
-    // ========================================
-
-    private void addCommentView(
-            String commentId,
-            Comment comment) {
-
-        View view = getLayoutInflater()
-
-                .inflate(
-                        R.layout.item_comment,
-                        commentContainer,
-                        false
-                );
-
-        TextView commentAuthor =
-                view.findViewById(
-                        R.id.comment_author
-                );
-
-        TextView commentContent =
-                view.findViewById(
-                        R.id.comment_content
-                );
-
-        TextView commentDate =
-                view.findViewById(
-                        R.id.comment_date
-                );
-
-        View btnDelete =
-                view.findViewById(
-                        R.id.btn_delete_comment
-                );
-
-        // 작성자 출력
-        commentAuthor.setText(
-                comment.getAuthor()
+        recyclerComments.setLayoutManager(
+                new LinearLayoutManager(this)
         );
 
-        // 댓글 내용 출력
-        commentContent.setText(
-                comment.getContent()
+        recyclerComments.setNestedScrollingEnabled(false);
+
+        commentAdapter = new CommentAdapter(
+                this::showDeleteDialog
         );
 
-        // 작성 날짜 출력
-        if (comment.getCreatedAt() != null) {
-
-            java.text.SimpleDateFormat format =
-                    new java.text.SimpleDateFormat(
-                            "yyyy.MM.dd HH:mm",
-                            java.util.Locale.KOREA
-                    );
-
-            commentDate.setText(
-                    format.format(
-                            comment.getCreatedAt().toDate()
-                    )
-            );
-
-        } else {
-
-            commentDate.setText("등록 중...");
-        }
-
-        FirebaseUser user =
-                auth.getCurrentUser();
-
-        // 본인 댓글만 삭제 버튼 표시
-        if (user != null
-                && user.getUid().equals(
-                comment.getUserId()
-        )) {
-
-            btnDelete.setVisibility(View.VISIBLE);
-
-            btnDelete.setOnClickListener(v ->
-                    deleteComment(commentId)
-            );
-
-        } else {
-
-            btnDelete.setVisibility(View.GONE);
-        }
-
-        commentContainer.addView(view);
+        recyclerComments.setAdapter(commentAdapter);
     }
 
-    // ========================================
-    // 11. 댓글 등록
-    // ========================================
+    // 6. 로그인 및 사용자 권한 확인
+    private void loadCurrentUser() {
 
-    private void addComment() {
+        removeProfileListener();
 
-        if (submitting) {
+        currentProfile = null;
+
+        profileUid = "";
+
+        isAdmin = false;
+
+        FirebaseUser user = auth.getCurrentUser();
+
+        if (user == null || user.isAnonymous()) {
+
+            commentAdapter.setUser("", false);
+
+            editComment.setEnabled(false);
+
+            btnComment.setText("로그인 후 댓글 작성");
+
+            btnComment.setEnabled(commentsRef != null);
+
             return;
         }
 
-        String text = editComment
+        profileUid = user.getUid();
 
-                .getText()
+        commentAdapter.setUser(profileUid, false);
 
-                .toString()
+        editComment.setEnabled(false);
 
-                .trim();
+        btnComment.setEnabled(false);
 
-        if (text.isEmpty()) {
+        btnComment.setText("사용자 확인 중");
+
+        final String requestedUid = profileUid;
+
+        profileRef = FirebaseManager.getUsers()
+                .child(requestedUid);
+
+        profileListener = new ValueEventListener() {
+
+            @Override
+            public void onDataChange(
+                    @NonNull DataSnapshot snapshot) {
+
+                FirebaseUser current = auth.getCurrentUser();
+
+                if (current == null
+                        || !requestedUid.equals(current.getUid())) {
+
+                    return;
+                }
+
+                currentProfile = snapshot.getValue(User.class);
+
+                if (currentProfile == null
+                        || currentProfile.nickname == null
+                        || currentProfile.nickname.trim().isEmpty()) {
+
+                    isAdmin = false;
+
+                    commentAdapter.setUser(requestedUid, false);
+
+                    btnComment.setText("사용자 정보 등록 필요");
+
+                    btnComment.setEnabled(true);
+
+                    editComment.setEnabled(false);
+
+                    return;
+                }
+
+                isAdmin = "admin".equals(currentProfile.role);
+
+                commentAdapter.setUser(
+                        requestedUid,
+                        isAdmin
+                );
+
+                editComment.setEnabled(commentsRef != null);
+
+                btnComment.setEnabled(
+                        commentsRef != null && !isPosting
+                );
+
+                btnComment.setText("댓글 등록");
+            }
+
+            @Override
+            public void onCancelled(
+                    @NonNull DatabaseError error) {
+
+                currentProfile = null;
+
+                isAdmin = false;
+
+                commentAdapter.setUser(requestedUid, false);
+
+                editComment.setEnabled(false);
+
+                btnComment.setEnabled(true);
+
+                btnComment.setText("사용자 정보 확인");
+
+                showMessage("사용자 정보 조회 실패: "
+                        + error.getMessage());
+            }
+        };
+
+        profileRef.addValueEventListener(profileListener);
+    }
+
+    // 7. 댓글 실시간 조회
+    private void listenComments() {
+
+        if (commentsQuery == null) {
+
+            txtCommentStatus.setText(
+                    "유효한 기사 URL이 없어 댓글을 사용할 수 없습니다."
+            );
+
+            btnComment.setEnabled(false);
+
+            return;
+        }
+
+        if (commentListener != null) {
+            return;
+        }
+
+        commentAdapter.clear();
+
+        updateCommentCount();
+
+        commentListener = new ChildEventListener() {
+
+            @Override
+            public void onChildAdded(
+                    @NonNull DataSnapshot snapshot,
+                    @Nullable String previousChildName) {
+
+                Comment comment =
+                        snapshot.getValue(Comment.class);
+
+                String commentId = snapshot.getKey();
+
+                if (comment != null && commentId != null) {
+
+                    commentAdapter.addComment(
+                            commentId,
+                            comment,
+                            previousChildName
+                    );
+
+                    updateCommentCount();
+                }
+            }
+
+            @Override
+            public void onChildChanged(
+                    @NonNull DataSnapshot snapshot,
+                    @Nullable String previousChildName) {
+
+                Comment comment =
+                        snapshot.getValue(Comment.class);
+
+                if (comment != null && snapshot.getKey() != null) {
+
+                    commentAdapter.updateComment(
+                            snapshot.getKey(),
+                            comment
+                    );
+                }
+            }
+
+            @Override
+            public void onChildRemoved(
+                    @NonNull DataSnapshot snapshot) {
+
+                if (snapshot.getKey() != null) {
+
+                    commentAdapter.removeComment(
+                            snapshot.getKey()
+                    );
+
+                    updateCommentCount();
+                }
+            }
+
+            @Override
+            public void onChildMoved(
+                    @NonNull DataSnapshot snapshot,
+                    @Nullable String previousChildName) {
+
+                // orderByKey()에서는 댓글 키가 변경되지 않습니다.
+            }
+
+            @Override
+            public void onCancelled(
+                    @NonNull DatabaseError error) {
+
+                txtCommentStatus.setText(
+                        "댓글 조회 실패: " + error.getMessage()
+                );
+            }
+        };
+
+        commentsQuery.addChildEventListener(commentListener);
+    }
+
+    // 8. 댓글 등록
+    private void postComment() {
+
+        if (commentsRef == null || isPosting) {
+            return;
+        }
+
+        FirebaseUser user = auth.getCurrentUser();
+
+        if (user == null
+                || user.isAnonymous()
+                || currentProfile == null
+                || !user.getUid().equals(profileUid)) {
+
+            startActivity(new Intent(
+                    this,
+                    LoginActivity.class
+            ));
+
+            return;
+        }
+
+        String message = editComment.getText()
+                .toString().trim();
+
+        if (message.isEmpty()) {
 
             showMessage("댓글을 입력하세요.");
 
             return;
         }
 
-        if (text.length() > 500) {
+        if (message.length() > 500) {
 
-            showMessage(
-                    "댓글은 500자까지 작성할 수 있습니다."
-            );
+            showMessage("댓글은 500자까지 가능합니다.");
 
             return;
         }
 
-        FirebaseUser user =
-                auth.getCurrentUser();
+        Map<String, Object> data = new HashMap<>();
 
-        if (user == null) {
+        data.put("uid", user.getUid());
 
-            showMessage(
-                    "로그인 후 댓글을 작성할 수 있습니다."
-            );
+        data.put("nickname", currentProfile.nickname);
 
-            loginUser();
+        data.put("content", message);
 
-            return;
-        }
+        data.put("createdAt", ServerValue.TIMESTAMP);
 
-        String userId = user.getUid();
+        isPosting = true;
 
-        // 익명 사용자 닉네임 생성
-        String nickname = "RingFan_"
-                + userId.substring(
-                0,
-                Math.min(5, userId.length())
-        );
+        btnComment.setEnabled(false);
 
-        // 댓글 객체 생성
-        Comment comment = new Comment(
+        // push()를 이용해 고유 댓글 ID 자동 생성
+        commentsRef.push()
+                .setValue(data)
 
-                userId,
+                .addOnSuccessListener(unused -> {
 
-                nickname,
+                    isPosting = false;
 
-                text
-        );
-
-        // 중복 등록 방지
-        submitting = true;
-
-        btnAddComment.setEnabled(false);
-
-        // Firestore에 댓글 저장
-        commentsRef.add(comment)
-
-                .addOnSuccessListener(document -> {
-
-                    submitting = false;
-
-                    if (isDestroyed()) {
+                    if (isFinishing() || isDestroyed()) {
                         return;
                     }
 
-                    btnAddComment.setEnabled(
-                            screenActive
-                    );
-
-                    if (editComment.getText()
-                            .toString().trim().equals(text)) {
+                    if (editComment.getText().toString()
+                            .trim().equals(message)) {
 
                         editComment.setText("");
                     }
 
-                    showMessage(
-                            "댓글이 등록되었습니다."
-                    );
+                    loadCurrentUser();
+
+                    showMessage("댓글이 등록되었습니다.");
                 })
 
                 .addOnFailureListener(e -> {
 
-                    submitting = false;
+                    isPosting = false;
 
-                    if (isDestroyed()) {
+                    if (isFinishing() || isDestroyed()) {
                         return;
                     }
 
-                    btnAddComment.setEnabled(
-                            screenActive
-                    );
+                    loadCurrentUser();
 
                     showMessage(
-                            "댓글 등록 실패 : "
-                                    + e.getMessage()
+                            "댓글 등록 실패: " + e.getMessage()
                     );
                 });
     }
 
-    // ========================================
-    // 12. 댓글 삭제
-    // ========================================
+    // 9. 댓글 삭제 확인
+    private void showDeleteDialog(
+            String commentId,
+            Comment comment) {
 
-    private void deleteComment(String commentId) {
-
-        new androidx.appcompat.app.AlertDialog.Builder(this)
+        new AlertDialog.Builder(this)
 
                 .setTitle("댓글 삭제")
 
-                .setMessage(
-                        "작성한 댓글을 삭제하시겠습니까?"
-                )
+                .setMessage("이 댓글을 삭제하시겠습니까?")
 
                 .setNegativeButton("취소", null)
 
-                .setPositiveButton("삭제", (dialog, which) -> {
+                .setPositiveButton("삭제", (dialog, which) ->
 
-                    commentsRef.document(commentId)
-
-                            .delete()
-
-                            .addOnSuccessListener(unused -> {
-
-                                showMessage(
-                                        "댓글이 삭제되었습니다."
-                                );
-                            })
-
-                            .addOnFailureListener(e -> {
-
-                                showMessage(
-                                        "댓글 삭제 실패 : "
-                                                + e.getMessage()
-                                );
-                            });
-                })
+                        deleteComment(commentId, comment)
+                )
 
                 .show();
     }
 
-    // ========================================
-    // 13. 원본 뉴스 기사 보기
-    // ========================================
+    // 10. 본인 또는 관리자 댓글 삭제
+    private void deleteComment(
+            String commentId,
+            Comment comment) {
 
-    private void openOriginalNews() {
+        FirebaseUser user = auth.getCurrentUser();
 
-        if (!isWebUrl(url)) {
+        if (user == null
+                || user.isAnonymous()
+                || commentsRef == null) {
 
-            showMessage(
-                    "원본 기사 주소가 없습니다."
-            );
+            showMessage("로그인이 필요합니다.");
+
+            return;
+        }
+
+        boolean admin = isAdmin
+                && user.getUid().equals(profileUid);
+
+        boolean canDelete =
+                user.getUid().equals(comment.uid) || admin;
+
+        if (!canDelete) {
+
+            showMessage("댓글 삭제 권한이 없습니다.");
+
+            return;
+        }
+
+        commentsRef.child(commentId)
+                .removeValue()
+
+                .addOnSuccessListener(unused ->
+
+                        showMessage("댓글이 삭제되었습니다.")
+                )
+
+                .addOnFailureListener(e ->
+
+                        showMessage("댓글 삭제 실패: "
+                                + e.getMessage())
+                );
+    }
+
+    // 11. 댓글 개수
+    private void updateCommentCount() {
+
+        int count = commentAdapter.getItemCount();
+
+        txtCommentCount.setText(
+                "댓글 " + count + "개"
+        );
+
+        txtCommentStatus.setText(
+                count == 0
+                        ? "첫 번째 댓글을 작성해 보세요."
+                        : ""
+        );
+    }
+
+    // 12. 원본 기사 보기
+    private void openOriginal() {
+
+        Uri uri = Uri.parse(url);
+
+        String scheme = uri.getScheme();
+
+        if (!"https".equalsIgnoreCase(scheme)
+                && !"http".equalsIgnoreCase(scheme)) {
+
+            showMessage("유효한 기사 주소가 없습니다.");
 
             return;
         }
 
         try {
 
-            Intent intent = new Intent(
-
-                    Intent.ACTION_VIEW,
-
-                    Uri.parse(url)
+            startActivity(
+                    new Intent(Intent.ACTION_VIEW, uri)
             );
-
-            startActivity(intent);
 
         } catch (Exception e) {
 
-            showMessage(
-                    "기사를 열 수 없습니다."
-            );
+            showMessage("원본 기사를 열 수 없습니다.");
         }
     }
 
-    private boolean isWebUrl(String value) {
-
-        if (value == null || value.isEmpty()) {
-
-            return false;
-        }
-
-        Uri uri = Uri.parse(value);
-
-        String scheme = uri.getScheme();
-
-        return uri.getHost() != null
-                && ("https".equalsIgnoreCase(scheme)
-                || "http".equalsIgnoreCase(scheme));
-    }
-
-    // ========================================
-    // 14. 뉴스 공유
-    // ========================================
-
+    // 13. 기사 공유
     private void shareNews() {
 
-        String shareText =
-                title + "\n\n" + content;
-
-        if (isWebUrl(url)) {
-
-            shareText += "\n\n" + url;
-        }
-
-        Intent intent =
-                new Intent(Intent.ACTION_SEND);
+        Intent intent = new Intent(Intent.ACTION_SEND);
 
         intent.setType("text/plain");
 
         intent.putExtra(
                 Intent.EXTRA_TEXT,
-                shareText
+                title + "\n\n" + url
         );
 
         startActivity(
-                Intent.createChooser(
-                        intent,
-                        "뉴스 공유"
-                )
+                Intent.createChooser(intent, "뉴스 공유")
         );
     }
-
-    // ========================================
-    // 15. 게시글 고유 ID 생성
-    // ========================================
-
-    private String createNewsId(String value) {
-
-        try {
-
-            MessageDigest digest =
-                    MessageDigest.getInstance("SHA-256");
-
-            byte[] hash = digest.digest(
-                    value.getBytes(
-                            StandardCharsets.UTF_8
-                    )
-            );
-
-            StringBuilder result =
-                    new StringBuilder();
-
-            for (byte b : hash) {
-
-                result.append(
-                        String.format(
-                                java.util.Locale.ROOT,
-                                "%02x",
-                                b & 0xff
-                        )
-                );
-            }
-
-            return result.toString();
-
-        } catch (Exception e) {
-
-            throw new IllegalStateException(
-                    "게시글 ID 생성 실패",
-                    e
-            );
-        }
-    }
-
-    // ========================================
-    // 16. dp 크기 변환
-    // ========================================
-
-    private int dp(int value) {
-
-        return Math.round(
-                value * getResources()
-                        .getDisplayMetrics().density
-        );
-    }
-
-    // ========================================
-    // 17. Toast 메시지
-    // ========================================
 
     private void showMessage(String message) {
 
-        if (!isDestroyed()) {
-
-            Toast.makeText(
-
-                    this,
-
-                    message,
-
-                    Toast.LENGTH_SHORT
-
-            ).show();
-        }
+        Toast.makeText(
+                this,
+                message,
+                Toast.LENGTH_SHORT
+        ).show();
     }
 
-    // ========================================
-    // 18. 화면 시작
-    // ========================================
+    private void removeProfileListener() {
+
+        if (profileRef != null && profileListener != null) {
+
+            profileRef.removeEventListener(profileListener);
+        }
+
+        profileRef = null;
+
+        profileListener = null;
+    }
 
     @Override
     protected void onStart() {
 
         super.onStart();
 
-        screenActive = true;
+        auth.addAuthStateListener(authListener);
 
-        loginUser();
+        listenComments();
     }
-
-    // ========================================
-    // 19. 화면 종료 시 리스너 해제
-    // ========================================
 
     @Override
     protected void onStop() {
 
-        screenActive = false;
+        auth.removeAuthStateListener(authListener);
 
-        if (listener != null) {
+        removeProfileListener();
 
-            listener.remove();
+        if (commentsQuery != null && commentListener != null) {
 
-            listener = null;
+            commentsQuery.removeEventListener(commentListener);
+
+            commentListener = null;
         }
 
         super.onStop();

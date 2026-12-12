@@ -1,16 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout
-xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_marginBottom="10dp"
     android:orientation="vertical"
     android:background="@drawable/bg_news_card"
     android:padding="14dp">
 
-    <!-- 1. 댓글 작성자 정보 -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -21,65 +18,58 @@ xmlns:android="http://schemas.android.com/apk/res/android"
             android:layout_width="40dp"
             android:layout_height="40dp"
             android:src="@drawable/ic_profile"
+            app:tint="#BBBBBB"
             android:padding="5dp"
-            android:contentDescription="작성자 프로필"
-            app:tint="#FFFFFF" />
-        <!-- 작성자 이름 및 작성 시간 -->
+            android:contentDescription="사용자 프로필"/>
+
         <LinearLayout
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
+            android:layout_marginStart="10dp"
             android:orientation="vertical">
 
-            <!-- 댓글 작성자 -->
             <TextView
                 android:id="@+id/comment_author"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:textColor="#FFFFFF"
                 android:textSize="14sp"
-                android:textStyle="bold"
-                tools:text="RingFan_12345"/>
+                android:textStyle="bold"/>
 
-            <!-- 댓글 작성 시간 -->
             <TextView
                 android:id="@+id/comment_date"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="4dp"
-                android:textColor="#9297AD"
-                android:textSize="11sp"
-                tools:text="2026-12-04 14:30"/>
+                android:layout_marginTop="5dp"
+                android:textColor="#999999"
+                android:textSize="11sp"/>
+
         </LinearLayout>
 
         <TextView
             android:id="@+id/btn_delete_comment"
-            android:layout_width="48dp"
+            android:layout_width="wrap_content"
             android:layout_height="48dp"
+            android:paddingStart="12dp"
+            android:paddingEnd="12dp"
             android:gravity="center"
-            android:background="?attr/selectableItemBackground"
             android:text="삭제"
-            android:textColor="#FF8585"
-            android:textSize="12sp"
+            android:textColor="#EF5350"
+            android:textSize="13sp"
+            android:visibility="gone"
             android:clickable="true"
-            android:focusable="true"
-            android:visibility="gone"/>
+            android:focusable="true"/>
 
     </LinearLayout>
-
-    <!-- 2. 댓글 내용 -->
 
     <TextView
         android:id="@+id/comment_content"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="12dp"
-        android:textColor="#E2E3EC"
+        android:textColor="#DDDDDD"
         android:textSize="14sp"
-        android:lineSpacingExtra="4dp"
-        android:textIsSelectable="true"
-        tools:text="다음 챔피언십 경기가 기대됩니다!"/>
-
-
+        android:lineSpacingExtra="3dp"/>
 
 </LinearLayout>

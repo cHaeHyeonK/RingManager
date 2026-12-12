@@ -10,6 +10,7 @@ import android.widget.EditText;
 import android.widget.ProgressBar;
 import android.widget.TextView;
 import android.widget.Toast;
+import com.example.ringmanager.util.ProfileNavigator;
 
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.recyclerview.widget.LinearLayoutManager;
@@ -76,6 +77,7 @@ public class TitleActivity extends AppCompatActivity {
         setupFilters();
 
         setupNavigation();
+        ProfileNavigator.bind(this);
     }
 
     @Override

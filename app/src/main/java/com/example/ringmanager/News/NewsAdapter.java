@@ -1,11 +1,8 @@
-
 package com.example.ringmanager.News;
 
-import android.graphics.Color;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.LinearLayout;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
@@ -22,34 +19,32 @@ public class NewsAdapter extends
     private final List<NewsArticle> items =
             new ArrayList<>();
 
-    private final OnItemClickListener listener;
+    private final OnNewsClickListener listener;
 
     // 뉴스 클릭 인터페이스
-    public interface OnItemClickListener {
+    public interface OnNewsClickListener {
 
-        void onItemClick(NewsArticle item);
+        void onNewsClick(NewsArticle item);
     }
 
     // 생성자
-    public NewsAdapter(OnItemClickListener listener) {
+    public NewsAdapter(OnNewsClickListener listener) {
 
         this.listener = listener;
     }
 
-    // 뉴스 목록 변경
+    // 뉴스 목록 업데이트
     public void setItems(List<NewsArticle> list) {
 
         items.clear();
 
         if (list != null) {
-
             items.addAll(list);
         }
 
         notifyDataSetChanged();
     }
 
-    // XML 연결
     @NonNull
     @Override
     public NewsViewHolder onCreateViewHolder(
@@ -67,7 +62,6 @@ public class NewsAdapter extends
         return new NewsViewHolder(view);
     }
 
-    // 뉴스 데이터 출력
     @Override
     public void onBindViewHolder(
             @NonNull NewsViewHolder holder,
@@ -79,79 +73,51 @@ public class NewsAdapter extends
                 item.getTitle()
         );
 
-        holder.txtAuthor.setText(
+        holder.txtSource.setText(
                 item.getSource()
         );
 
         holder.txtContent.setText(
-                item.getDescription()
+                item.getDescription().isEmpty()
+                        ? "자세한 내용은 원본 기사를 확인하세요."
+                        : item.getDescription()
         );
 
-        // 태그 초기화
-        holder.tagContainer.removeAllViews();
+        holder.txtTag.setText(
+                item.getTags()
+        );
 
-        String tags = item.getTags();
-
-        for (String tag : tags.split(",")) {
-
-            if (tag.trim().isEmpty()) {
-
-                continue;
-            }
-
-            TextView tagView = new TextView(
-                    holder.itemView.getContext()
-            );
-
-            tagView.setText(tag.trim());
-
-            tagView.setTextSize(11);
-
-            tagView.setTextColor(Color.WHITE);
-
-            tagView.setBackgroundResource(
-                    R.drawable.bg_news_tag
-            );
-
-            LinearLayout.LayoutParams params =
-                    new LinearLayout.LayoutParams(
-                            ViewGroup.LayoutParams.WRAP_CONTENT,
-                            ViewGroup.LayoutParams.WRAP_CONTENT
-                    );
-
-            params.setMarginEnd(12);
-
-            tagView.setLayoutParams(params);
-
-            holder.tagContainer.addView(tagView);
-        }
-
-        // 뉴스 상세 화면 클릭
+        // 뉴스 카드 전체 클릭
         holder.itemView.setOnClickListener(v -> {
 
             if (listener != null) {
+                listener.onNewsClick(item);
+            }
+        });
 
-                listener.onItemClick(item);
+        // 자세히 보기 버튼 클릭
+        holder.btnDetail.setOnClickListener(v -> {
+
+            if (listener != null) {
+                listener.onNewsClick(item);
             }
         });
     }
 
-    // 뉴스 개수
     @Override
     public int getItemCount() {
 
         return items.size();
     }
 
-    // ViewHolder
     public static class NewsViewHolder
             extends RecyclerView.ViewHolder {
 
         TextView txtTitle;
-        TextView txtAuthor;
+        TextView txtSource;
         TextView txtContent;
-
-        LinearLayout tagContainer;
+        TextView txtTag;
+        TextView btnDetail;
 
         public NewsViewHolder(
                 @NonNull View itemView) {
@@ -162,7 +128,7 @@ public class NewsAdapter extends
                     R.id.txt_news_title
             );
 
-            txtAuthor = itemView.findViewById(
+            txtSource = itemView.findViewById(
                     R.id.txt_news_author
             );
 
@@ -170,8 +136,12 @@ public class NewsAdapter extends
                     R.id.txt_news_content
             );
 
-            tagContainer = itemView.findViewById(
-                    R.id.tag_container
+            txtTag = itemView.findViewById(
+                    R.id.txt_news_tag
+            );
+
+            btnDetail = itemView.findViewById(
+                    R.id.btn_news_detail
             );
         }
     }

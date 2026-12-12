@@ -52,17 +52,14 @@
         android:orientation="vertical"
         android:layout_weight="1">
 
-        <fragment
-            android:id="@+id/map_fragment"
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/event_rv"
             android:layout_width="match_parent"
-            android:layout_height="400dp"
-            android:name="com.naver.maps.map.MapFragment" />
+            android:layout_height="match_parent"
+            android:scrollbarFadeDuration="100"
+            android:scrollbarSize="5dp">
 
-        <Button
-            android:id="@+id/exBtn"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="위치이동"/>
+        </androidx.recyclerview.widget.RecyclerView>
 
     </LinearLayout>
 
@@ -130,6 +127,7 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+                android:background="@drawable/bg_selected_nav"
                 android:text="▢"
                 android:textSize="22sp"
                 android:textColor="#BFC5E7"/>
@@ -225,7 +223,6 @@
                 android:layout_width="55dp"
                 android:layout_height="32dp"
                 android:gravity="center"
-                android:background="@drawable/bg_selected_nav"
                 android:text="▤"
                 android:textSize="22sp"
                 android:textColor="#FFFFFF"/>

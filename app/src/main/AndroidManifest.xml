@@ -14,6 +14,20 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.RingManager"
         android:usesCleartextTraffic="true">
+        <!-- 계정 관련 화면 -->
+        <activity
+            android:name=".User.LoginActivity"
+            android:exported="false"
+            android:windowSoftInputMode="stateAlwaysHidden|adjustResize"/>
+
+        <activity
+            android:name=".User.RegisterActivity"
+            android:exported="false"
+            android:windowSoftInputMode="stateAlwaysHidden|adjustResize"/>
+
+        <activity
+            android:name=".User.ProfileActivity"
+            android:exported="false"/>
         <activity
             android:name=".Event.SelectSeatActivity"
             android:exported="true" />
@@ -32,6 +46,11 @@
         <activity
             android:name=".News.NewsActivity"
             android:exported="true" />
+
+        <activity
+            android:name=".News.NewsDetailActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize"/>
 
         <activity
             android:name=".title.TitleActivity"

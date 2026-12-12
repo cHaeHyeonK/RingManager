@@ -7,7 +7,14 @@ import android.view.View;
 import android.widget.ImageView;
 import android.widget.TextView;
 import android.widget.Toast;
+import android.content.Intent;
 
+import com.example.ringmanager.Event.EventMainActivity;
+import com.example.ringmanager.Player.PlayerActivity;
+import com.example.ringmanager.util.ProfileNavigator;
+
+import com.example.ringmanager.News.NewsActivity;
+import com.google.firebase.auth.FirebaseAuth;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
@@ -164,62 +171,102 @@ public class MainActivity extends AppCompatActivity {
 
     private void setupProfile() {
 
-        bindClick("btn_profile", () ->
-                openPage("Profile.ProfileActivity", "ProfileActivity")
-        );
+        ProfileNavigator.bind(this);
     }
 
+
+
     // =====================================
-    // 하단 네비게이션
-    // =====================================
+// 하단 네비게이션
+// =====================================
 
     private void setupNavigation() {
 
         // 선수 메뉴
-        bindClick("nav_player", () ->
+        setClick(R.id.nav_player, () -> {
 
-                openPage(
+            Intent intent = new Intent(
+                    MainActivity.this,
+                    PlayerActivity.class
+            );
 
-                        "Player.PlayerActivity",
+            intent.addFlags(
+                    Intent.FLAG_ACTIVITY_CLEAR_TOP
+                            | Intent.FLAG_ACTIVITY_SINGLE_TOP
+            );
 
-                        "PlayerActivity"
-                )
-        );
+            startActivity(intent);
+        });
 
         // 이벤트 메뉴
-        bindClick("nav_event", () ->
+        setClick(R.id.nav_event, () -> {
 
-                openPage(
+            Intent intent = new Intent(
+                    MainActivity.this,
+                    EventMainActivity.class
+            );
 
-                        "Event.EventMainActivity",
+            intent.addFlags(
+                    Intent.FLAG_ACTIVITY_CLEAR_TOP
+                            | Intent.FLAG_ACTIVITY_SINGLE_TOP
+            );
 
-                        "EventMainActivity",
-
-                        "Event.EventActivity",
-
-                        "EventActivity"));
+            startActivity(intent);
+        });
 
         // 홈 메뉴
-        bindClick("nav_home", () -> {
+        setClick(R.id.nav_home, () -> {
+
             loadHomeData();
+
             loadHomeNews();
         });
 
         // 타이틀 메뉴
-        bindClick("nav_title", () -> {
+        setClick(R.id.nav_title, () -> {
+
             Intent intent = new Intent(
                     MainActivity.this,
-                    com.example.ringmanager.News.NewsActivity.class
+                    TitleActivity.class
             );
+
+            intent.addFlags(
+                    Intent.FLAG_ACTIVITY_CLEAR_TOP
+                            | Intent.FLAG_ACTIVITY_SINGLE_TOP
+            );
+
             startActivity(intent);
         });
+
         // 뉴스 메뉴
-        bindClick("nav_news", () ->
-                openPage(
-                        "News.NewsActivity",
-                        "NewsActivity"
-                )
-        );
+        setClick(R.id.nav_news, () -> {
+
+            Intent intent = new Intent(
+                    MainActivity.this,
+                    NewsActivity.class
+            );
+
+            intent.addFlags(
+                    Intent.FLAG_ACTIVITY_CLEAR_TOP
+                            | Intent.FLAG_ACTIVITY_SINGLE_TOP
+            );
+
+            startActivity(intent);
+        });
+
+        // 프로필 메뉴
+        ProfileNavigator.bind(this);
+    }
+
+    // 버튼 클릭 이벤트
+    private void setClick(int id, Runnable action) {
+
+        View view = findViewById(id);
+
+        if (view != null) {
+
+            view.setOnClickListener(v -> action.run());
+        }
     }
 
     // =====================================

@@ -6,91 +6,79 @@ import java.util.List;
 
 public class NewsArticle {
     public String title;
+    public String link;
+    public String snippet;
+    public String date;
+    public String thumbnail;
 
-    @SerializedName("link")
-    public String url;
+    @SerializedName("thumbnail_small")
+    public String thumbnailSmall;
 
-    @SerializedName("thumbnail")
-    public String urlToImage;
-
-    @SerializedName("date")
-    public String publishedAt;
-
-    @SerializedName("snippet")
-    public String description;
-
-    public String author;
-    public String content;
     public String tags;
-    public String storyId;
-
-    public boolean isStory;
 
     public Source source;
 
-    // 중첩된 뉴스 목록
     public List<NewsArticle> stories;
 
-    // 뉴스 출처
     public static class Source {
 
         public String name;
-    }
-
-    // 기본 생성자
-    public NewsArticle() {
+        public List<String> authors;
     }
 
     public String getTitle() {
-
-        return title == null ? "" : title;
-    }
-
-    public String getSource() {
-
-        if (source != null && source.name != null) {
-
-            return source.name;
-        }
-
-        return "Google News";
-    }
-
-    public String getAuthor() {
-
-        return author == null
-                ? getSource()
-                : author;
-    }
-
-    public String getDescription() {
-
-        if (description == null
-                || description.trim().isEmpty()) {
-
-            return "자세한 내용은 원문에서 확인하세요.";
-        }
-
-        return description;
-    }
-
-    public String getTags() {
-
-        return tags == null ? "NEWS" : tags;
+        return safe(title);
     }
 
     public String getUrl() {
+        return safe(link);
+    }
 
-        return url == null ? "" : url;
+    public String getDescription() {
+        return safe(snippet);
+    }
+
+    public String getPublishedAt() {
+        return safe(date);
     }
 
     public String getImageUrl() {
 
-        return urlToImage == null ? "" : urlToImage;
+        if (!safe(thumbnail).isEmpty()) {
+            return thumbnail;
+        }
+
+        return safe(thumbnailSmall);
     }
 
-    public String getPublishedAt() {
+    public String getSource() {
 
-        return publishedAt == null ? "" : publishedAt;
+        if (source == null) {
+            return "Google News";
+        }
+
+        return safe(source.name);
+    }
+
+    public String getAuthor() {
+
+        if (source != null
+                && source.authors != null
+                && !source.authors.isEmpty()) {
+
+            return android.text.TextUtils.join(
+                    ", ", source.authors
+            );
+        }
+
+        return "작성자 정보 없음";
+    }
+
+    public String getTags() {
+        return safe(tags);
+    }
+
+    private String safe(String value) {
+        return value == null ? "" : value;
     }
 }
