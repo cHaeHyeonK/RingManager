@@ -1,0 +1,242 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:fitsSystemWindows="true"
+    android:background="#151725"
+    tools:context=".Event.EventMainActivity">
+
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="80dp"
+        android:gravity="center_vertical">
+
+        <!-- RINGMANAGER 로고 -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_centerVertical="true"
+            android:text="┃ RINGMANAGER"
+            android:textColor="#F5F3FF"
+            android:textSize="20sp"
+            android:textStyle="bold"/>
+
+    </RelativeLayout>
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="2dp"
+        android:background="#E31837"/>
+    <!-- ====================================== -->
+    <!-- 페이지 제목 -->
+    <!-- ====================================== -->
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="14dp"
+        android:layout_marginBottom="16dp"
+        android:text="이벤트"
+        android:textColor="#FFFFFF"
+        android:textSize="26sp"/>
+
+    <!-- 이벤트 -->
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:layout_weight="1">
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/event_rv"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:scrollbarFadeDuration="100"
+            android:scrollbarSize="5dp">
+
+        </androidx.recyclerview.widget.RecyclerView>
+
+    </LinearLayout>
+
+
+
+
+    <!-- ====================================== -->
+    <!-- 8. 하단 네비게이션 -->
+    <!-- ====================================== -->
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="66dp"
+        android:orientation="horizontal"
+        android:gravity="center"
+        android:background="#222435"
+        android:elevation="8dp">
+
+        <!-- ============================== -->
+        <!-- 선수 메뉴 -->
+        <!-- ============================== -->
+
+        <LinearLayout
+            android:id="@+id/nav_player"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:orientation="vertical"
+            android:background="?attr/selectableItemBackground"
+            android:clickable="true"
+            android:focusable="true">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="♧"
+                android:textSize="22sp"
+                android:textColor="#BFC5E7"/>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="선수"
+                android:textSize="12sp"
+                android:textColor="#BFC5E7"/>
+
+        </LinearLayout>
+
+        <!-- ============================== -->
+        <!-- 이벤트 메뉴 -->
+        <!-- ============================== -->
+
+        <LinearLayout
+            android:id="@+id/nav_event"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:orientation="vertical"
+            android:background="?attr/selectableItemBackground"
+            android:clickable="true"
+            android:focusable="true">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="▢"
+                android:textSize="22sp"
+                android:textColor="#BFC5E7"/>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="이벤트"
+                android:textSize="12sp"
+                android:textColor="#BFC5E7"/>
+
+        </LinearLayout>
+
+        <!-- ============================== -->
+        <!-- RM 메인 메뉴 -->
+        <!-- ============================== -->
+
+        <LinearLayout
+            android:id="@+id/nav_home"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:orientation="vertical"
+            android:background="?attr/selectableItemBackground"
+            android:clickable="true"
+            android:focusable="true">
+
+            <TextView
+                android:layout_width="55dp"
+                android:layout_height="32dp"
+                android:gravity="center"
+                android:text="👑"
+                android:textSize="25sp"
+                android:textColor="#FFFFFF"/>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="RM"
+                android:textSize="12sp"
+                android:textStyle="bold"
+                android:textColor="#BFC5E7"/>
+
+        </LinearLayout>
+
+        <!-- ============================== -->
+        <!-- 타이틀 메뉴 -->
+        <!-- ============================== -->
+
+        <LinearLayout
+            android:id="@+id/nav_title"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:orientation="vertical"
+            android:background="?attr/selectableItemBackground"
+            android:clickable="true"
+            android:focusable="true">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="♜"
+                android:textSize="22sp"
+                android:textColor="#BFC5E7"/>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="타이틀"
+                android:textSize="12sp"
+                android:textColor="#BFC5E7"/>
+
+        </LinearLayout>
+
+        <!-- ============================== -->
+        <!-- 뉴스 선택 메뉴 -->
+        <!-- ============================== -->
+
+        <LinearLayout
+            android:id="@+id/nav_news"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:orientation="vertical"
+            android:clickable="true"
+            android:focusable="true">
+
+            <TextView
+                android:layout_width="55dp"
+                android:layout_height="32dp"
+                android:gravity="center"
+                android:background="@drawable/bg_selected_nav"
+                android:text="▤"
+                android:textSize="22sp"
+                android:textColor="#FFFFFF"/>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="뉴스"
+                android:textSize="12sp"
+                android:textStyle="bold"
+                android:textColor="#A895D5"/>
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+</LinearLayout>
