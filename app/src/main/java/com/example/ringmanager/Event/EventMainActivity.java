@@ -59,7 +59,7 @@ public class EventMainActivity extends AppCompatActivity {
                 }
 
                 //값 세팅 끝나면 adapter 설정
-                eventAdapter = new EventAdapter(eventList);
+                eventAdapter = new EventAdapter(eventList, getBaseContext());
                 eventRecyclerView.setAdapter(eventAdapter);
             }
 
