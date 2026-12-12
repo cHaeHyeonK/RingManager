@@ -54,7 +54,11 @@ public class PlayerActivity extends AppCompatActivity {
 
                     try {
                         PlayerListItem item = data.getValue(PlayerListItem.class);
-                        playerList.add(item);
+
+                        if(item != null) {
+                            item.setId(data.getKey());
+                            playerList.add(item);
+                        }
 
                     } catch (Exception e) {
                         Log.e("FIREBASE", "문제 발생한 선수 ID: " + data.getKey());
@@ -64,7 +68,7 @@ public class PlayerActivity extends AppCompatActivity {
 
                 }
 
-                playerAdapter = new PlayerAdapter(playerList);
+                playerAdapter = new PlayerAdapter(playerList, getBaseContext());
                 playerRecyclerView.setAdapter(playerAdapter);
 
 

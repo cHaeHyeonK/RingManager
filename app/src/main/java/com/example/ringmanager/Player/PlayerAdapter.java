@@ -1,6 +1,8 @@
 package com.example.ringmanager.Player;
 
 import android.app.Dialog;
+import android.content.Context;
+import android.content.res.AssetManager;
 import android.media.Image;
 import android.text.Layout;
 import android.util.Log;
@@ -17,6 +19,7 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.example.ringmanager.Event.EventListItem;
 import com.example.ringmanager.R;
 
+import java.io.InputStream;
 import java.util.ArrayList;
 
 public class PlayerAdapter extends RecyclerView.Adapter<PlayerAdapter.ViewHolder> {
@@ -27,17 +30,25 @@ public class PlayerAdapter extends RecyclerView.Adapter<PlayerAdapter.ViewHolder
     //getItemCount : data 개수 반환
 
     ArrayList<PlayerListItem> playerList = new ArrayList<>();
+    Context context;
+
 
     public PlayerAdapter(ArrayList<PlayerListItem> playerList) {
         this.playerList = playerList;
     }
 
+    public PlayerAdapter(ArrayList<PlayerListItem> playerList, Context context) {
+        this.playerList = playerList;
+        this.context = context;
+    }
+
+
 
     @NonNull
     @Override
     public PlayerAdapter.ViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
-        View view = LayoutInflater.from(parent.getContext()).inflate(R.layout.item_player, parent, false);
-        return new ViewHolder(view);
+        View view1 = LayoutInflater.from(parent.getContext()).inflate(R.layout.item_player, parent, false);
+        return new ViewHolder(view1, context);
     }
 
     @Override
@@ -46,6 +57,10 @@ public class PlayerAdapter extends RecyclerView.Adapter<PlayerAdapter.ViewHolder
 
         Dialog dialog = new Dialog(holder.itemView.getContext());
         dialog.setContentView(R.layout.item_player_detail);
+
+        PlayerListItem item = playerList.get(holder.getAbsoluteAdapterPosition());
+
+        int resId = context.getResources().getIdentifier(item.getId(), "drawable", context.getOpPackageName());
 
         ImageView playerImage = dialog.findViewById(R.id.playerImage);
         TextView playerName = dialog.findViewById(R.id.playerName);
@@ -56,12 +71,10 @@ public class PlayerAdapter extends RecyclerView.Adapter<PlayerAdapter.ViewHolder
         TextView playerNationality = dialog.findViewById(R.id.playerNationality);
         TextView playerDebutDate = dialog.findViewById(R.id.playerDebutDate);
 
-        PlayerListItem item = playerList.get(holder.getAbsoluteAdapterPosition());
-
         holder.itemView.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                playerImage.setImageResource(R.drawable.ic_launcher_foreground);
+                playerImage.setImageResource(resId);
 
                 playerName.setText(item.getRingName());
                 playerBrand.setText(item.getBrand());
@@ -86,17 +99,25 @@ public class PlayerAdapter extends RecyclerView.Adapter<PlayerAdapter.ViewHolder
         ImageView playerImage;
         TextView playerName, playerBrand, playerGender;
 
-        public ViewHolder(@NonNull View itemView) {
+        Context context;
+
+        public ViewHolder(@NonNull View itemView, Context context) {
             super(itemView);
 
             playerImage = itemView.findViewById(R.id.playerImage);
             playerName = itemView.findViewById(R.id.playerName);
             playerBrand = itemView.findViewById(R.id.playerBrand);
             playerGender = itemView.findViewById(R.id.playerGender);
+
+            this.context = context;
         }
 
         public void onBind(PlayerListItem item) {
-            playerImage.setImageResource(R.drawable.ic_launcher_foreground);
+
+
+            int resId = context.getResources().getIdentifier(item.getId(), "drawable", context.getOpPackageName());
+
+            playerImage.setImageResource(resId);
 
             if(item.getRingName() == null)
                 Log.d("FIREBASE", "playerName is null");
@@ -105,5 +126,7 @@ public class PlayerAdapter extends RecyclerView.Adapter<PlayerAdapter.ViewHolder
             playerBrand.setText(item.getBrand());
             playerGender.setText(item.getGender());
         }
+
+
     }
 }

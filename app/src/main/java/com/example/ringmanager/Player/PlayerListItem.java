@@ -8,6 +8,7 @@ public class PlayerListItem {
     private Long weight;
     private String nationality;
     private String debutDate;
+    private String id;
 
     public String getRingName() {
         return ringName;
@@ -63,5 +64,13 @@ public class PlayerListItem {
 
     public void setDebutDate(String debutDate) {
         this.debutDate = debutDate;
+    }
+
+    public String getId() {
+        return id;
+    }
+
+    public void setId(String id) {
+        this.id = id;
     }
 }
