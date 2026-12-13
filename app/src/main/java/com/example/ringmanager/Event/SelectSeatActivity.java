@@ -1,6 +1,7 @@
 package com.example.ringmanager.Event;
 
 import android.content.Intent;
+import android.content.SharedPreferences;
 import android.graphics.Color;
 import android.net.Uri;
 import android.os.Bundle;
@@ -20,6 +21,7 @@ import androidx.core.view.WindowInsetsCompat;
 
 import com.example.ringmanager.Event.Payment.ApiService;
 import com.example.ringmanager.Event.Payment.KakaoReadyResponseDTO;
+import com.example.ringmanager.Event.Payment.PaySuccessActivity;
 import com.example.ringmanager.Event.Payment.PaymentRequestDTO;
 import com.example.ringmanager.Event.Payment.PaymentResponseDTO;
 import com.example.ringmanager.Event.Payment.RetrofitClient;
@@ -36,6 +38,8 @@ public class SelectSeatActivity extends AppCompatActivity {
     Button selectBtn, cancelBtn;
 
     private ApiService apiService;
+
+    SharedPreferences prefs;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -127,9 +131,12 @@ public class SelectSeatActivity extends AppCompatActivity {
                     Log.d("PAYMENT", "서버 응답 성공!");
                     String url = response.body().getNext_redirect_app_url();
 
+                    //상태 저장 (결제했으면 true, 아니면 false)
+                    prefs = getSharedPreferences("payment", MODE_PRIVATE);
+                    prefs.edit().putBoolean("payment", true).apply();
+
                     Intent intent = new Intent(Intent.ACTION_VIEW, Uri.parse(url));
                     startActivity(intent);
-
                 }
 
                 else {
@@ -150,5 +157,19 @@ public class SelectSeatActivity extends AppCompatActivity {
                 Log.e("PAYMENT", "통신오류 : " + throwable.getMessage());
             }
         });
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+
+        prefs = getSharedPreferences("payment", MODE_PRIVATE);
+        boolean isPaying = prefs.getBoolean("payment", false);
+
+        if(isPaying) {
+            Intent intent = new Intent(this, PaySuccessActivity.class);
+            startActivity(intent);
+            finish();
+        }
     }
 }
