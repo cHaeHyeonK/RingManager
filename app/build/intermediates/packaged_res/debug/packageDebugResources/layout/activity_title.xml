@@ -83,54 +83,77 @@
     <!-- 브랜드 필터 -->
     <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="42dp"
-        android:layout_margin="12dp"
-        android:orientation="horizontal">
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center"
+        android:padding="8dp">
+
+        <!-- 전체 -->
 
         <TextView
             android:id="@+id/filter_all"
             android:layout_width="0dp"
-            android:layout_height="match_parent"
+            android:layout_height="42dp"
             android:layout_weight="1"
             android:layout_marginEnd="5dp"
             android:background="@drawable/bg_title_filter"
             android:gravity="center"
             android:text="전체"
             android:textColor="#FFFFFF"
-            android:textSize="13sp"/>
+            android:textStyle="bold"
+            android:textSize="12sp"
+            android:clickable="true"
+            android:focusable="true"/>
+
+        <!-- RAW -->
 
         <TextView
             android:id="@+id/filter_raw"
             android:layout_width="0dp"
-            android:layout_height="match_parent"
+            android:layout_height="42dp"
             android:layout_weight="1"
             android:layout_marginEnd="5dp"
             android:background="@drawable/bg_title_filter"
             android:gravity="center"
             android:text="RAW"
             android:textColor="#FFFFFF"
-            android:textSize="13sp"/>
+            android:textStyle="bold"
+            android:textSize="12sp"
+            android:clickable="true"
+            android:focusable="true"/>
+
+        <!-- SmackDown -->
+
         <TextView
             android:id="@+id/filter_smackdown"
             android:layout_width="0dp"
-            android:layout_height="match_parent"
+            android:layout_height="42dp"
             android:layout_weight="1.5"
             android:layout_marginEnd="5dp"
             android:background="@drawable/bg_title_filter"
             android:gravity="center"
             android:text="SmackDown"
             android:textColor="#FFFFFF"
-            android:textSize="12sp"/>
+            android:textStyle="bold"
+            android:textSize="12sp"
+            android:clickable="true"
+            android:focusable="true"/>
+
+        <!-- NXT -->
+
         <TextView
             android:id="@+id/filter_nxt"
             android:layout_width="0dp"
-            android:layout_height="match_parent"
+            android:layout_height="42dp"
             android:layout_weight="1"
             android:background="@drawable/bg_title_filter"
             android:gravity="center"
             android:text="NXT"
             android:textColor="#FFFFFF"
-            android:textSize="13sp"/>
+            android:textStyle="bold"
+            android:textSize="12sp"
+            android:clickable="true"
+            android:focusable="true"/>
     </LinearLayout>
 
     <!-- 타이틀 목록 -->

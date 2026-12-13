@@ -10,7 +10,12 @@ import android.widget.EditText;
 import android.widget.ProgressBar;
 import android.widget.TextView;
 import android.widget.Toast;
+
+import com.example.ringmanager.Event.EventMainActivity;
+import com.example.ringmanager.News.NewsActivity;
+import com.example.ringmanager.Player.PlayerActivity;
 import com.example.ringmanager.util.ProfileNavigator;
+
 
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.recyclerview.widget.LinearLayoutManager;
@@ -244,7 +249,7 @@ public class TitleActivity extends AppCompatActivity {
 
             String championName = "챔피언 기록 없음";
 
-            String brand = "미등록";
+            String brand = readText(title,"brand", "미등록");
 
             String wonDate = "";
 
@@ -345,7 +350,9 @@ public class TitleActivity extends AppCompatActivity {
 
                     championName = playerName;
 
-                    brand = playerBrand;
+                    if(brand.equals("미등록")){
+                        brand=playerBrand;
+                    }
 
                     wonDate = startDate;
 
@@ -459,29 +466,37 @@ public class TitleActivity extends AppCompatActivity {
     }
 
     private void setupFilters() {
-        filterAll.setSelected(true);
         filterAll.setOnClickListener(v ->
                 selectBrand("ALL"));
-        filterAll.setOnClickListener(v ->
+
+        filterRaw.setOnClickListener(v ->
                 selectBrand("RAW"));
-        filterAll.setOnClickListener(v ->
+
+        filterSmackdown.setOnClickListener(v ->
                 selectBrand("SMACKDOWN"));
-        filterAll.setOnClickListener(v ->
+
+        filterNxt.setOnClickListener(v ->
                 selectBrand("NXT"));
+
+        selectBrand("ALL");
     }
 
     private void selectBrand(String brand) {
         selectedBrand = brand;
+
         filterAll.setSelected(
                 brand.equals("ALL")
         );
-        filterAll.setSelected(
+
+        filterRaw.setSelected(
                 brand.equals("RAW")
         );
-        filterAll.setSelected(
+
+        filterSmackdown.setSelected(
                 brand.equals("SMACKDOWN")
         );
-        filterAll.setSelected(
+
+        filterNxt.setSelected(
                 brand.equals("NXT")
         );
 
@@ -489,6 +504,7 @@ public class TitleActivity extends AppCompatActivity {
     }
 
     private void applyFilters() {
+
         if (loading || loadFailed) {
             return;
         }
@@ -499,18 +515,17 @@ public class TitleActivity extends AppCompatActivity {
                 .trim()
                 .toLowerCase(Locale.ROOT);
 
-        List<Championship> filtered =
-                new ArrayList<>();
+        List<Championship> filtered = new ArrayList<>();
 
         for (Championship title : allTitles) {
+
             boolean brandMatch =
                     selectedBrand.equals("ALL")
-
-                            || title.getBrand()
+                            || safeText(title.getBrand())
+                            .replaceAll("\\s+", "")
                             .equalsIgnoreCase(selectedBrand);
 
             boolean searchMatch =
-
                     title.getTitleName()
                             .toLowerCase(Locale.ROOT)
                             .contains(keyword)
@@ -519,25 +534,30 @@ public class TitleActivity extends AppCompatActivity {
                             .toLowerCase(Locale.ROOT)
                             .contains(keyword);
 
-
             if (brandMatch && searchMatch) {
+
                 filtered.add(title);
             }
         }
 
+        // RecyclerView 목록 갱신
         titleAdapter.setTitles(filtered);
 
+        // 챔피언십 개수 표시
         txtTitleCount.setText(
-                filtered.size()
-                        + "개 챔피언십"
+                filtered.size() + "개 챔피언십"
         );
 
+        // 데이터가 없을 경우
         txtTitleEmpty.setText(
-                "검색된 챔피언십이 없습니다."
+                !keyword.isEmpty()
+                        ? "검색된 챔피언십이 없습니다."
+                        : selectedBrand.equals("ALL")
+                        ? "등록된 챔피언십이 없습니다."
+                        : selectedBrand + " 소속 챔피언십이 없습니다."
         );
 
         txtTitleEmpty.setVisibility(
-
                 filtered.isEmpty()
                         ? View.VISIBLE
                         : View.GONE
@@ -584,20 +604,55 @@ public class TitleActivity extends AppCompatActivity {
                     finish();
                 });
 
-        findViewById(R.id.nav_player)
-                .setOnClickListener(v ->
-                        openPage("Player.PlayerActivity")
-                );
+        // 선수 메뉴
+        setClick(R.id.nav_player, () -> {
 
-        findViewById(R.id.nav_event)
-                .setOnClickListener(v ->
-                        openPage("Event.EventActivity")
-                );
+            Intent intent = new Intent(
+                    TitleActivity.this,
+                    PlayerActivity.class
+            );
 
-        findViewById(R.id.nav_news)
-                .setOnClickListener(v ->
-                        openPage("News.NewsActivity")
-                );
+            intent.addFlags(
+                    Intent.FLAG_ACTIVITY_CLEAR_TOP
+                            | Intent.FLAG_ACTIVITY_SINGLE_TOP
+            );
+
+            startActivity(intent);
+            finish();
+        });
+
+        // 이벤트 메뉴
+        setClick(R.id.nav_event, () -> {
+
+            Intent intent = new Intent(
+                    TitleActivity.this,
+                    EventMainActivity.class
+            );
+
+            intent.addFlags(
+                    Intent.FLAG_ACTIVITY_CLEAR_TOP
+                            | Intent.FLAG_ACTIVITY_SINGLE_TOP
+            );
+
+            startActivity(intent);
+            finish();
+        });
+
+        // 뉴스 메뉴
+        setClick(R.id.nav_news, () -> {
+
+            Intent intent = new Intent(
+                    TitleActivity.this,
+                    NewsActivity.class
+            );
+
+            intent.addFlags(
+                    Intent.FLAG_ACTIVITY_CLEAR_TOP
+                            | Intent.FLAG_ACTIVITY_SINGLE_TOP
+            );
+
+            startActivity(intent);
+        });
 
         findViewById(R.id.nav_title)
                 .setOnClickListener(v ->
@@ -662,7 +717,7 @@ public class TitleActivity extends AppCompatActivity {
     private  String getToday(){
         SimpleDateFormat format=
                 new SimpleDateFormat(
-                        "yyyy-MM-DD",
+                        "yyyy-MM-dd",
                         Locale.US
                 );
         return  format.format(new Date());
@@ -707,6 +762,17 @@ public class TitleActivity extends AppCompatActivity {
             return -1;
         }
         return difference / 86400000L;
+    }
+
+    // 버튼 클릭 이벤트
+    private void setClick(int id, Runnable action) {
+
+        View view = findViewById(id);
+
+        if (view != null) {
+
+            view.setOnClickListener(v -> action.run());
+        }
     }
 }
 

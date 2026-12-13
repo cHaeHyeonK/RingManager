@@ -7,8 +7,8 @@ import retrofit2.http.GET;
 import retrofit2.http.Query;
 
 public interface HomeNewsApi {
-    @GET("search")
-    Call<NewsResponse> searchNews(
+    @GET("search.json")
+    Call<HomeNewsResponse> getNews(
             @Query("engine") String engine,
             @Query("q") String query,
             @Query("gl") String country,

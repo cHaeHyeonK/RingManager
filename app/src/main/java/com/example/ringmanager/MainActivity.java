@@ -7,14 +7,12 @@ import android.view.View;
 import android.widget.ImageView;
 import android.widget.TextView;
 import android.widget.Toast;
-import android.content.Intent;
 
 import com.example.ringmanager.Event.EventMainActivity;
 import com.example.ringmanager.Player.PlayerActivity;
 import com.example.ringmanager.util.ProfileNavigator;
 
 import com.example.ringmanager.News.NewsActivity;
-import com.google.firebase.auth.FirebaseAuth;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
@@ -22,7 +20,8 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.bumptech.glide.Glide;
 import com.example.ringmanager.Home.HomeEventAdapter;
 import com.example.ringmanager.Home.HomeNewsAdapter;
-import com.example.ringmanager.Home.HomePlayerAdapter;
+import com.example.ringmanager.Player.PlayerAdapter;
+import com.example.ringmanager.Player.PlayerListItem;
 import com.example.ringmanager.Home.HomeTitleAdapter;
 import com.example.ringmanager.title.TitleActivity;
 import com.google.android.gms.tasks.Tasks;
@@ -36,6 +35,8 @@ import com.google.gson.annotations.SerializedName;
 import java.text.SimpleDateFormat;
 import java.util.Date;
 import java.util.List;
+import java.util.ArrayList;
+import com.example.ringmanager.Home.HomeCardAdapter;
 import java.util.Locale;
 
 import retrofit2.Call;
@@ -71,7 +72,8 @@ public class MainActivity extends AppCompatActivity {
     private RecyclerView recyclerHomeNews;
     private HomeNewsAdapter homeNewsAdapter;
     private RecyclerView recyclerHomePlayer;
-    private HomePlayerAdapter homePlayerAdapter;
+    private PlayerAdapter homePlayerAdapter;
+    private final ArrayList<PlayerListItem> homePlayerList = new ArrayList<>();
     private RecyclerView recyclerHomeTitle;
     private HomeTitleAdapter homeTitleAdapter;
     private RecyclerView recyclerHomeEvent;
@@ -88,12 +90,12 @@ public class MainActivity extends AppCompatActivity {
 
         // Firebase 연결
         database = FirebaseDatabase
-                .getInstance()
+                .getInstance("https://ringmanager-default-rtdb.asia-southeast1.firebasedatabase.app/")
                 .getReference();
         // Retrofit 설정
         setupRetrofit();
         // 프로필 버튼
-        setupProfile();
+
         // 하단 네비게이션
         setupNavigation();
         // 전체 보기 버튼
@@ -109,14 +111,14 @@ public class MainActivity extends AppCompatActivity {
         recyclerHomeNews.setAdapter(homeNewsAdapter);
         //WWE 슈퍼스타
         recyclerHomePlayer = findViewById(R.id.recycler_home_player);
-        homePlayerAdapter = new HomePlayerAdapter();
+        homePlayerAdapter = new PlayerAdapter(homePlayerList, MainActivity.this);
         recyclerHomePlayer.setLayoutManager(new LinearLayoutManager(this,LinearLayoutManager.HORIZONTAL,false));
         recyclerHomePlayer.setAdapter(homePlayerAdapter);
         //WWE 챔피언쉽
         recyclerHomeTitle = findViewById(R.id.recycler_home_title);
         homeTitleAdapter = new HomeTitleAdapter();
         recyclerHomeTitle.setLayoutManager(new LinearLayoutManager(this));
-        recyclerHomeNews.setAdapter(homeTitleAdapter);
+        recyclerHomeTitle.setAdapter(homeTitleAdapter);
 
         // 다음 이벤트
         recyclerHomeEvent = findViewById(R.id.recycler_home_event);
@@ -304,7 +306,7 @@ public class MainActivity extends AppCompatActivity {
 
                     MainActivity.this,
 
-                    com.example.ringmanager.title.TitleActivity.class
+                    TitleActivity.class
             );
 
             startActivity(intent);
@@ -338,8 +340,7 @@ public class MainActivity extends AppCompatActivity {
             homeNewsCall.cancel();
         }
 
-        clearNewsCard(1);
-        clearNewsCard(2);
+        homeNewsAdapter.setItems(java.util.Collections.emptyList());
 
         setText(
                 "txt_news_title_1",
@@ -351,7 +352,7 @@ public class MainActivity extends AppCompatActivity {
                 || SERPAPI_KEY.trim().isEmpty()) {
 
             showNewsError(
-                    "NewsAPI Key를 확인하세요."
+                    "SerpAPI Key를 확인하세요."
             );
 
             return;
@@ -359,16 +360,7 @@ public class MainActivity extends AppCompatActivity {
 
         // WWE 뉴스 검색
         homeNewsCall = newsApi.getNews(
-
-                "WWE OR \"World Wrestling Entertainment\"",
-
-                "en",
-
-                "publishedAt",
-
-                2,
-
-                SERPAPI_KEY
+                "google_news", "WWE", "us", "en", SERPAPI_KEY
         );
 
         homeNewsCall.enqueue(
@@ -394,7 +386,7 @@ public class MainActivity extends AppCompatActivity {
                                 && response.body() != null) {
 
                             List<HomeNewsArticle> articles =
-                                    response.body().articles;
+                                    flattenNews(response.body().articles);
 
                             if (articles != null
                                     && !articles.isEmpty()) {
@@ -444,97 +436,25 @@ public class MainActivity extends AppCompatActivity {
     // 홈 화면 뉴스 출력
     // =====================================
 
-    private void showHomeNews(
-            List<HomeNewsArticle> articles) {
-
-        for (int i = 1; i <= 2; i++) {
-
-            clearNewsCard(i);
-
-            if (i > articles.size()) {
-
-                continue;
-            }
-
-            HomeNewsArticle article =
-                    articles.get(i - 1);
-
-            if (article == null) {
-
-                continue;
-            }
-
-            // 뉴스 제목
-            setText(
-
-                    "txt_news_title_" + i,
-
-                    article.title == null
-                            ? "제목 없음"
-                            : article.title
-            );
-
-            // 언론사
-            String sourceName = "WWE NEWS";
-
-            if (article.source != null
-                    && article.source.name != null) {
-
-                sourceName = article.source.name;
-            }
-
-            // 게시 날짜
-            String date = "";
-
-            if (article.publishedAt != null
-                    && article.publishedAt.length() >= 10) {
-
-                date = article.publishedAt
-                        .substring(0, 10);
-            }
-
-            setText(
-
-                    "txt_news_source_" + i,
-
-                    date.isEmpty()
-                            ? sourceName
-                            : sourceName + " · " + date
-            );
-
-            // 뉴스 이미지
-            View imageView =
-                    findView("img_news_" + i);
-
-            if (imageView instanceof ImageView) {
-
-                Glide.with(MainActivity.this)
-
-                        .load(article.urlToImage)
-
-                        .centerCrop()
-
-                        .placeholder(
-                                android.R.drawable.ic_menu_gallery
-                        )
-
-                        .error(
-                                android.R.drawable.ic_menu_gallery
-                        )
-
-                        .into((ImageView) imageView);
-            }
-
-            // 뉴스 클릭 시 기사 원문 이동
-            final String articleUrl = article.url;
-
-            bindClick(
-
-                    "card_news_" + i,
-
-                    () -> openNewsArticle(articleUrl)
-            );
+    private List<HomeNewsArticle> flattenNews(List<HomeNewsArticle> articles) {
+        List<HomeNewsArticle> result = new ArrayList<>();
+        if (articles == null) return result;
+        for (HomeNewsArticle article : articles) {
+            if (article == null) continue;
+            if (article.title != null && article.url != null) result.add(article);
+            if (article.stories != null) result.addAll(flattenNews(article.stories));
         }
+        return result;
+    }
+
+    private void showHomeNews(List<HomeNewsArticle> articles) {
+        List<HomeCardAdapter.Item> items = new ArrayList<>();
+        for (HomeNewsArticle a : articles) {
+            String source = a.source == null ? "WWE NEWS" : a.source.name;
+            items.add(new HomeCardAdapter.Item(a.title, source + " · " + (a.publishedAt == null ? "" : a.publishedAt), "", a.urlToImage, a.url));
+            if (items.size() >= 5) break;
+        }
+        homeNewsAdapter.setItems(items);
     }
 
     // =====================================
@@ -620,15 +540,8 @@ public class MainActivity extends AppCompatActivity {
     // =====================================
 
     private void showNewsError(String message) {
-
-        clearNewsCard(1);
-
-        clearNewsCard(2);
-
-        setText(
-                "txt_news_title_1",
-                message
-        );
+        android.util.Log.e("HOME_NEWS", message);
+        homeNewsAdapter.setItems(java.util.Collections.singletonList(new HomeCardAdapter.Item(message, "", "", "", "")));
     }
 
     // =====================================
@@ -636,52 +549,36 @@ public class MainActivity extends AppCompatActivity {
     // =====================================
 
     private void loadHomeData() {
+        database.child("players").get().addOnSuccessListener(this, this::showPlayers)
+                .addOnFailureListener(this, e -> android.util.Log.e("HOME_PLAYER", "조회 실패", e));
+        Tasks.whenAllSuccess(database.child("players").get(), database.child("titles").get(), database.child("champions").get())
+                .addOnSuccessListener(this, results -> showTitles((DataSnapshot) results.get(0), (DataSnapshot) results.get(1), (DataSnapshot) results.get(2)))
+                .addOnFailureListener(this, e -> android.util.Log.e("HOME_TITLE", "조회 실패", e));
+        database.child("events").get().addOnSuccessListener(this, this::showEvents)
+                .addOnFailureListener(this, e -> {
+                    android.util.Log.e("HOME_EVENT", "조회 실패", e);
+                    updateEventBanner("이벤트 조회 실패");
+                });
+    }
 
-        Tasks.whenAllSuccess(
+    private void showEvents(DataSnapshot snapshot) {
+        List<HomeCardAdapter.Item> items = new ArrayList<>();
+        for (DataSnapshot event : snapshot.getChildren()) {
+            String name = firstText(event, "eventName", "name", "title", "eventTitle");
+            String date = firstText(event, "eventDate", "date", "startDate");
+            String location = firstText(event, "location", "venue", "place");
+            if (!name.isEmpty() && (!isValidDate(date) || date.compareTo(new SimpleDateFormat("yyyy-MM-dd", Locale.US).format(new Date())) >= 0))
+                items.add(new HomeCardAdapter.Item(name, date, location, "", ""));
+        }
+        items.sort((a,b) -> a.secondary.compareTo(b.secondary));
+        homeEventAdapter.setItems(items);
+        updateEventBanner(items.isEmpty() ? "예정 이벤트 없음" : items.get(0).title);
+    }
 
-                database.child("players").get(),
-
-                database.child("titles").get(),
-
-                database.child("champions").get()
-
-        ).addOnSuccessListener(this, results -> {
-
-            DataSnapshot players =
-                    (DataSnapshot) results.get(0);
-
-            DataSnapshot titles =
-                    (DataSnapshot) results.get(1);
-
-            DataSnapshot champions =
-                    (DataSnapshot) results.get(2);
-
-            // 선수 정보 출력
-            showPlayers(players);
-
-            // 타이틀 정보 출력
-            showTitles(
-
-                    players,
-
-                    titles,
-
-                    champions
-            );
-
-        }).addOnFailureListener(this, e -> {
-
-            Toast.makeText(
-
-                    MainActivity.this,
-
-                    "Firebase 조회 실패 : "
-                            + e.getMessage(),
-
-                    Toast.LENGTH_LONG
-
-            ).show();
-        });
+    private void updateEventBanner(String message) {
+        View banner = findView("txt_next_event_title");
+        if (banner instanceof TextView) ((TextView) banner).setText(message);
+        else android.util.Log.w("HOME_EVENT", "배너 XML ID 확인: txt_next_event_title");
     }
 
     // =====================================
@@ -689,82 +586,33 @@ public class MainActivity extends AppCompatActivity {
     // =====================================
 
     private void showPlayers(DataSnapshot players) {
-
-        // 기존 선수 정보 초기화
-        for (int i = 1; i <= 3; i++) {
-
-            setText(
-                    "txt_player_name_" + i,
-                    ""
-            );
-
-            setText(
-                    "txt_player_brand_" + i,
-                    ""
-            );
-
-            loadImage(
-                    "img_player_" + i,
-                    ""
-            );
-        }
-
-        int index = 1;
-
-        for (DataSnapshot player :
-                players.getChildren()) {
-
-            if (index > 3) {
-
-                break;
+        homePlayerList.clear();
+        for (DataSnapshot data : players.getChildren()) {
+            try {
+                PlayerListItem item = data.getValue(PlayerListItem.class);
+                if (item != null) {
+                    item.setId(data.getKey());
+                    homePlayerList.add(item);
+                }
+                if (homePlayerList.size() >= 10) break;
+            } catch (Exception e) {
+                android.util.Log.e("HOME_PLAYER", "선수 데이터 오류: " + data.getKey(), e);
             }
-
-            // 선수 이름
-            String name = readText(
-
-                    player,
-
-                    "ringName",
-
-                    "이름 없음"
-            );
-
-            // 소속 브랜드
-            String brand = readText(
-                    player,
-                    "brand",
-                    "WWE"
-            );
-            // 선수 이미지
-            String imageUrl = readText(
-                    player,
-                    "imageUrl",
-                    ""
-            );
-
-            setText(
-
-                    "txt_player_name_" + index,
-
-                    name
-            );
-
-            setText(
-
-                    "txt_player_brand_" + index,
-
-                    brand
-            );
-
-            loadImage(
-
-                    "img_player_" + index,
-
-                    imageUrl
-            );
-
-            index++;
         }
+        homePlayerAdapter = new PlayerAdapter(homePlayerList, MainActivity.this);
+        recyclerHomePlayer.setAdapter(homePlayerAdapter);
+    }
+
+    private String firstText(DataSnapshot data, String... keys) {
+        for (String key : keys) {
+            String value = readText(data, key, "");
+            if (!value.isEmpty()) return value;
+        }
+        return "";
+    }
+
+    private String imageOf(DataSnapshot data) {
+        return firstText(data, "imageUrl", "image", "photoUrl", "photo", "imageURL", "image_url");
     }
 
     // =====================================
@@ -779,25 +627,7 @@ public class MainActivity extends AppCompatActivity {
 
             DataSnapshot champions) {
 
-        // 기존 타이틀 초기화
-        for (int i = 1; i <= 2; i++) {
-
-            setText(
-                    "txt_title_name_" + i,
-                    ""
-            );
-
-            setText(
-                    "txt_champion_name_" + i,
-                    ""
-            );
-
-            loadImage(
-                    "img_title_" + i,
-                    ""
-            );
-        }
-
+        List<HomeCardAdapter.Item> items = new ArrayList<>();
         int index = 1;
 
         String today = new SimpleDateFormat(
@@ -934,32 +764,10 @@ public class MainActivity extends AppCompatActivity {
                 }
             }
 
-            // 타이틀 이름 출력
-            setText(
-
-                    "txt_title_name_" + index,
-
-                    titleName
-            );
-
-            // 현재 챔피언 출력
-            setText(
-
-                    "txt_champion_name_" + index,
-
-                    championName
-            );
-
-            // 벨트 이미지 출력
-            loadImage(
-
-                    "img_title_" + index,
-
-                    imageUrl
-            );
-
+            items.add(new HomeCardAdapter.Item(titleName, championName, latestWonDate, imageOf(title), ""));
             index++;
         }
+        homeTitleAdapter.setItems(items);
     }
 
     // =====================================
@@ -1189,18 +997,13 @@ public class MainActivity extends AppCompatActivity {
 
     public interface HomeNewsApi {
 
-        @GET("v2/everything")
+        @GET("search.json")
         Call<HomeNewsResponse> getNews(
-
+                @Query("engine") String engine,
                 @Query("q") String query,
-
-                @Query("language") String language,
-
-                @Query("sortBy") String sortBy,
-
-                @Query("pageSize") int pageSize,
-
-                @Query("apiKey") String apiKey
+                @Query("gl") String country,
+                @Query("hl") String language,
+                @Query("api_key") String apiKey
         );
     }
 
@@ -1216,7 +1019,7 @@ public class MainActivity extends AppCompatActivity {
         @SerializedName("totalResults")
         int totalResults;
 
-        @SerializedName("articles")
+        @SerializedName("news_results")
         List<HomeNewsArticle> articles;
     }
 
@@ -1229,20 +1032,23 @@ public class MainActivity extends AppCompatActivity {
         @SerializedName("title")
         String title;
 
-        @SerializedName("description")
+        @SerializedName("snippet")
         String description;
 
-        @SerializedName("url")
+        @SerializedName("link")
         String url;
 
-        @SerializedName("urlToImage")
+        @SerializedName("thumbnail")
         String urlToImage;
 
-        @SerializedName("publishedAt")
+        @SerializedName("date")
         String publishedAt;
 
         @SerializedName("source")
         HomeNewsSource source;
+
+        @SerializedName("stories")
+        List<HomeNewsArticle> stories;
     }
 
     // =====================================

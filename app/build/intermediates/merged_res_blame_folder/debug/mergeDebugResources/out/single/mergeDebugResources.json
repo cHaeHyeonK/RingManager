@@ -20,12 +20,12 @@
         "source": "C:\\Users\\seoto\\.gradle\\daemon\\9.6.0\\com.example.ringmanager.app-main-55:\\drawable-nodpi\\e001.png"
     },
     {
-        "merged": "C:\\Users\\seoto\\.gradle\\daemon\\9.6.0\\com.example.ringmanager.app-debug-53:\\drawable-nodpi_p041.png.flat",
-        "source": "C:\\Users\\seoto\\.gradle\\daemon\\9.6.0\\com.example.ringmanager.app-main-55:\\drawable-nodpi\\p041.png"
-    },
-    {
         "merged": "C:\\Users\\seoto\\.gradle\\daemon\\9.6.0\\com.example.ringmanager.app-debug-53:\\drawable-nodpi_p034.png.flat",
         "source": "C:\\Users\\seoto\\.gradle\\daemon\\9.6.0\\com.example.ringmanager.app-main-55:\\drawable-nodpi\\p034.png"
+    },
+    {
+        "merged": "C:\\Users\\seoto\\.gradle\\daemon\\9.6.0\\com.example.ringmanager.app-debug-53:\\drawable-nodpi_p041.png.flat",
+        "source": "C:\\Users\\seoto\\.gradle\\daemon\\9.6.0\\com.example.ringmanager.app-main-55:\\drawable-nodpi\\p041.png"
     },
     {
         "merged": "C:\\Users\\seoto\\.gradle\\daemon\\9.6.0\\com.example.ringmanager.app-debug-53:\\drawable-nodpi_e009.png.flat",
@@ -38,14 +38,6 @@
     {
         "merged": "C:\\Users\\seoto\\.gradle\\daemon\\9.6.0\\com.example.ringmanager.app-debug-53:\\drawable-nodpi_p003.png.flat",
         "source": "C:\\Users\\seoto\\.gradle\\daemon\\9.6.0\\com.example.ringmanager.app-main-55:\\drawable-nodpi\\p003.png"
-    },
-    {
-        "merged": "com.example.ringmanager.app-debug-53:/layout_activity_event_main.xml.flat",
-        "source": "com.example.ringmanager.app-main-55:/layout/activity_event_main.xml"
-    },
-    {
-        "merged": "com.example.ringmanager.app-debug-53:/layout_activity_player.xml.flat",
-        "source": "com.example.ringmanager.app-main-55:/layout/activity_player.xml"
     },
     {
         "merged": "C:\\Users\\seoto\\.gradle\\daemon\\9.6.0\\com.example.ringmanager.app-debug-53:\\drawable-nodpi_p011.png.flat",
@@ -76,12 +68,12 @@
         "source": "C:\\Users\\seoto\\.gradle\\daemon\\9.6.0\\com.example.ringmanager.app-main-55:\\drawable-nodpi\\p004.png"
     },
     {
-        "merged": "C:\\Users\\seoto\\.gradle\\daemon\\9.6.0\\com.example.ringmanager.app-debug-53:\\xml_backup_rules.xml.flat",
-        "source": "C:\\Users\\seoto\\.gradle\\daemon\\9.6.0\\com.example.ringmanager.app-main-55:\\xml\\backup_rules.xml"
-    },
-    {
         "merged": "C:\\Users\\seoto\\.gradle\\daemon\\9.6.0\\com.example.ringmanager.app-debug-53:\\mipmap-hdpi_ic_launcher_round.webp.flat",
         "source": "C:\\Users\\seoto\\.gradle\\daemon\\9.6.0\\com.example.ringmanager.app-main-55:\\mipmap-hdpi\\ic_launcher_round.webp"
+    },
+    {
+        "merged": "C:\\Users\\seoto\\.gradle\\daemon\\9.6.0\\com.example.ringmanager.app-debug-53:\\xml_backup_rules.xml.flat",
+        "source": "C:\\Users\\seoto\\.gradle\\daemon\\9.6.0\\com.example.ringmanager.app-main-55:\\xml\\backup_rules.xml"
     },
     {
         "merged": "C:\\Users\\seoto\\.gradle\\daemon\\9.6.0\\com.example.ringmanager.app-debug-53:\\drawable_bg_comment_button.xml.flat",
@@ -144,16 +136,16 @@
         "source": "C:\\Users\\seoto\\.gradle\\daemon\\9.6.0\\com.example.ringmanager.app-main-55:\\layout\\item_player.xml"
     },
     {
-        "merged": "C:\\Users\\seoto\\.gradle\\daemon\\9.6.0\\com.example.ringmanager.app-debug-53:\\drawable-nodpi_p040.png.flat",
-        "source": "C:\\Users\\seoto\\.gradle\\daemon\\9.6.0\\com.example.ringmanager.app-main-55:\\drawable-nodpi\\p040.png"
+        "merged": "C:\\Users\\seoto\\.gradle\\daemon\\9.6.0\\com.example.ringmanager.app-debug-53:\\xml_data_extraction_rules.xml.flat",
+        "source": "C:\\Users\\seoto\\.gradle\\daemon\\9.6.0\\com.example.ringmanager.app-main-55:\\xml\\data_extraction_rules.xml"
     },
     {
         "merged": "C:\\Users\\seoto\\.gradle\\daemon\\9.6.0\\com.example.ringmanager.app-debug-53:\\drawable-nodpi_p035.png.flat",
         "source": "C:\\Users\\seoto\\.gradle\\daemon\\9.6.0\\com.example.ringmanager.app-main-55:\\drawable-nodpi\\p035.png"
     },
     {
-        "merged": "C:\\Users\\seoto\\.gradle\\daemon\\9.6.0\\com.example.ringmanager.app-debug-53:\\xml_data_extraction_rules.xml.flat",
-        "source": "C:\\Users\\seoto\\.gradle\\daemon\\9.6.0\\com.example.ringmanager.app-main-55:\\xml\\data_extraction_rules.xml"
+        "merged": "C:\\Users\\seoto\\.gradle\\daemon\\9.6.0\\com.example.ringmanager.app-debug-53:\\drawable-nodpi_p040.png.flat",
+        "source": "C:\\Users\\seoto\\.gradle\\daemon\\9.6.0\\com.example.ringmanager.app-main-55:\\drawable-nodpi\\p040.png"
     },
     {
         "merged": "C:\\Users\\seoto\\.gradle\\daemon\\9.6.0\\com.example.ringmanager.app-debug-53:\\mipmap-xhdpi_ic_launcher.webp.flat",
@@ -208,12 +200,20 @@
         "source": "C:\\Users\\seoto\\.gradle\\daemon\\9.6.0\\com.example.ringmanager.app-main-55:\\drawable-nodpi\\p025.png"
     },
     {
+        "merged": "com.example.ringmanager.app-debug-53:/layout_activity_title.xml.flat",
+        "source": "com.example.ringmanager.app-main-55:/layout/activity_title.xml"
+    },
+    {
         "merged": "C:\\Users\\seoto\\.gradle\\daemon\\9.6.0\\com.example.ringmanager.app-debug-53:\\layout_item_home_player.xml.flat",
         "source": "C:\\Users\\seoto\\.gradle\\daemon\\9.6.0\\com.example.ringmanager.app-main-55:\\layout\\item_home_player.xml"
     },
     {
         "merged": "C:\\Users\\seoto\\.gradle\\daemon\\9.6.0\\com.example.ringmanager.app-debug-53:\\drawable-nodpi_p030.png.flat",
         "source": "C:\\Users\\seoto\\.gradle\\daemon\\9.6.0\\com.example.ringmanager.app-main-55:\\drawable-nodpi\\p030.png"
+    },
+    {
+        "merged": "com.example.ringmanager.app-debug-53:/drawable_bg_title_filter.xml.flat",
+        "source": "com.example.ringmanager.app-main-55:/drawable/bg_title_filter.xml"
     },
     {
         "merged": "C:\\Users\\seoto\\.gradle\\daemon\\9.6.0\\com.example.ringmanager.app-debug-53:\\drawable-nodpi_e005.png.flat",

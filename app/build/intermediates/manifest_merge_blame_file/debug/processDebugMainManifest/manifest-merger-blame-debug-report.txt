@@ -12,8 +12,8 @@
 9-->INJECTED
 10
 11    <uses-permission android:name="android.permission.INTERNET" />
-11-->C:\Users\seoto\AndroidStudioProjects\RingManaer_new_3day\app\src\main\AndroidManifest.xml:5:5-67
-11-->C:\Users\seoto\AndroidStudioProjects\RingManaer_new_3day\app\src\main\AndroidManifest.xml:5:22-64
+11-->C:\Users\seoto\AndroidStudioProjects\RingManager_day4\app\src\main\AndroidManifest.xml:5:5-67
+11-->C:\Users\seoto\AndroidStudioProjects\RingManager_day4\app\src\main\AndroidManifest.xml:5:22-64
 12
 13    <uses-feature
 13-->[com.naver.maps:map-sdk:3.24.1] C:\Users\seoto\.gradle\caches\9.6.0\transforms\00abe5577980d7bb8dc4637328b66976\transformed\map-sdk-3.24.1\AndroidManifest.xml:7:5-9:35
@@ -50,116 +50,116 @@
 28-->[androidx.core:core:1.18.0] C:\Users\seoto\.gradle\caches\9.6.0\transforms\da70c8c49f3d6e6252e4f183febed5f3\transformed\core-1.18.0\AndroidManifest.xml:26:22-94
 29
 30    <application
-30-->C:\Users\seoto\AndroidStudioProjects\RingManaer_new_3day\app\src\main\AndroidManifest.xml:7:5-68:19
+30-->C:\Users\seoto\AndroidStudioProjects\RingManager_day4\app\src\main\AndroidManifest.xml:7:5-68:19
 31        android:allowBackup="true"
-31-->C:\Users\seoto\AndroidStudioProjects\RingManaer_new_3day\app\src\main\AndroidManifest.xml:8:9-35
+31-->C:\Users\seoto\AndroidStudioProjects\RingManager_day4\app\src\main\AndroidManifest.xml:8:9-35
 32        android:appComponentFactory="androidx.core.app.CoreComponentFactory"
 32-->[androidx.core:core:1.18.0] C:\Users\seoto\.gradle\caches\9.6.0\transforms\da70c8c49f3d6e6252e4f183febed5f3\transformed\core-1.18.0\AndroidManifest.xml:28:18-86
 33        android:dataExtractionRules="@xml/data_extraction_rules"
-33-->C:\Users\seoto\AndroidStudioProjects\RingManaer_new_3day\app\src\main\AndroidManifest.xml:9:9-65
+33-->C:\Users\seoto\AndroidStudioProjects\RingManager_day4\app\src\main\AndroidManifest.xml:9:9-65
 34        android:debuggable="true"
 35        android:extractNativeLibs="false"
 35-->INJECTED
 36        android:fullBackupContent="@xml/backup_rules"
-36-->C:\Users\seoto\AndroidStudioProjects\RingManaer_new_3day\app\src\main\AndroidManifest.xml:10:9-54
+36-->C:\Users\seoto\AndroidStudioProjects\RingManager_day4\app\src\main\AndroidManifest.xml:10:9-54
 37        android:icon="@mipmap/ic_launcher"
-37-->C:\Users\seoto\AndroidStudioProjects\RingManaer_new_3day\app\src\main\AndroidManifest.xml:11:9-43
+37-->C:\Users\seoto\AndroidStudioProjects\RingManager_day4\app\src\main\AndroidManifest.xml:11:9-43
 38        android:label="@string/app_name"
-38-->C:\Users\seoto\AndroidStudioProjects\RingManaer_new_3day\app\src\main\AndroidManifest.xml:12:9-41
+38-->C:\Users\seoto\AndroidStudioProjects\RingManager_day4\app\src\main\AndroidManifest.xml:12:9-41
 39        android:roundIcon="@mipmap/ic_launcher_round"
-39-->C:\Users\seoto\AndroidStudioProjects\RingManaer_new_3day\app\src\main\AndroidManifest.xml:13:9-54
+39-->C:\Users\seoto\AndroidStudioProjects\RingManager_day4\app\src\main\AndroidManifest.xml:13:9-54
 40        android:supportsRtl="true"
-40-->C:\Users\seoto\AndroidStudioProjects\RingManaer_new_3day\app\src\main\AndroidManifest.xml:14:9-35
+40-->C:\Users\seoto\AndroidStudioProjects\RingManager_day4\app\src\main\AndroidManifest.xml:14:9-35
 41        android:testOnly="true"
 42        android:theme="@style/Theme.RingManager"
-42-->C:\Users\seoto\AndroidStudioProjects\RingManaer_new_3day\app\src\main\AndroidManifest.xml:15:9-49
+42-->C:\Users\seoto\AndroidStudioProjects\RingManager_day4\app\src\main\AndroidManifest.xml:15:9-49
 43        android:usesCleartextTraffic="true" >
-43-->C:\Users\seoto\AndroidStudioProjects\RingManaer_new_3day\app\src\main\AndroidManifest.xml:16:9-44
+43-->C:\Users\seoto\AndroidStudioProjects\RingManager_day4\app\src\main\AndroidManifest.xml:16:9-44
 44
 45        <!-- 계정 관련 화면 -->
 46        <activity
-46-->C:\Users\seoto\AndroidStudioProjects\RingManaer_new_3day\app\src\main\AndroidManifest.xml:18:9-21:75
+46-->C:\Users\seoto\AndroidStudioProjects\RingManager_day4\app\src\main\AndroidManifest.xml:18:9-21:75
 47            android:name="com.example.ringmanager.User.LoginActivity"
-47-->C:\Users\seoto\AndroidStudioProjects\RingManaer_new_3day\app\src\main\AndroidManifest.xml:19:13-47
+47-->C:\Users\seoto\AndroidStudioProjects\RingManager_day4\app\src\main\AndroidManifest.xml:19:13-47
 48            android:exported="false"
-48-->C:\Users\seoto\AndroidStudioProjects\RingManaer_new_3day\app\src\main\AndroidManifest.xml:20:13-37
+48-->C:\Users\seoto\AndroidStudioProjects\RingManager_day4\app\src\main\AndroidManifest.xml:20:13-37
 49            android:windowSoftInputMode="stateAlwaysHidden|adjustResize" />
-49-->C:\Users\seoto\AndroidStudioProjects\RingManaer_new_3day\app\src\main\AndroidManifest.xml:21:13-73
+49-->C:\Users\seoto\AndroidStudioProjects\RingManager_day4\app\src\main\AndroidManifest.xml:21:13-73
 50        <activity
-50-->C:\Users\seoto\AndroidStudioProjects\RingManaer_new_3day\app\src\main\AndroidManifest.xml:23:9-26:75
+50-->C:\Users\seoto\AndroidStudioProjects\RingManager_day4\app\src\main\AndroidManifest.xml:23:9-26:75
 51            android:name="com.example.ringmanager.User.RegisterActivity"
-51-->C:\Users\seoto\AndroidStudioProjects\RingManaer_new_3day\app\src\main\AndroidManifest.xml:24:13-50
+51-->C:\Users\seoto\AndroidStudioProjects\RingManager_day4\app\src\main\AndroidManifest.xml:24:13-50
 52            android:exported="false"
-52-->C:\Users\seoto\AndroidStudioProjects\RingManaer_new_3day\app\src\main\AndroidManifest.xml:25:13-37
+52-->C:\Users\seoto\AndroidStudioProjects\RingManager_day4\app\src\main\AndroidManifest.xml:25:13-37
 53            android:windowSoftInputMode="stateAlwaysHidden|adjustResize" />
-53-->C:\Users\seoto\AndroidStudioProjects\RingManaer_new_3day\app\src\main\AndroidManifest.xml:26:13-73
+53-->C:\Users\seoto\AndroidStudioProjects\RingManager_day4\app\src\main\AndroidManifest.xml:26:13-73
 54        <activity
-54-->C:\Users\seoto\AndroidStudioProjects\RingManaer_new_3day\app\src\main\AndroidManifest.xml:28:9-30:39
+54-->C:\Users\seoto\AndroidStudioProjects\RingManager_day4\app\src\main\AndroidManifest.xml:28:9-30:39
 55            android:name="com.example.ringmanager.User.ProfileActivity"
-55-->C:\Users\seoto\AndroidStudioProjects\RingManaer_new_3day\app\src\main\AndroidManifest.xml:29:13-49
+55-->C:\Users\seoto\AndroidStudioProjects\RingManager_day4\app\src\main\AndroidManifest.xml:29:13-49
 56            android:exported="false" />
-56-->C:\Users\seoto\AndroidStudioProjects\RingManaer_new_3day\app\src\main\AndroidManifest.xml:30:13-37
+56-->C:\Users\seoto\AndroidStudioProjects\RingManager_day4\app\src\main\AndroidManifest.xml:30:13-37
 57        <activity
-57-->C:\Users\seoto\AndroidStudioProjects\RingManaer_new_3day\app\src\main\AndroidManifest.xml:31:9-33:39
+57-->C:\Users\seoto\AndroidStudioProjects\RingManager_day4\app\src\main\AndroidManifest.xml:31:9-33:39
 58            android:name="com.example.ringmanager.Event.SelectSeatActivity"
-58-->C:\Users\seoto\AndroidStudioProjects\RingManaer_new_3day\app\src\main\AndroidManifest.xml:32:13-53
+58-->C:\Users\seoto\AndroidStudioProjects\RingManager_day4\app\src\main\AndroidManifest.xml:32:13-53
 59            android:exported="true" />
-59-->C:\Users\seoto\AndroidStudioProjects\RingManaer_new_3day\app\src\main\AndroidManifest.xml:33:13-36
+59-->C:\Users\seoto\AndroidStudioProjects\RingManager_day4\app\src\main\AndroidManifest.xml:33:13-36
 60
 61        <meta-data
-61-->C:\Users\seoto\AndroidStudioProjects\RingManaer_new_3day\app\src\main\AndroidManifest.xml:35:9-37:42
+61-->C:\Users\seoto\AndroidStudioProjects\RingManager_day4\app\src\main\AndroidManifest.xml:35:9-37:42
 62            android:name="com.naver.maps.map.NCP_KEY_ID"
-62-->C:\Users\seoto\AndroidStudioProjects\RingManaer_new_3day\app\src\main\AndroidManifest.xml:36:13-57
+62-->C:\Users\seoto\AndroidStudioProjects\RingManager_day4\app\src\main\AndroidManifest.xml:36:13-57
 63            android:value="35rmnfellx" />
-63-->C:\Users\seoto\AndroidStudioProjects\RingManaer_new_3day\app\src\main\AndroidManifest.xml:37:13-39
+63-->C:\Users\seoto\AndroidStudioProjects\RingManager_day4\app\src\main\AndroidManifest.xml:37:13-39
 64
 65        <activity
-65-->C:\Users\seoto\AndroidStudioProjects\RingManaer_new_3day\app\src\main\AndroidManifest.xml:39:9-41:39
+65-->C:\Users\seoto\AndroidStudioProjects\RingManager_day4\app\src\main\AndroidManifest.xml:39:9-41:39
 66            android:name="com.example.ringmanager.Event.EventMainActivity"
-66-->C:\Users\seoto\AndroidStudioProjects\RingManaer_new_3day\app\src\main\AndroidManifest.xml:40:13-52
+66-->C:\Users\seoto\AndroidStudioProjects\RingManager_day4\app\src\main\AndroidManifest.xml:40:13-52
 67            android:exported="true" />
-67-->C:\Users\seoto\AndroidStudioProjects\RingManaer_new_3day\app\src\main\AndroidManifest.xml:41:13-36
+67-->C:\Users\seoto\AndroidStudioProjects\RingManager_day4\app\src\main\AndroidManifest.xml:41:13-36
 68        <activity
-68-->C:\Users\seoto\AndroidStudioProjects\RingManaer_new_3day\app\src\main\AndroidManifest.xml:42:9-44:39
+68-->C:\Users\seoto\AndroidStudioProjects\RingManager_day4\app\src\main\AndroidManifest.xml:42:9-44:39
 69            android:name="com.example.ringmanager.Player.PlayerActivity"
-69-->C:\Users\seoto\AndroidStudioProjects\RingManaer_new_3day\app\src\main\AndroidManifest.xml:43:13-50
+69-->C:\Users\seoto\AndroidStudioProjects\RingManager_day4\app\src\main\AndroidManifest.xml:43:13-50
 70            android:exported="true" />
-70-->C:\Users\seoto\AndroidStudioProjects\RingManaer_new_3day\app\src\main\AndroidManifest.xml:44:13-36
+70-->C:\Users\seoto\AndroidStudioProjects\RingManager_day4\app\src\main\AndroidManifest.xml:44:13-36
 71        <activity
-71-->C:\Users\seoto\AndroidStudioProjects\RingManaer_new_3day\app\src\main\AndroidManifest.xml:46:9-48:39
+71-->C:\Users\seoto\AndroidStudioProjects\RingManager_day4\app\src\main\AndroidManifest.xml:46:9-48:39
 72            android:name="com.example.ringmanager.News.NewsActivity"
-72-->C:\Users\seoto\AndroidStudioProjects\RingManaer_new_3day\app\src\main\AndroidManifest.xml:47:13-46
+72-->C:\Users\seoto\AndroidStudioProjects\RingManager_day4\app\src\main\AndroidManifest.xml:47:13-46
 73            android:exported="true" />
-73-->C:\Users\seoto\AndroidStudioProjects\RingManaer_new_3day\app\src\main\AndroidManifest.xml:48:13-36
+73-->C:\Users\seoto\AndroidStudioProjects\RingManager_day4\app\src\main\AndroidManifest.xml:48:13-36
 74        <activity
-74-->C:\Users\seoto\AndroidStudioProjects\RingManaer_new_3day\app\src\main\AndroidManifest.xml:50:9-53:57
+74-->C:\Users\seoto\AndroidStudioProjects\RingManager_day4\app\src\main\AndroidManifest.xml:50:9-53:57
 75            android:name="com.example.ringmanager.News.NewsDetailActivity"
-75-->C:\Users\seoto\AndroidStudioProjects\RingManaer_new_3day\app\src\main\AndroidManifest.xml:51:13-52
+75-->C:\Users\seoto\AndroidStudioProjects\RingManager_day4\app\src\main\AndroidManifest.xml:51:13-52
 76            android:exported="false"
-76-->C:\Users\seoto\AndroidStudioProjects\RingManaer_new_3day\app\src\main\AndroidManifest.xml:52:13-37
+76-->C:\Users\seoto\AndroidStudioProjects\RingManager_day4\app\src\main\AndroidManifest.xml:52:13-37
 77            android:windowSoftInputMode="adjustResize" />
-77-->C:\Users\seoto\AndroidStudioProjects\RingManaer_new_3day\app\src\main\AndroidManifest.xml:53:13-55
+77-->C:\Users\seoto\AndroidStudioProjects\RingManager_day4\app\src\main\AndroidManifest.xml:53:13-55
 78        <activity
-78-->C:\Users\seoto\AndroidStudioProjects\RingManaer_new_3day\app\src\main\AndroidManifest.xml:55:9-57:39
+78-->C:\Users\seoto\AndroidStudioProjects\RingManager_day4\app\src\main\AndroidManifest.xml:55:9-57:39
 79            android:name="com.example.ringmanager.title.TitleActivity"
-79-->C:\Users\seoto\AndroidStudioProjects\RingManaer_new_3day\app\src\main\AndroidManifest.xml:56:13-48
+79-->C:\Users\seoto\AndroidStudioProjects\RingManager_day4\app\src\main\AndroidManifest.xml:56:13-48
 80            android:exported="true" />
-80-->C:\Users\seoto\AndroidStudioProjects\RingManaer_new_3day\app\src\main\AndroidManifest.xml:57:13-36
+80-->C:\Users\seoto\AndroidStudioProjects\RingManager_day4\app\src\main\AndroidManifest.xml:57:13-36
 81        <activity
-81-->C:\Users\seoto\AndroidStudioProjects\RingManaer_new_3day\app\src\main\AndroidManifest.xml:59:9-67:20
+81-->C:\Users\seoto\AndroidStudioProjects\RingManager_day4\app\src\main\AndroidManifest.xml:59:9-67:20
 82            android:name="com.example.ringmanager.MainActivity"
-82-->C:\Users\seoto\AndroidStudioProjects\RingManaer_new_3day\app\src\main\AndroidManifest.xml:60:13-41
+82-->C:\Users\seoto\AndroidStudioProjects\RingManager_day4\app\src\main\AndroidManifest.xml:60:13-41
 83            android:exported="true" >
-83-->C:\Users\seoto\AndroidStudioProjects\RingManaer_new_3day\app\src\main\AndroidManifest.xml:61:13-36
+83-->C:\Users\seoto\AndroidStudioProjects\RingManager_day4\app\src\main\AndroidManifest.xml:61:13-36
 84            <intent-filter>
-84-->C:\Users\seoto\AndroidStudioProjects\RingManaer_new_3day\app\src\main\AndroidManifest.xml:62:13-66:29
+84-->C:\Users\seoto\AndroidStudioProjects\RingManager_day4\app\src\main\AndroidManifest.xml:62:13-66:29
 85                <action android:name="android.intent.action.MAIN" />
-85-->C:\Users\seoto\AndroidStudioProjects\RingManaer_new_3day\app\src\main\AndroidManifest.xml:63:17-69
-85-->C:\Users\seoto\AndroidStudioProjects\RingManaer_new_3day\app\src\main\AndroidManifest.xml:63:25-66
+85-->C:\Users\seoto\AndroidStudioProjects\RingManager_day4\app\src\main\AndroidManifest.xml:63:17-69
+85-->C:\Users\seoto\AndroidStudioProjects\RingManager_day4\app\src\main\AndroidManifest.xml:63:25-66
 86
 87                <category android:name="android.intent.category.LAUNCHER" />
-87-->C:\Users\seoto\AndroidStudioProjects\RingManaer_new_3day\app\src\main\AndroidManifest.xml:65:17-77
-87-->C:\Users\seoto\AndroidStudioProjects\RingManaer_new_3day\app\src\main\AndroidManifest.xml:65:27-74
+87-->C:\Users\seoto\AndroidStudioProjects\RingManager_day4\app\src\main\AndroidManifest.xml:65:17-77
+87-->C:\Users\seoto\AndroidStudioProjects\RingManager_day4\app\src\main\AndroidManifest.xml:65:27-74
 88            </intent-filter>
 89        </activity>
 90        <activity

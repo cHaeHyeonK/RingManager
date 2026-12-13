@@ -1,25 +1,28 @@
 <?xml version="1.0" encoding="utf-8"?>
+
 <selector xmlns:android="http://schemas.android.com/apk/res/android">
 
+    <!-- 선택된 버튼 -->
     <item android:state_selected="true">
 
-        <shape>
+        <shape android:shape="rectangle">
 
-            <solid android:color="#E31837"/>
+            <solid android:color="#B71C1C"/>
 
-            <corners android:radius="8dp"/>
+            <corners android:radius="20dp"/>
 
         </shape>
 
     </item>
 
+    <!-- 선택되지 않은 버튼 -->
     <item>
 
-        <shape>
+        <shape android:shape="rectangle">
 
-            <solid android:color="#222222"/>
+            <solid android:color="#292929"/>
 
-            <corners android:radius="8dp"/>
+            <corners android:radius="20dp"/>
 
         </shape>
 
