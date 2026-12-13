@@ -152,17 +152,14 @@ public class EventAdapter extends RecyclerView.Adapter<EventAdapter.ViewHolder> 
         void onBind(EventListItem item, int position) {
 
             int i = position % eventListName.size();
-            int id = 0;
-            if(i < 15) {
-                id = context.getResources().getIdentifier(eventListName.get(i), "drawable", context.getOpPackageName());
-                i++;
-            } else {
-                i = 0;
-                id = context.getResources().getIdentifier(eventListName.get(i), "drawable", context.getOpPackageName());
-                i++;
-            }
+            int id = 0; //리소스
 
-            event_image.setImageResource(id); //이후 수정
+            id = context.getResources().getIdentifier(eventListName.get(i), "drawable", context.getOpPackageName());
+            i++;
+
+            
+
+            event_image.setImageResource(id);
             brand.setText(item.getBrand());
             eventDateCount.setText(item.getDate()); //이후 수정
             showName.setText(item.getShowName());
