@@ -69,6 +69,14 @@
             android:name="com.example.ringmanager.Player.PlayerActivity"
             android:exported="true" />
         <activity
+            android:name="com.example.ringmanager.Event.SelectSeatActivity"
+            android:exported="true" />
+
+        <meta-data
+            android:name="com.naver.maps.map.NCP_KEY_ID"
+            android:value="35rmnfellx" />
+
+        <activity
             android:name="com.example.ringmanager.News.NewsActivity"
             android:exported="true" />
         <activity
@@ -86,6 +94,11 @@
 
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
+        </activity>
+        <activity
+            android:name="com.example.ringmanager.Event.Payment.PaySuccessActivity"
+            android:exported="true"
+            android:windowSoftInputMode="adjustResize" >
         </activity>
         <activity
             android:name="com.naver.maps.map.app.LegendActivity"

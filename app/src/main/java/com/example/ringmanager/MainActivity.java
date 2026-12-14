@@ -78,6 +78,7 @@ public class MainActivity extends AppCompatActivity {
     private HomeTitleAdapter homeTitleAdapter;
     private RecyclerView recyclerHomeEvent;
     private HomeEventAdapter homeEventAdapter;
+    private com.google.firebase.database.ValueEventListener eventListener;
 
     // =====================================
     // onCreate
@@ -122,7 +123,7 @@ public class MainActivity extends AppCompatActivity {
 
         // 다음 이벤트
         recyclerHomeEvent = findViewById(R.id.recycler_home_event);
-        homeEventAdapter = new HomeEventAdapter();
+        homeEventAdapter = new HomeEventAdapter(this::openEvents);
         recyclerHomeEvent.setLayoutManager(new LinearLayoutManager(this));
         recyclerHomeEvent.setAdapter(homeEventAdapter);
 
@@ -152,6 +153,10 @@ public class MainActivity extends AppCompatActivity {
 
         if (homeNewsCall != null) {
             homeNewsCall.cancel();
+        }
+        if (eventListener != null) {
+            database.child("events").removeEventListener(eventListener);
+            eventListener = null;
         }
         super.onStop();
     }
@@ -312,20 +317,8 @@ public class MainActivity extends AppCompatActivity {
             startActivity(intent);
         });
 
-        // 이벤트 전체 보기
-        bindClick("btn_all_events", () ->
-
-                openPage(
-
-                        "Event.EventMainActivity",
-
-                        "EventMainActivity",
-
-                        "Event.EventActivity",
-
-                        "EventActivity"
-                )
-        );
+        setClick(R.id.btn_all_events, this::openEvents);
+        setClick(R.id.main_event_card, this::openEvents);
     }
 
     // =====================================
@@ -554,31 +547,73 @@ public class MainActivity extends AppCompatActivity {
         Tasks.whenAllSuccess(database.child("players").get(), database.child("titles").get(), database.child("champions").get())
                 .addOnSuccessListener(this, results -> showTitles((DataSnapshot) results.get(0), (DataSnapshot) results.get(1), (DataSnapshot) results.get(2)))
                 .addOnFailureListener(this, e -> android.util.Log.e("HOME_TITLE", "조회 실패", e));
-        database.child("events").get().addOnSuccessListener(this, this::showEvents)
-                .addOnFailureListener(this, e -> {
-                    android.util.Log.e("HOME_EVENT", "조회 실패", e);
-                    updateEventBanner("이벤트 조회 실패");
-                });
+        if (eventListener == null) {
+            eventListener = new com.google.firebase.database.ValueEventListener() {
+                @Override public void onDataChange(DataSnapshot snapshot) {
+                    showEvents(snapshot);
+                }
+                @Override public void onCancelled(com.google.firebase.database.DatabaseError error) {
+                    android.util.Log.e("HOME_EVENT", error.getMessage());
+                    homeEventAdapter.setEvents(java.util.Collections.emptyList());
+                    updateEventBanner("이벤트 조회 실패", "", "", "");
+                }
+            };
+            database.child("events").addValueEventListener(eventListener);
+        }
+    }
+
+    private void openEvents() {
+        Intent intent = new Intent(this, EventMainActivity.class);
+        intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
+        startActivity(intent);
     }
 
     private void showEvents(DataSnapshot snapshot) {
-        List<HomeCardAdapter.Item> items = new ArrayList<>();
+        List<HomeEventAdapter.Event> items = new ArrayList<>();
+        java.util.Calendar today = java.util.Calendar.getInstance();
+        today.set(java.util.Calendar.HOUR_OF_DAY, 0);
+        today.set(java.util.Calendar.MINUTE, 0);
+        today.set(java.util.Calendar.SECOND, 0);
+        today.set(java.util.Calendar.MILLISECOND, 0);
         for (DataSnapshot event : snapshot.getChildren()) {
-            String name = firstText(event, "eventName", "name", "title", "eventTitle");
+            String name = firstText(event, "showName", "eventName", "name", "title", "eventTitle");
             String date = firstText(event, "eventDate", "date", "startDate");
-            String location = firstText(event, "location", "venue", "place");
-            if (!name.isEmpty() && (!isValidDate(date) || date.compareTo(new SimpleDateFormat("yyyy-MM-dd", Locale.US).format(new Date())) >= 0))
-                items.add(new HomeCardAdapter.Item(name, date, location, "", ""));
+            String location = firstText(event, "eventLocation", "location", "venue", "place");
+            String time = firstText(event, "eventTime", "time", "startTime");
+            String brand = firstText(event, "brand");
+            String image = firstText(event, "eventImage", "event_image", "imageUrl", "image", "photoUrl");
+            if (name.isEmpty() || date.length() < 10 || !isValidDate(date.substring(0, 10))) {
+                android.util.Log.w("HOME_EVENT", "Invalid event: " + event.getKey());
+                continue;
+            }
+            String day = date.substring(0, 10);
+            try {
+                Date parsed = new SimpleDateFormat("yyyy-MM-dd", Locale.US).parse(day);
+                if (parsed == null || parsed.before(today.getTime())) continue;
+                java.util.Calendar cursor = (java.util.Calendar) today.clone();
+                int days = 0;
+                while (cursor.getTime().before(parsed)) { cursor.add(java.util.Calendar.DATE, 1); days++; }
+                String dday = days == 0 ? "D-DAY" : "D-" + days;
+                String displayDate = date + (time.isEmpty() || date.contains(time) ? "" : " " + time);
+                items.add(new HomeEventAdapter.Event(name, displayDate, location, brand, image, dday, day));
+            } catch (java.text.ParseException e) {
+                android.util.Log.w("HOME_EVENT", "Invalid date", e);
+            }
         }
-        items.sort((a,b) -> a.secondary.compareTo(b.secondary));
-        homeEventAdapter.setItems(items);
-        updateEventBanner(items.isEmpty() ? "예정 이벤트 없음" : items.get(0).title);
+        items.sort((a, b) -> a.sortDate.compareTo(b.sortDate) != 0 ? a.sortDate.compareTo(b.sortDate) : a.date.compareTo(b.date));
+        homeEventAdapter.setEvents(items);
+        if (items.isEmpty()) updateEventBanner("예정 이벤트 없음", "", "", "");
+        else {
+            HomeEventAdapter.Event next = items.get(0);
+            updateEventBanner(next.name, next.date, next.location, next.dday);
+        }
     }
 
-    private void updateEventBanner(String message) {
-        View banner = findView("txt_next_event_title");
-        if (banner instanceof TextView) ((TextView) banner).setText(message);
-        else android.util.Log.w("HOME_EVENT", "배너 XML ID 확인: txt_next_event_title");
+    private void updateEventBanner(String name, String date, String location, String dday) {
+        setText("txt_main_event_name", name);
+        setText("txt_main_event_date", date);
+        setText("txt_main_event_location", location);
+        setText("txt_main_event_dday", dday);
     }
 
     // =====================================

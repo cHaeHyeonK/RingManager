@@ -39,9 +39,19 @@
         <activity
             android:name=".Event.EventMainActivity"
             android:exported="true" />
+
         <activity
             android:name=".Player.PlayerActivity"
             android:exported="true" />
+        <activity
+            android:name=".Event.SelectSeatActivity"
+            android:exported="true"
+            tools:ignore="DuplicateActivity" />
+
+        <meta-data
+            android:name="com.naver.maps.map.NCP_KEY_ID"
+            android:value="35rmnfellx" />
+
 
         <activity
             android:name=".News.NewsActivity"
@@ -64,6 +74,13 @@
 
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".Event.Payment.PaySuccessActivity"
+            android:exported="true"
+            android:windowSoftInputMode="adjustResize">
+
         </activity>
     </application>
 

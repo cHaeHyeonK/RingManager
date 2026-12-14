@@ -37,23 +37,29 @@ public class EventAdapter extends RecyclerView.Adapter<EventAdapter.ViewHolder> 
 
     private MapView mapView;
     private NaverMap naverMap;
+    private Context context;
 
 
     public EventAdapter(ArrayList<EventListItem> eventList) {
         this.eventList = eventList;
     }
 
+    public EventAdapter(ArrayList<EventListItem> eventList, Context context) {
+        this.eventList = eventList;
+        this.context = context;
+    }
+
     @NonNull
     @Override
     public ViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
         View view = LayoutInflater.from(parent.getContext()).inflate(R.layout.item_event, parent, false);
-        return new ViewHolder(view);
+        return new ViewHolder(view, context);
     }
 
     @Override
     public void onBindViewHolder(@NonNull ViewHolder holder, int position) {
         //position에 맞는 데이터 채우기
-        holder.onBind(eventList.get(position));
+        holder.onBind(eventList.get(position), position);
 
         //팝업 정의
         Dialog dialog = new Dialog(holder.itemView.getContext());
@@ -127,7 +133,10 @@ public class EventAdapter extends RecyclerView.Adapter<EventAdapter.ViewHolder> 
         ImageView event_image;
         TextView brand, eventDateCount, showName, eventDate, eventLocation;
 
-        public ViewHolder(@NonNull View itemView) {
+        Context context;
+
+        ArrayList<String> eventListName = setEventName();
+        public ViewHolder(@NonNull View itemView, Context context) {
             super(itemView);
 
             event_image = itemView.findViewById(R.id.event_image);
@@ -136,10 +145,21 @@ public class EventAdapter extends RecyclerView.Adapter<EventAdapter.ViewHolder> 
             showName = itemView.findViewById(R.id.showName);
             eventDate = itemView.findViewById(R.id.eventDate);
             eventLocation = itemView.findViewById(R.id.eventLocation);
+
+            this.context = context;
         }
 
-        void onBind(EventListItem item) {
-            event_image.setImageResource(android.R.drawable.sym_def_app_icon); //이후 수정
+        void onBind(EventListItem item, int position) {
+
+            int i = position % eventListName.size();
+            int id = 0; //리소스
+
+            id = context.getResources().getIdentifier(eventListName.get(i), "drawable", context.getOpPackageName());
+            i++;
+
+            
+
+            event_image.setImageResource(id);
             brand.setText(item.getBrand());
             eventDateCount.setText(item.getDate()); //이후 수정
             showName.setText(item.getShowName());
@@ -149,6 +169,27 @@ public class EventAdapter extends RecyclerView.Adapter<EventAdapter.ViewHolder> 
             if (item.getBrand() == null) {
                 brand.setText("Live Event");
             }
+        }
+
+        public ArrayList<String> setEventName() {
+            ArrayList<String> eventListName = new ArrayList<>();
+            eventListName.add("e001");
+            eventListName.add("e002");
+            eventListName.add("e003");
+            eventListName.add("e004");
+            eventListName.add("e005");
+            eventListName.add("e006");
+            eventListName.add("e007");
+            eventListName.add("e005");
+            eventListName.add("e009");
+            eventListName.add("e005");
+            eventListName.add("e005");
+            eventListName.add("e009");
+            eventListName.add("e007");
+            eventListName.add("e005");
+            eventListName.add("e005");
+
+            return eventListName;
         }
     }
 

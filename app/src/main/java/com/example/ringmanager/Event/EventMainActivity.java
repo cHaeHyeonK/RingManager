@@ -1,5 +1,13 @@
 package com.example.ringmanager.Event;
 
+
+import android.content.Intent;
+
+import com.example.ringmanager.MainActivity;
+import com.example.ringmanager.Player.PlayerActivity;
+import com.example.ringmanager.title.TitleActivity;
+import com.example.ringmanager.News.NewsActivity;
+import com.example.ringmanager.util.ProfileNavigator;
 import android.os.Bundle;
 import android.util.Log;
 import android.view.View;
@@ -40,6 +48,8 @@ public class EventMainActivity extends AppCompatActivity {
             return insets;
         });
 
+        setupNavigation(); // 추가
+
 
         eventRecyclerView = findViewById(R.id.event_rv);
         eventRecyclerView.setLayoutManager(new LinearLayoutManager(this));
@@ -59,7 +69,7 @@ public class EventMainActivity extends AppCompatActivity {
                 }
 
                 //값 세팅 끝나면 adapter 설정
-                eventAdapter = new EventAdapter(eventList);
+                eventAdapter = new EventAdapter(eventList, getBaseContext());
                 eventRecyclerView.setAdapter(eventAdapter);
             }
 
@@ -70,5 +80,57 @@ public class EventMainActivity extends AppCompatActivity {
             }
         });
 
+    }
+    // 하단 네비게이션
+    private void setupNavigation() {
+
+        // 선수 메뉴
+        setClick(R.id.nav_player, () ->
+                openPage(PlayerActivity.class));
+
+        // 이벤트 메뉴 (현재 화면)
+        setClick(R.id.nav_event, () -> {});
+
+        // 홈 메뉴
+        setClick(R.id.nav_home, () ->
+                openPage(MainActivity.class));
+
+        // 타이틀 메뉴
+        setClick(R.id.nav_title, () ->
+                openPage(TitleActivity.class));
+
+        // 뉴스 메뉴
+        setClick(R.id.nav_news, () ->
+                openPage(NewsActivity.class));
+
+        // 프로필 메뉴
+        ProfileNavigator.bind(this);
+    }
+
+    // 화면 이동 공통 메서드
+    private void openPage(Class<?> target) {
+
+        Intent intent = new Intent(
+                EventMainActivity.this,
+                target
+        );
+
+        intent.addFlags(
+                Intent.FLAG_ACTIVITY_CLEAR_TOP
+                        | Intent.FLAG_ACTIVITY_SINGLE_TOP
+        );
+
+        startActivity(intent);
+    }
+
+    // 버튼 클릭 이벤트
+    private void setClick(int id, Runnable action) {
+
+        View view = findViewById(id);
+
+        if (view != null) {
+
+            view.setOnClickListener(v -> action.run());
+        }
     }
 }
