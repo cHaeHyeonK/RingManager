@@ -70,6 +70,7 @@ drawable p038
 drawable p039
 drawable p040
 drawable p041
+id backBtn
 id bookBtn
 id bottom_navigation
 id brand
@@ -122,6 +123,7 @@ id filter_nxt
 id filter_raw
 id filter_smackdown
 id home_scroll
+id img_home_event
 id img_home_news
 id img_home_player
 id img_home_title
@@ -174,6 +176,7 @@ id txt_champion_name
 id txt_comment_count
 id txt_comment_status
 id txt_home_champion
+id txt_home_event_brand
 id txt_home_event_date
 id txt_home_event_location
 id txt_home_event_name
@@ -202,6 +205,7 @@ layout activity_login
 layout activity_main
 layout activity_news
 layout activity_news_detail
+layout activity_pay_success
 layout activity_player
 layout activity_profile
 layout activity_register
