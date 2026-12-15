@@ -41,16 +41,21 @@ public class SelectSeatActivity extends AppCompatActivity {
 
     SharedPreferences prefs;
 
+    boolean isPaymentWindowOpened = false;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_select_seat);
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
+        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.seat_main), (v, insets) -> {
             Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
             return insets;
         });
+
+        prefs = getSharedPreferences("payment", MODE_PRIVATE);
+        prefs.edit().putBoolean("payment", false).apply();
 
         //apiService의 객체 생성해줌 (readyPayment 구현할 필요 x)
         apiService = RetrofitClient.getRetrofit().create(ApiService.class);
@@ -131,9 +136,8 @@ public class SelectSeatActivity extends AppCompatActivity {
                     Log.d("PAYMENT", "서버 응답 성공!");
                     String url = response.body().getNext_redirect_app_url();
 
-                    //상태 저장 (결제했으면 true, 아니면 false)
-                    prefs = getSharedPreferences("payment", MODE_PRIVATE);
-                    prefs.edit().putBoolean("payment", true).apply();
+                    isPaymentWindowOpened = true;
+                    Log.d("PAYMENT", "결제창 실행");
 
                     Intent intent = new Intent(Intent.ACTION_VIEW, Uri.parse(url));
                     startActivity(intent);
@@ -163,11 +167,15 @@ public class SelectSeatActivity extends AppCompatActivity {
     protected void onResume() {
         super.onResume();
 
-        prefs = getSharedPreferences("payment", MODE_PRIVATE);
-        boolean isPaying = prefs.getBoolean("payment", false);
+        if (isPaymentWindowOpened) {
+            Log.d("PAYMENT", String.valueOf(isPaymentWindowOpened));
+            isPaymentWindowOpened = false;
 
-        if(isPaying) {
-            Intent intent = new Intent(this, PaySuccessActivity.class);
+            Intent intent = new Intent(
+                    SelectSeatActivity.this,
+                    PaySuccessActivity.class
+            );
+
             startActivity(intent);
             finish();
         }

@@ -3,6 +3,7 @@ package com.example.ringmanager.Event;
 import android.app.Activity;
 import android.app.Dialog;
 import android.content.Context;
+import android.content.ContextWrapper;
 import android.content.Intent;
 import android.media.metrics.Event;
 import android.view.LayoutInflater;
@@ -113,14 +114,28 @@ public class EventAdapter extends RecyclerView.Adapter<EventAdapter.ViewHolder> 
                 //팝업 닫고
                 dialog.dismiss();
 
-                Context context = v.getContext();
+                Activity activity = getActivity(v.getContext());
 
-                Intent intent = new Intent(context, SelectSeatActivity.class);
-                context.startActivity(intent);
-                //모르겠음
-                ((Activity) context).finish();
+                Intent intent = new Intent(activity, SelectSeatActivity.class);
+                activity.startActivity(intent);
+
+                activity.finish();
             }
         });
+    }
+
+    private Activity getActivity(Context context) {
+
+        while (context instanceof ContextWrapper) {
+
+            if (context instanceof Activity) {
+                return (Activity) context;
+            }
+
+            context = ((ContextWrapper) context).getBaseContext();
+        }
+
+        return null;
     }
 
     @Override
